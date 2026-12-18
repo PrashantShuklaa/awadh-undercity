@@ -1,0 +1,1 @@
+cat head.html > index.html; printf '<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>\n<script>\n' >> index.html; cat game.js >> index.html; printf '\n</script>\n</body>\n</html>\n' >> index.html
