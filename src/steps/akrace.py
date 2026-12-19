@@ -18,11 +18,12 @@ r("const INDP={raja","const INDP={sb:[.145,.8,-.925,.2,.84,.44,0,0],raja")
 r("ERV={raja","ERV={sb:[1500,12000],raja")
 r("bike.box.position.set(0,...({raja:[.79,-.6]","bike.box.position.set(0,...({sb:[.96,-.72],raja:[.79,-.6]")
 r("let BK=BIKES[store.get('lr-bike')]?store.get('lr-bike'):'raja'","let BK=BIKES[store.get('lr-bike')]&&(store.get('lr-bike')!=='sb'||store.get('lr-sb'))?store.get('lr-bike'):'raja'")
-r("let BK=BIKES[store.get('lr-bike')]&&(","if(store.get('lr-akv')!==2){try{localStorage.removeItem('lr-sb')}catch{}store.set('lr-akst',0);if(store.get('lr-bike')==='sb')store.set('lr-bike','raja');store.set('lr-akv',2)}\nlet BK=BIKES[store.get('lr-bike')]&&(")
+r("let BK=BIKES[store.get('lr-bike')]&&(","if(store.get('lr-akv')!==2){try{localStorage.removeItem('lr-sb')}catch{}store.set('lr-akst',0);if(store.get('lr-bike')==='sb')store.set('lr-bike','raja');store.set('lr-akv',2)}if(store.get('lr-p0')!==1){store.set('lr-purse',0);store.set('lr-p0',1)}\nlet BK=BIKES[store.get('lr-bike')]&&(")
 r("$('bike').innerHTML=Object.entries(BIKES).map(","$('bike').innerHTML=Object.entries(BIKES).filter(([k])=>k!=='sb'||store.get('lr-sb')).map(")
 
 r("async function needFight(){if(!FGT)FGT=await getJ('data/fight.json')}","async function needFight(){if(!FGT){const f=await getJ('data/fight.json');for(const t of['J','R'])for(const k in f[t])if(f[t][k].bijli&&!f[t][k].sb)f[t][k].sb=f[t][k].bijli;FGT=f}}")
 r("for(const g in d)o[g]=unpack(d[g]);return o}","for(const g in d)o[g]=unpack(d[g]);if(o.r_bijli&&!o.r_sb)o.r_sb=o.r_bijli;return o}")
+r("return Number.isFinite(c)?Math.max(0,c):500}","return Number.isFinite(c)?Math.max(0,c):0}")
 # AKKI rides in the Level 1 race, a little quicker than the rest
 r("RC.U=PALS.slice(0,n)","RC.U=(RC.ak&&RC.ak.lv===1?[AKP]:PALS).slice(0,n)")
 r("const n=RACES[i].lv?3:2","const n=RC.ak&&RC.ak.lv===1?1:RACES[i].lv?3:2")
@@ -86,6 +87,7 @@ open(J,'w').write(s)
 
 # the offer sheet
 assert h.count('<div id="nblur"')==1
+h=h.replace('<span id="ktj">₹500</span>','<span id="ktj">₹0</span>').replace('<span id="betc">₹500</span>','<span id="betc">₹0</span>')
 h=h.replace('<div id="nblur"','''<div id="akof" class="akof" role="dialog" aria-modal="true" aria-labelledby="akoh" hidden><div class="akin"><div class="akhd"><i class="cav" aria-hidden="true"></i><div><b id="akoh">AKKI ka offer</b><span>Teen race, teen inaam. Ek chuno, entry free.</span></div></div><div id="akol"></div><button id="akno" class="akno">Baad mein</button></div></div><div id="nblur"''',1)
 css='''<style>
 .akof{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:rgba(6,8,12,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-family:Outfit,system-ui,sans-serif;color:#fff;padding:12px}
