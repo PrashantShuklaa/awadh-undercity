@@ -147,3 +147,10 @@ Draw with LR.show() (film look = CIN, switch in Feel panel, turns itself off on 
 - palStep: rg riders chase (|ds|<45, want up to top*1.2); when I lead late (RC.pr<45% len) riders behind within 80 m attack more (at triggers), catch up to top*1.12; riders 2.5–14 m ahead block my lane (g=RC.lat) late in race or with grudge.
 - fightStep: grudge riders target only me, cooldown .8–1.5 s, kick 60%. No swings while wobbling.
 - raceEnd clears rgd/wbl/sv/stn. Test: /tmp/bd3.py (kick → slides ~4 m, returns, hits me 100→60, 2nd kick → falls). r9 races finish.
+
+## imp53 — Race dhamaal (badla.py rewritten)
+- Riders pick a foe (u.foe, re-pick every 4–8 s, within 60 m, 90%) and ride beside him (lateral foe.lt ±1.05, want=foe.v+fd*1.1). u.lt = rider's lateral target. Riders >40 m behind me drop the foe and catch up (top*1.1).
+- Any landed blow (AI on AI too) → rgHit stagger/fall (2nd good hit within 7 s drops); AI-on-AI damage .95. Victim takes the attacker as foe.
+- dmBlow: sparks, hit-stop (HS.t .07 on my hits), shake, comic words in #pows (pow3: DHAD!/DHISHOOM!/THAP!/CHHANN!/THOK!, COMBO xN, K.O.!). dmKO toast "X ne Y ko gira diya!" + slowmo near me. dmChain: a falling bike can drop riders within 3 m (65%), shakes me.
+- fightStep: AI candidate reach |r0|<2.1 (me 2.4), |r1|<1.4; cooldowns grudge .7–1.3, foe .9–1.7, else 1.4–2.8.
+- Tests: /tmp/dm1.py (45 s race: ~4–7 falls, 5–9 wobbles, my hp 100→32–70), /tmp/dm3.py screenshots with pows; r9 races finish.
