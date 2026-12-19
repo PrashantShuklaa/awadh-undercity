@@ -162,3 +162,11 @@ Draw with LR.show() (film look = CIN, switch in Feel panel, turns itself off on 
 - copHit (from land_ when no rider target): 1st blow shove+wobble (u.cwb), 2nd within 7 s → u.cko knocked down (tips over, removed), G.ko++, 60% CH.w++ (3 → SUV). Each blow cuts pk by .45. meStrike also aims at pbikes.
 - Fix: after rcGrab, endChase may null CH → return.
 - LR exports CH_, POL_, F_, BS_. Tests /tmp/pl2.py (kick KO), /tmp/pl3.py (caught, fine).
+
+## imp55 — AKKI ka offer + Aandhi 1000 (akrace.py, model /home/claude/work/sb/sb.py)
+- Model: Blender (bpy) script sb.py with bl/mb.py + vehicles.py helpers, authored in game coords; export L.export(...,.5,800) → data/akbike.json (sb_body, sb_fork, sb_wf, sb_wr + sb_rider = copy of bijli_rider). Review renders: work/sb/view.py (workbench). Candy red/black, gold 5-split-spoke wheels, twin silencers, long beak fairing. No brand.
+- BIKES.sb 'Aandhi 1000 (AKKI wali)' top 1.5 acc 1.55 r .31 f .76 b -.70 head .42. LAMP/EXH/INDP/ERV/kbox entries; eng_sb.json & rider_hero_sb.json copied from bijli; FGT.J/R and rider r_sb aliased to bijli.
+- Bike select hides sb until store lr-sb=1 (akBikes rebuilds list). BK init ignores sb if not owned.
+- Race mode: akTick in raceStep, AKO.t=3.5 s after begin('race') while seeking → akCall (#call ring, AKKI subtitle) → akOpen sheet #akof with 3 random races: Level 3 (lv0) ₹50,000, Level 2 (lv1) ₹1,00,000, Level 1 (lv2) vs AKKI (AKP rider jacket on sb, +.045 skill) for the bike (₹2,00,000 if owned). akGo: teleport + settle(), bet 0, raceAsk+raceGo. raceEnd → raceEnd_ + akEnd (prize, texts, restore RC.bet, AKO.t=25). 'Baad mein'/Esc → AKO.t=60.
+- kmBike: Aandhi parked at AKKI's stall (local 2.75,0,1.5) until owned.
+- Tests /tmp/ak1.py (call→sheet→Level1→AKKI racing→win→unlock), /tmp/ak2.py stall shot.
