@@ -194,3 +194,9 @@ Draw with LR.show() (film look = CIN, switch in Feel panel, turns itself off on 
 - Tests /tmp/pl6.py [sb], pl5, r9, ak7.
 - imp57b police7.py: roadblock = wall of 3–4 police cars across the road (angled ±1.18 rad, staggered), barricades at the edges, bike + 2 constables behind. Aandhi hit shoves a car aside (vx/vz, spin wa, dust) instead of deleting it (o.sm). Pools suv 8 / swheel 32. Test /tmp/pl7.py sb (smashed 1110).
 - imp57c folkhit.py: fightStep now also runs outside races (free/delivery/tour) so your blows land everywhere (raceStep early-return calls it). atkHit: the flying-punch attacker (ATK.on, j.k hit) can be hit by laat/janjeer/mukka (reach +.9): j.kd knock-back arc + spin, dust, K.O., then he flees; his blow is cancelled. meStrike aims at him too. Test /tmp/fh1.py.
+
+## imp58 — akng.py + work/ng/ng.py: AKKI's green bike "Sher 650 (AKKI ki hari)"
+- New model ng (Blender, angular sup p≈.45–.6, lime #5ccf1e, black belly, white/black slashes, upswept tail, single right-side muffler, black 6-spoke rims with green ring, silver forks). data/akbike2.json (ng_body/fork/wf/wr + ng_rider = bijli_rider); eng_ng / rider_hero_ng copied from bijli.
+- BIKES.ng top 1.45 acc 1.5 f .72 b -.66 r .30; LAMP/EXH/INDP/ERV/kbox entries; FGT + rider r_ng aliases.
+- Ownership bOwn(k): sb needs lr-sb, ng needs lr-ng. AKKI (AKP) rides ng; Race 3 prize is ng (lr-ng); stall shows ng until won. Red Aandhi stays for owners. Roadblock smash works with sb or ng. Offer card l1 tinted green.
+- Test /tmp/ak12.py (owner of sb wins ng → list raja,toofan,nawab,sb,ng,bijli), ak5 close view.
