@@ -18,6 +18,7 @@ r("const INDP={raja","const INDP={sb:[.145,.8,-.925,.2,.84,.44,0,0],raja")
 r("ERV={raja","ERV={sb:[1500,12000],raja")
 r("bike.box.position.set(0,...({raja:[.79,-.6]","bike.box.position.set(0,...({sb:[.96,-.72],raja:[.79,-.6]")
 r("let BK=BIKES[store.get('lr-bike')]?store.get('lr-bike'):'raja'","let BK=BIKES[store.get('lr-bike')]&&(store.get('lr-bike')!=='sb'||store.get('lr-sb'))?store.get('lr-bike'):'raja'")
+r("let BK=BIKES[store.get('lr-bike')]&&(","if(store.get('lr-akv')!==2){try{localStorage.removeItem('lr-sb')}catch{}store.set('lr-akst',0);if(store.get('lr-bike')==='sb')store.set('lr-bike','raja');store.set('lr-akv',2)}\nlet BK=BIKES[store.get('lr-bike')]&&(")
 r("$('bike').innerHTML=Object.entries(BIKES).map(","$('bike').innerHTML=Object.entries(BIKES).filter(([k])=>k!=='sb'||store.get('lr-sb')).map(")
 
 r("async function needFight(){if(!FGT)FGT=await getJ('data/fight.json')}","async function needFight(){if(!FGT){const f=await getJ('data/fight.json');for(const t of['J','R'])for(const k in f[t])if(f[t][k].bijli&&!f[t][k].sb)f[t][k].sb=f[t][k].bijli;FGT=f}}")
