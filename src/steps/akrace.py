@@ -28,13 +28,13 @@ r("return Number.isFinite(c)?Math.max(0,c):500}","return Number.isFinite(c)?Math
 r("RC.U=PALS.slice(0,n)","RC.U=(RC.ak&&RC.ak.lv===1?[AKP]:PALS).slice(0,n)")
 r("const n=RACES[i].lv?3:2","const n=RC.ak&&RC.ak.lv===1?1:RACES[i].lv?3:2")
 r("me=n===2?[go-6.8,o]:slot[3]","me=n===1?slot[1]:n===2?[go-6.8,o]:slot[3]")
-r("top=F.top*BS.top/3.6*sk","top=F.top*(u.p.ak?Math.max(BS.top*1.06,BIKES.sb.top*.72):BS.top)/3.6*sk")
-r("if(!o.me&&RC.st==='go'&&RC.t>4&&!o.fin){","if(!o.me&&!o.p.ak&&RC.st==='go'&&RC.t>4&&!o.fin){")
-r("if(u.fl>0)p.f.wpn.visible=false;","if(u.fl>0||p.ak)p.f.wpn.visible=false;")
-r("{palFly(u,side,vx,vz,f);dmChain(u,side);","{if(u.p.ak){u.wbl=1.4;u.v*=.6;u.svx=Math.cos(u.h)*side*6;u.svz=-Math.sin(u.h)*side*6;u.p.f.hp=100;at3('thud',u.x,u.z,.7,{ref:16});return}palFly(u,side,vx,vz,f);dmChain(u,side);")
-r("p.rider.visible=!d;","p.rider.visible=!d&&!p.akm;")
-r("[0,.03,.012][u.k]","([0,.03,.012][u.k]+(u.p.ak?.12:0))")
-r("for(const p of PALS)if(p.g){p.g.visible=false;","for(const p of[...PALS,AKP])if(p.g){p.g.visible=false;")
+r("if(u.fl>0)p.f.wpn.visible=false;","if(u.fl>0||p.ak&&p.f.t<0)p.f.wpn.visible=false;if(p.akm){const f=p.f,k=f.t>=0?Math.sin(Math.PI*Math.min(1,f.t/f.m.t[3]))*.22*(f.sd||1):0;p.akm.rotation.z=k;p.akm.position.x=-k*.25}")
+r("p.rider.visible=!d;","p.rider.visible=!d&&!p.akm;if(p.akm){akFall(u,p,d,al);return}")
+r("b.me?[.5,.62,.74][lv]:.95)","b.me?(o.p&&o.p.ak?.4:[.5,.62,.74][lv]):.95)")
+r("f.cd=Math.max(.5,(o.rgd>0?","f.cd=Math.max(.5,(o.p.ak?rr(2.2,3.6):o.rgd>0?")
+r("[0,.03,.012][u.k]","([0,.03,.012][u.k]+(u.p.ak?.03:0))")
+r("let want=top*(RC.nr?1:1+clamp(gap/200,-.17,.14))","let want=top*(RC.nr?1:1+(u.p.ak?clamp(gap/110,-.3,.22):clamp(gap/200,-.17,.14)))")
+r("for(const p of PALS)if(p.g){p.g.visible=false;","for(const p of[...PALS,AKP])if(p.g){p.g.visible=false;if(p.akl)p.akl.visible=false;")
 r("for(const p of PALS)if(p.g&&!RC.U.some(u=>u.p===p))","for(const p of[...PALS,AKP])if(p.g&&!RC.U.some(u=>u.p===p))")
 r("function raceEnd(){","function raceEnd(){raceEnd_();akEnd()}\nfunction raceEnd_(){")
 r("function raceAgain(){$('over').hidden=true;raceAsk(RC.i)}","function raceAgain(){$('over').hidden=true;if(AKL.lv){RC.ak={lv:AKL.lv,i:AKL.i,b:RC.bet};RC.bet=0;raceAsk(AKL.i);raceGo();akLabel();return}raceAsk(RC.i)}")
@@ -74,7 +74,8 @@ function akRide(g0){const A=g0.attributes.position.array,n=A.length/3,o=new Floa
     else if(ax<.215&&y<.86){Lg.th(v,b);Lg.sh(v,c);b.lerp(c,cl((.51-y)/.06));a.lerp(b,cl((.86-y)/.12))}
     o[i*3]=a.x;o[i*3+1]=a.y;o[i*3+2]=a.z}
   const g=g0.clone();g.setAttribute('position',new T.BufferAttribute(o,3));g.computeVertexNormals();g.computeBoundingSphere();return g}
-function akDress(p){if(p.akm||p.akd)return;p.akd=1;akLoad().then(({g,m})=>{const r=new T.Mesh(akRide(g),m);r.castShadow=true;p.body.add(r);p.akm=r;p.rider.visible=false}).catch(()=>{p.akd=0})}
+function akDress(p){if(p.akm||p.akd)return;p.akd=1;akLoad().then(({g,m})=>{const r=new T.Mesh(akRide(g),m);r.castShadow=true;p.body.add(r);p.akm=r;p.akg={g,m};p.rider.visible=false}).catch(()=>{p.akd=0})}
+function akFall(u,p,d,al){p.akm.visible=true;const R=lerp(u.l0,u.lean,al);p.g.position.y+=Math.abs(Math.sin(R))*.20}
 function akBikes(){const v=$('bike').value;$('bike').innerHTML=Object.entries(BIKES).filter(([k])=>k!=='sb'||store.get('lr-sb')).map(([k,b])=>`<option value="${k}">${b.name}</option>`).join('');$('bike').value=BIKES[v]?v:BK}
 $('akol').addEventListener('click',e=>{const b=e.target.closest('.akc');if(b){sfx('menu');akGo(+b.dataset.lv)}});on('akno',()=>{akClose();toast('AKKI: Theek hai, jab mann ho bata dena!',false,2000);AKO.t=60});
 addEventListener('keydown',e=>{if(e.code==='Escape'&&!$('akof').hidden){e.stopImmediatePropagation();akClose();AKO.t=60}},true);
