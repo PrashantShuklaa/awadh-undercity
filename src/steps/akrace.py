@@ -25,6 +25,7 @@ r("async function needFight(){if(!FGT)FGT=await getJ('data/fight.json')}","async
 r("for(const g in d)o[g]=unpack(d[g]);return o}","for(const g in d)o[g]=unpack(d[g]);if(o.r_bijli&&!o.r_sb)o.r_sb=o.r_bijli;return o}")
 r("return Number.isFinite(c)?Math.max(0,c):500}","return Number.isFinite(c)?Math.max(0,c):0}")
 # AKKI rides in the Level 1 race, a little quicker than the rest
+r("if(c<BETS[0]){purse(200);lent=1}","if(c<BETS[0]&&!RC.ak){purse(200);lent=1}")
 r("RC.U=PALS.slice(0,n)","RC.U=(RC.ak&&RC.ak.lv===1?[AKP]:PALS).slice(0,n)")
 r("const n=RACES[i].lv?3:2","const n=RC.ak&&RC.ak.lv===1?1:RACES[i].lv?3:2")
 r("me=n===2?[go-6.8,o]:slot[3]","me=n===1?slot[1]:n===2?[go-6.8,o]:slot[3]")
@@ -37,7 +38,7 @@ r("let want=top*(RC.nr?1:1+clamp(gap/200,-.17,.14))","let want=top*(RC.nr?1:1+(u
 r("for(const p of PALS)if(p.g){p.g.visible=false;","for(const p of[...PALS,AKP])if(p.g){p.g.visible=false;if(p.akl)p.akl.visible=false;")
 r("for(const p of PALS)if(p.g&&!RC.U.some(u=>u.p===p))","for(const p of[...PALS,AKP])if(p.g&&!RC.U.some(u=>u.p===p))")
 r("function raceEnd(){","function raceEnd(){raceEnd_();akEnd()}\nfunction raceEnd_(){")
-r("function raceAgain(){$('over').hidden=true;raceAsk(RC.i)}","function raceAgain(){$('over').hidden=true;if(AKL.lv){RC.ak={lv:AKL.lv,i:AKL.i,b:RC.bet};RC.bet=0;raceAsk(AKL.i);raceGo();akLabel();return}raceAsk(RC.i)}")
+r("function raceAgain(){$('over').hidden=true;raceAsk(RC.i)}","function raceAgain(){$('over').hidden=true;if(AKL.lv){RC.ak={lv:AKL.lv,i:AKL.i,b:RC.bet,test:!!AKL.t};RC.bet=0;raceAsk(AKL.i);raceGo();akLabel();return}raceAsk(RC.i)}")
 r("function raceNext(){$('over').hidden=true;","function raceNext(){AKL.lv=0;$('over').hidden=true;")
 
 # the call comes a few seconds into Race mode
@@ -53,14 +54,14 @@ function akPick(lv){const L=RACES.map((q,i)=>i).filter(i=>RACES[i].lv===lv&&race
 function akOpen(){AKO.R={3:akPick(0),2:akPick(1),1:akPick(2)};const own=!!store.get('lr-sb'),st=akSt();G.mode='pause';for(const k in keys)keys[k]=false;touch.gas=touch.brk=touch.drift=false;touch.dx=0;
   const card=lv=>{const q=RACES[AKO.R[lv]],no=4-lv,done=own||st>no-1,open=own||st===no-1,prize=lv===1?(own?rup(200000):'AKKI ki bike: Aandhi 1000'):rup(AKW[lv]),tag=['','AKKI vs Tum · sirf do bike','Mushkil','Aasaan'][lv];
     return `<button class="akc l${lv}${open||done?'':' lock'}" data-lv="${lv}"${open||done?'':' disabled aria-disabled="true"'}><small>Race ${no} · ${tag}${done&&!own?' · ✓ Jeet liya':''}</small><b>${q.n} → ${q.to}</b><em>${lv===1&&!own?'<i class="akbk" aria-hidden="true"></i>':''}${prize}</em>${open||done?'':`<span class="aklk">🔒 Pehle Race ${no-1} jeeto</span>`}</button>`};
-  $('akol').innerHTML=[3,2,1].map(card).join('');$('akof').hidden=false;sfx('powerup',.6);setTimeout(()=>($('akol').querySelector('.akc.l'+[3,2,1][Math.min(st,2)])||$('akol').firstElementChild)?.focus(),50)}
+  $('akol').innerHTML=[3,2,1].map(card).join('')+(own||st>=2?'':'<button class="aktest" data-test="1">🧪 Seedha AKKI se test race (inaam nahi milega)</button>');$('akof').hidden=false;sfx('powerup',.6);setTimeout(()=>($('akol').querySelector('.akc.l'+[3,2,1][Math.min(st,2)])||$('akol').firstElementChild)?.focus(),50)}
 const akSt=()=>Math.min(3,store.get('lr-akst')||0);
 function akClose(){$('akof').hidden=true;AKO.on=0;if(G.mode==='pause')G.mode='play';window.focus()}
-function akGo(lv){const i=AKO.R[lv],st=akSt();if(!store.get('lr-sb')&&4-lv>st+1)return;$('akof').hidden=true;if(i<0||!raceAt(i)){akClose();toast('Ye race abhi nahi lag sakti',true);return}const p=raceAt(i);RC.ak={lv,i,b:RC.bet};palMake(AKP).then(akDress).catch(()=>{});
+function akGo(lv,test){const i=AKO.R[lv],st=akSt();if(!test&&!store.get('lr-sb')&&4-lv>st+1)return;$('akof').hidden=true;if(i<0||!raceAt(i)){akClose();toast('Ye race abhi nahi lag sakti',true);return}const p=raceAt(i);RC.ak={lv,i,b:RC.bet,test:!!test};palMake(AKP).then(akDress).catch(()=>{});
   const k=$('cblk');k.classList.remove('out');k.classList.add('on');toast('AKKI ki race: '+RACES[i].n+' chal rahe hain…',false,2200);P.x=p[0];P.z=p[1];P.v=P.vx=P.vz=0;G.mode='pause';
-  pend=()=>{RC.bet=0;raceAsk(i);raceGo();akLabel();k.classList.add('out');k.classList.remove('on');AKO.on=0;toast(lv===1?'AKKI: Mujhe hara ke dikha, bike teri!':'AKKI: Jeeto to '+rup(AKW[lv])+' tumhare!',false,2600)};settle()}
-function akLabel(){const a=RC.ak,W=RC.W;if(!a||!W)return;setJob({type:'race',p:[W.x[W.n-1],W.z[W.n-1]],name:'AKKI race · '+(a.lv===1&&!store.get('lr-sb')?'Aandhi 1000':rup(a.lv===1?200000:AKW[a.lv]))+' · Pehla number chahiye'});mark.visible=false}
-function akEnd(){const a=RC.ak;if(!a){AKL.lv=0;return}RC.ak=null;RC.bet=a.b;const won=RC.pos===1;if(won&&akSt()===4-a.lv-1)store.set('lr-akst',4-a.lv);AKL.lv=a.lv;AKL.i=a.i;setTimeout(()=>{$('again').textContent='AKKI se phir race'},0);
+  pend=()=>{RC.bet=0;raceAsk(i);raceGo();akLabel();k.classList.add('out');k.classList.remove('on');AKO.on=0;toast(test?'Test race: sirf AKKI aur tum':lv===1?'AKKI: Mujhe hara ke dikha, bike teri!':'AKKI: Jeeto to '+rup(AKW[lv])+' tumhare!',false,2600)};settle()}
+function akLabel(){const a=RC.ak,W=RC.W;if(!a||!W)return;setJob({type:'race',p:[W.x[W.n-1],W.z[W.n-1]],name:'AKKI race · '+(a.test?'TEST · ':'')+(a.lv===1&&!store.get('lr-sb')?'Aandhi 1000':rup(a.lv===1?200000:AKW[a.lv]))+' · Pehla number chahiye'});mark.visible=false}
+function akEnd(){const a=RC.ak;if(!a){AKL.lv=0;return}RC.ak=null;RC.bet=a.b;const won=RC.pos===1;if(a.test){AKL.lv=a.lv;AKL.i=a.i;AKL.t=1;setTimeout(()=>{$('again').textContent='Test race phir se'},0);$('oh').textContent=won?'Test race jeet gaye!':'Test race haar gaye (number '+RC.pos+')';$('big').textContent='Test tha, inaam nahi';toast(won?'AKKI: Achha test tha! Ab asli race jeet ke dikhao.':'AKKI: Haha! Phir try karo.',false,2600);AKO.t=25;return}AKL.t=0;if(won&&akSt()===4-a.lv-1)store.set('lr-akst',4-a.lv);AKL.lv=a.lv;AKL.i=a.i;setTimeout(()=>{$('again').textContent='AKKI se phir race'},0);
   if(won){let t;if(a.lv===1&&!store.get('lr-sb')){store.set('lr-sb',1);akBikes();t='Aandhi 1000 tumhari!';toast('AKKI: Gazab bhai! Aandhi 1000 ab tumhari. Chabi lo!',false,3600);sfx('powerup');AKL.lv=0;needBike('sb').then(()=>rdOn?.hero?heroBike(rdOn,'sb'):0).then(()=>{setBike('sb');$('bike').value='sb'}).catch(()=>{})}else{const w=a.lv===1?200000:AKW[a.lv];purse(purse()+w);t='+'+rup(w);toast('AKKI: Gazab bhai! '+rup(w)+' tumhare.',false,3000)}$('oh').textContent='AKKI ki race jeet gaye!';$('big').textContent=t}
   else{$('oh').textContent='AKKI ki race haar gaye (number '+RC.pos+')';$('big').textContent='Pehla number chahiye';toast(a.lv===1?'AKKI: Haha! Bike itni aasaani se nahi milegi.':'AKKI: Koi na bhai, phir try karna.',false,2800)}AKO.t=25}
 function akRide(g0){const A=g0.attributes.position.array,n=A.length/3,o=new Float32Array(A.length),V=(x,y,z)=>new T.Vector3(x,y,z),q_=new T.Quaternion(),t1=new T.Vector3(),t2=new T.Vector3(),t3=new T.Vector3();
@@ -77,7 +78,7 @@ function akRide(g0){const A=g0.attributes.position.array,n=A.length/3,o=new Floa
 function akDress(p){if(p.akm||p.akd)return;p.akd=1;akLoad().then(({g,m})=>{const r=new T.Mesh(akRide(g),m);r.castShadow=true;p.body.add(r);p.akm=r;p.akg={g,m};p.rider.visible=false}).catch(()=>{p.akd=0})}
 function akFall(u,p,d,al){p.akm.visible=true;const R=lerp(u.l0,u.lean,al);p.g.position.y+=Math.abs(Math.sin(R))*.20}
 function akBikes(){const v=$('bike').value;$('bike').innerHTML=Object.entries(BIKES).filter(([k])=>k!=='sb'||store.get('lr-sb')).map(([k,b])=>`<option value="${k}">${b.name}</option>`).join('');$('bike').value=BIKES[v]?v:BK}
-$('akol').addEventListener('click',e=>{const b=e.target.closest('.akc');if(b){sfx('menu');akGo(+b.dataset.lv)}});on('akno',()=>{akClose();toast('AKKI: Theek hai, jab mann ho bata dena!',false,2000);AKO.t=60});
+$('akol').addEventListener('click',e=>{const t=e.target.closest('.aktest');if(t){sfx('menu');akGo(1,1);return}const b=e.target.closest('.akc');if(b){sfx('menu');akGo(+b.dataset.lv)}});on('akno',()=>{akClose();toast('AKKI: Theek hai, jab mann ho bata dena!',false,2000);AKO.t=60});
 addEventListener('keydown',e=>{if(e.code==='Escape'&&!$('akof').hidden){e.stopImmediatePropagation();akClose();AKO.t=60}},true);
 /* AKKI's bike stands by his stall until you win it */
 function kmBike(G0){needBike('sb').then(()=>{if(store.get('lr-sb')||G0.sb)return;const B=BIKES.sb,g=new T.Group(),m=k=>{const o=new T.Mesh(MD[k],MAT);o.castShadow=o.receiveShadow=true;return o},w=(k,z,y)=>{const o=m(k);o.position.set(0,y,z);return o};g.add(m('sb_body'),m('sb_fork'),w('sb_wf',B.f,B.r),w('sb_wr',B.b,B.rr));g.position.set(2.75,0,1.5);g.rotation.set(0,1.75,.1,'YXZ');G0.add(g);G0.sb=g}).catch(()=>{})}
@@ -104,6 +105,7 @@ css='''<style>
 @media(min-width:640px){.akin{width:min(780px,96vw)}#akol{grid-template-columns:repeat(3,1fr)}.akc{align-content:start}}
 @media(max-height:420px){.akin{padding:12px}.akhd{margin-bottom:8px}.akhd .cav{width:40px;height:40px}.akc{padding:10px 12px}}
 .akc.lock{opacity:.5;cursor:not-allowed}.aklk{font-size:12.5px;opacity:.9}
+.aktest{grid-column:1/-1;min-height:42px;border-radius:14px;border:1px dashed rgba(255,210,87,.6);background:rgba(255,210,87,.08);color:#ffd257;font:600 14px Outfit,system-ui,sans-serif;box-shadow:none;cursor:pointer}
 .akno{margin-top:10px;width:100%;min-height:42px;border-radius:14px;background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff;font:600 14px Outfit,system-ui,sans-serif;box-shadow:none}
 </style>
 '''
