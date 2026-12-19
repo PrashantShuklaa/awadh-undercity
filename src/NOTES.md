@@ -184,3 +184,11 @@ Draw with LR.show() (film look = CIN, switch in Feel panel, turns itself off on 
 - Ramming: pbike at >7 m/s within 1.9 m → cop knocked (cko), bits, dust, DHADAAM; suv at >6 m/s → THOK, stunned 1.3 s. dust() = grey puffs; knocked cops slide in dust.
 - HELI: Three.js primitive helicopter (navy/white, no emblem), flies ~12 m up, 26+ m ahead of you circling, beam cone, rotor noise (filtered noise + 13 Hz LFO), downwash dust. While it's within 70 m CH.far can't grow. heliOff on endChase/clearCops.
 - AKKI duel brutal: always grudge (hunts you, catches up to top*1.25, blocks), strikes every .8–1.5 s, damage x.75, taunts. Tests /tmp/pl5.py (stars, heli, ram), ak9, ak7, pl2, r9.
+
+## imp57 — police6.py (after police5.py)
+- Guns from 3★: pbikes (and the car at 4★, heli at 5★) fire bursts of 3 within 46 m (heli 60) every 2–3.4 s; tracer lines + muzzle flash + synth gunshot. Hit chance .4 × distance × (1-.55·steer) × drift .5 × speed>20 .75 × air .3. Hit −7 hp, GOLI!; hp 0 → crash 'Goli lag gayi!' and in races G.life-- (life 0 → caught, life 2).
+- copSay: toast '📢 Police: …' + speechSynthesis (hi-IN if present), every ~9 s near, on star-ups, heli, search.
+- Heli: comes from 140 m behind, hovers ~15 m up just behind you; leaves after 40 s (fuel), may return after 35 s.
+- Seen/hide: seen if a unit <45 m, heli <70 m, roadblock <45 m, or before first contact (<40 s). Unseen → 'Chhupo! Ns' on plate, police route to last-known spot, no new spawns; 9 s unseen → escaped. (replaces far>5 escape).
+- Roadblock (RB) from 3★: dynamic NAKA 150–190 m ahead (race route or road ahead): barricades across the road, suv + pbike, 2 constables; 45 s life. rbSmash: only BK==='sb' at >11 m/s smashes barricades/vehicles/constables (bits, dust, DHADAAM, slowmo); other bikes hit it ('…taakat wali bike chahiye: AKKI ki Aandhi!'). Footpath still open.
+- Tests /tmp/pl6.py [sb], pl5, r9, ak7.
