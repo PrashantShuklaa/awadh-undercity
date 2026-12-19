@@ -177,3 +177,10 @@ Draw with LR.show() (film look = CIN, switch in Feel panel, turns itself off on 
 - imp55e: purse default 0 (was 500); one-time lr-p0 sets lr-purse 0; ktj/betc show ₹0. Race bet still lends ₹200 when purse < ₹50 (Bablu udhaar).
 - imp55f: Race 3 easier: AKKI top back to your bike's top, sk +.03 (≈.895), strong rubber band (gap/110, -.3..+.22) so he stays near. AKKI now fights (cd 2.2–3.6 s, damage x.4 → ~30 hp per 6 s alongside), weapon shows only while swinging, his mesh leans into the swing. AKKI can fall again (2 good hits); his photo mesh stays on the falling bike (akFall), no jacket lie mesh. Tests ak9 (swings, hp 100→70), ak10, ak7.
 - imp55g: offer sheet has '🧪 Seedha AKKI se test race' (while Race 3 locked): akGo(1,test) → duel, no prize/progress, 'Test race phir se' replays. AKKI races no longer trigger Bablu's ₹200 loan. Test /tmp/ak11.py.
+
+## imp56 — police5.py (after akrace.py)
+- Stars 1..5 (STAR shows 5). CH.heat += dt, +16 per cop KO, +12 bike ram, +8 car ram, +3 per blow. w: >18 →2, >40 →3, >65 →4, >95 →5. Units: 1★ 1 pbike, 2–3★ 3 pbikes, 4★ +1 suv, 5★ helicopter. Pools pbike/prider 9.
+- Race chase starts with 1 bike. Grab slower (.15+.03w), lathi -5, blows reach +.5/+.7 further, cut grip .7; land_ tries copHit first; meStrike aims at nearest of riders/cops.
+- Ramming: pbike at >7 m/s within 1.9 m → cop knocked (cko), bits, dust, DHADAAM; suv at >6 m/s → THOK, stunned 1.3 s. dust() = grey puffs; knocked cops slide in dust.
+- HELI: Three.js primitive helicopter (navy/white, no emblem), flies ~12 m up, 26+ m ahead of you circling, beam cone, rotor noise (filtered noise + 13 Hz LFO), downwash dust. While it's within 70 m CH.far can't grow. heliOff on endChase/clearCops.
+- AKKI duel brutal: always grudge (hunts you, catches up to top*1.25, blocks), strikes every .8–1.5 s, damage x.75, taunts. Tests /tmp/pl5.py (stars, heli, ram), ak9, ak7, pl2, r9.
