@@ -154,3 +154,11 @@ Draw with LR.show() (film look = CIN, switch in Feel panel, turns itself off on 
 - dmBlow: sparks, hit-stop (HS.t .07 on my hits), shake, comic words in #pows (pow3: DHAD!/DHISHOOM!/THAP!/CHHANN!/THOK!, COMBO xN, K.O.!). dmKO toast "X ne Y ko gira diya!" + slowmo near me. dmChain: a falling bike can drop riders within 3 m (65%), shakes me.
 - fightStep: AI candidate reach |r0|<2.1 (me 2.4), |r1|<1.4; cooldowns grudge .7–1.3, foe .9–1.7, else 1.4–2.8.
 - Tests: /tmp/dm1.py (45 s race: ~4–7 falls, 5–9 wobbles, my hp 100→32–70), /tmp/dm3.py screenshots with pows; r9 races finish.
+
+## imp54 — Race police (rcpol.py, after badla.py)
+- rcPolice(dt) at stepPolice start: race 'go', RC.t>6, no CH: speed >= min(100, bikeTop*.88) km/h for 1.2 s → rcChase() (cooldown 28 s): CH.rc=1, 2 pbikes via copSpawn, CH.w=2.
+- In race pbikes ride beside you (offset .2 instead of 3.2 behind, hold 1.4 m) and catch up at min(top*1.12, P.v+8).
+- rcGrab: pbike within |lat|<2.5,|ahead|<2.2 → CH.pk rises (.32+.08w)/s, slows you; lathi every 1.3 s (-7 hp, PAKAD!/THOK!/LATHI!). pk>=1 → endChase('caught') race branch: fine 100*w from purse, stopped 2.6 s (RCP.hold), G.safe 3.
+- copHit (from land_ when no rider target): 1st blow shove+wobble (u.cwb), 2nd within 7 s → u.cko knocked down (tips over, removed), G.ko++, 60% CH.w++ (3 → SUV). Each blow cuts pk by .45. meStrike also aims at pbikes.
+- Fix: after rcGrab, endChase may null CH → return.
+- LR exports CH_, POL_, F_, BS_. Tests /tmp/pl2.py (kick KO), /tmp/pl3.py (caught, fine).
