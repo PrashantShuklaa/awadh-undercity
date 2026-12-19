@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<title>Lucknow Rush prototype</title>
+<meta name="claude:search" content="A playable 3D browser game prototype: ride a delivery motorbike through central Lucknow, laid out from real OpenStreetMap streets, with landmarks such as Rumi Darwaza, Bara Imambara, the Husainabad clock tower, Hazratganj, Vidhan Sabha and Charbagh station. Has a timed hot-kebab delivery mode, a landmark tour, free ride, four bikes, street food carts, horse carriages, police checkpoints, police bike and SUV chases, a night wedding procession with fireworks, the Gomti riverfront, an airport, traffic, cows, a horn, touch and keyboard controls and bike feel sliders. Afternoon, sunset or night lighting. Similar to an open-world arcade driving game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Modak&display=swap">
+<style>
+/* One evening palette in every theme: plate white, ink, chilli red, marigold, sky teal */
+:root{color-scheme:light;--ink:#1c1418;--plate:#fffdf6;--red:#c9203a;--gold:#ffc21a;--teal:#0c5d66}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:#b9c3c6;color:var(--ink);font:500 16px/1.35 "Baloo 2",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+canvas#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:700 17px/1.1 "Baloo 2",system-ui,sans-serif;color:var(--ink);background:var(--plate);border:2px solid var(--ink);border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+button.go{background:var(--red);color:#fff;font-size:21px;min-height:56px;padding:10px 24px;box-shadow:0 4px 0 var(--ink)}
+button.go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="Game ka 3D view"></canvas>
+
+<style>
+#menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,4vh,44px) clamp(16px,5vw,56px);pointer-events:none}
+#menu>*{pointer-events:auto}
+h1{margin:0;font:400 clamp(48px,min(15vw,21vh),124px)/.86 Modak,"Baloo 2",system-ui,sans-serif;color:var(--plate);-webkit-text-stroke:7px var(--ink);paint-order:stroke fill}
+#menu header p{margin:14px 0 0;display:inline-block;background:var(--gold);border:2px solid var(--ink);border-radius:6px;padding:4px 12px;font-weight:700}
+#menu footer{max-width:560px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+#bar{height:10px;max-width:420px;margin-top:12px;border:2px solid var(--ink);border-radius:6px;background:var(--plate);overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--red)}
+.picks{margin-top:14px}@media(max-width:480px){.picks{gap:8px}.picks .lb{display:none}.picks .from{padding-left:10px}.picks .from[for=tod],.picks .from[for=place],.picks .from[for=ctl]{padding-left:5px}}.picks .from{margin-top:0}
+.from{display:flex;align-items:center;gap:10px;margin-top:14px;width:max-content;max-width:100%;background:var(--plate);border:2px solid var(--ink);border-radius:8px;padding:2px 6px 2px 14px;font-weight:700}
+select{font:700 16px "Baloo 2",system-ui,sans-serif;color:var(--ink);background:var(--gold);border:0;border-radius:5px;min-height:40px;padding:4px 8px;max-width:210px}select:focus-visible{outline:3px solid var(--teal)}
+.credit{position:fixed;right:10px;bottom:6px;font-size:13px;color:var(--ink);background:rgba(255,253,246,.82);border-radius:4px;padding:0 7px}.credit a{color:inherit}
+#menu .keys{margin:14px 0 0;background:var(--plate);border:2px solid var(--ink);border-radius:8px;padding:8px 14px;font-size:15px}
+</style>
+<section id="menu">
+  <header><h1>Lucknow<br>Rush</h1><p>Asli sadkein, garam kebab, aur raste mein gaay</p></header>
+  <footer>
+    <div id="modes" role="group" aria-label="Mode chuno"><button id="play" disabled><b id="pl1">Lucknow ban raha hai… 0%</b><span id="pl2">Bas do minute</span></button><button id="race" disabled><b>Race</b><span>Dosto se shart lagao, jeeto</span></button><button id="free" disabled><b>Free ride</b><span>Na time, na tension, bas ghoomo</span></button><button id="tour" disabled><b>Lucknow darshan</b><span>Mashhoor jagah ek ek karke dekho</span></button></div>
+    <div id="bar"><i></i></div>
+    <div class="row picks"><label class="from" for="rider">Rider <select id="rider"></select></label><label class="from" for="bike">Bike <select id="bike"></select></label><label class="from" for="tod"><span class="lb">Samay</span> <select id="tod" aria-label="Samay"></select></label><label class="from" for="place"><span class="lb">Kahan se shuru</span> <select id="place" aria-label="Kahan se shuru"></select></label><label class="from" for="ctl"><span class="lb">Control</span> <select id="ctl" aria-label="Control"><option value="easy">Aasaan</option><option value="manual">Manual</option></select></label></div>
+    <p class="keys" id="keys">W A S D ya arrow keys se chalao. Space drift, H horn, C camera, P pause.</p>
+  </footer>
+<div class="credit">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · <button id="bcred">Credits</button></div>
+</section>
+
+<style>
+#road{font-size:14px;padding:2px 11px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hud{position:fixed;inset:0;pointer-events:none}
+#hud button{pointer-events:auto}
+.plate{background:var(--plate);border:2px solid var(--ink);border-radius:7px;padding:3px 11px;font-weight:800;font-variant-numeric:tabular-nums}
+#tl{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;max-width:calc(100% - 156px)}
+#time{font-size:30px;line-height:1.1}
+#time.low{background:var(--red);color:#fff}
+#cash{background:var(--gold);font-size:20px}
+#want{font-size:17px;background:#1747e0;color:#fff}#want.low{background:var(--red)}
+#job{font-size:15px;line-height:1.25;font-weight:700;max-width:300px;padding:6px 11px}
+#job small{display:block;font-size:13px;font-weight:500}
+#heat{height:9px;border:2px solid var(--ink);border-radius:5px;background:#cfd8d8;margin:5px 0 2px;overflow:hidden}
+#heat i{display:block;height:100%;width:100%;background:var(--red)}
+#map{position:absolute;right:12px;top:12px;width:124px;height:124px;border-radius:50%;border:3px solid var(--ink);background:#b9aa98}
+#sys{position:absolute;right:12px;top:144px;display:flex;flex-direction:column;gap:5px;align-items:stretch}
+#sys button{font-size:14px;padding:4px 10px;min-height:44px}
+#speed{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);text-align:center;font-size:26px;line-height:1;padding:7px 14px 5px;white-space:nowrap}
+#gear{display:inline-block;min-width:1.35em;margin-left:8px;padding:2px 0;border-radius:6px;background:var(--ink);color:#fff;font-size:.74em;line-height:1.1;text-align:center;vertical-align:.1em}#gear.sh{animation:gsh .34s}@keyframes gsh{25%{transform:translateY(-5px) scale(1.4);background:#e2541b}}@media(prefers-reduced-motion:reduce){#gear.sh{animation:none}}
+#speed small{display:block;font-size:13px;font-weight:700;margin-top:2px}
+#life{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;gap:3px;padding:5px 8px}#life svg{width:20px;height:19px;fill:var(--red);stroke:var(--ink);stroke-width:1.800;transition:transform .2s}#life svg.off{fill:#cfd0cd;opacity:.55}#life.hit{background:var(--gold)}#life.hit svg{transform:scale(1.18)}@media(max-width:420px){#life{left:47%;padding:4px 6px}#life svg{width:16px;height:15px}}
+#nav{position:absolute;left:50%;top:46px;transform:translateX(-50%);width:44px;height:51px;perspective:170px;pointer-events:none}#nav[hidden]{display:none}#nav svg{display:block;width:100%;height:100%;overflow:visible;fill:var(--red);stroke:#fffdf6;stroke-width:3.5;stroke-linejoin:round;filter:drop-shadow(0 2px 0 var(--ink))}
+#toast{position:absolute;left:50%;top:30%;transform:translateX(-50%);font-size:clamp(20px,5vw,30px);font-weight:800;text-align:center;background:var(--gold);border:2px solid var(--ink);border-radius:8px;padding:5px 18px;opacity:0;transition:opacity .18s;width:max-content;max-width:86vw}
+#toast.on{opacity:1}#toast.bad{background:var(--red);color:#fff}
+#pad{position:absolute;left:0;bottom:0;width:50%;height:56%;pointer-events:auto;touch-action:none}
+#stick{position:absolute;left:22px;bottom:34px;width:150px;height:74px;border:3px solid var(--ink);border-radius:40px;background:rgba(255,253,246,.55)}
+#stick i{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px;border-radius:50%;background:var(--plate);border:3px solid var(--ink)}
+#pedals button{position:absolute;touch-action:none;border-width:3px;border-radius:50%;padding:0;opacity:.9}
+#gas{right:18px;bottom:30px;width:96px;height:96px;background:var(--gold);font-size:22px}
+#brk{right:122px;bottom:22px;width:74px;height:74px;background:var(--red);color:#fff}
+#horn{right:104px;bottom:108px;width:60px;height:60px;font-size:15px}
+#pedals #nit{right:20px;bottom:138px;width:76px;height:76px;font-size:17px;color:#fff;background:linear-gradient(to top,#1f7bff var(--n,50%),#23344f var(--n,50%))}
+#pedals #nit.on{background:#ff6a00;box-shadow:0 0 0 6px rgba(255,170,40,.6)}#pedals #nit.lo{opacity:.6}
+#zone{display:none;position:absolute;left:0;right:0;top:38%;bottom:0;pointer-events:auto;touch-action:none}
+#al,#ar{position:absolute;bottom:128px;width:74px;height:92px;opacity:.5;pointer-events:none}#al{left:14px}#ar{right:14px;display:none}#al.on,#ar.on{opacity:1}
+#al svg,#ar svg{width:100%;height:100%}
+.easy #pad,.easy #gas{display:none}.easy #zone{display:block}
+.easy #pedals #brk{right:auto;left:18px;bottom:26px;width:88px;height:88px;font-size:18px}.easy #pedals #nit{right:18px;bottom:26px;width:100px;height:100px;font-size:21px}.easy #pedals #horn{right:34px;bottom:auto;top:auto;bottom:240px}.easy #ar{display:block;bottom:136px}.easy #al{bottom:136px}
+#nbw{display:block;height:8px;margin-top:5px;border:2px solid var(--ink);border-radius:5px;background:#cfd8d8;overflow:hidden}#nb{display:block;height:100%;width:50%;background:#1f7bff}.fast #nb{background:#ff6a00}#speed.fast{background:var(--gold)}
+#pedals #drf{right:104px;bottom:178px;width:72px;height:72px;font-size:17px;background:#23344f;color:#fff}#pedals #drf.dn{background:#e2541b;transform:translateX(var(--x,0px)) scale(.95)}.easy #pedals #drf{right:128px;bottom:22px;width:84px;height:84px;font-size:18px}
+#pedals button.dn{transform:scale(.92);opacity:1}
+.touch #speed{bottom:auto;top:146px;left:12px;transform:none;font-size:20px;text-align:left}
+.touch #speed small{display:none}.touch:not(.mission) #road{margin-top:32px}
+.touch.mission #speed{top:238px}.touch:has(#want:not([hidden])) #speed{top:184px}.touch.mission:has(#want:not([hidden])) #speed{top:276px}
+.touch #toast{top:37%;font-size:20px}
+@media(max-height:480px){#pedals #drf,.easy #pedals #drf{right:206px;bottom:28px;width:76px;height:76px}.easy #al,.easy #ar{bottom:118px;width:60px;height:74px}.easy #pedals #horn{bottom:34px;right:132px}.credit{bottom:auto;top:8px}#menu{padding-block:14px}#menu header p{margin-top:8px}#bar{height:10px;max-width:420px;margin-top:12px;border:2px solid var(--ink);border-radius:6px;background:var(--plate);overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--red)}
+.from{display:flex;align-items:center;gap:10px;margin-top:14px;width:max-content;max-width:100%;background:var(--plate);border:2px solid var(--ink);border-radius:8px;padding:2px 6px 2px 14px;font-weight:700}
+select{font:700 16px "Baloo 2",system-ui,sans-serif;color:var(--ink);background:var(--gold);border:0;border-radius:5px;min-height:40px;padding:4px 8px;max-width:210px}select:focus-visible{outline:3px solid var(--teal)}
+.credit{position:fixed;right:10px;bottom:6px;font-size:13px;color:var(--ink);background:rgba(255,253,246,.82);border-radius:4px;padding:0 7px}.credit a{color:inherit}
+#menu .keys{margin-top:10px;padding-block:4px}#menu footer{max-width:640px}
+#sys{right:148px;top:12px;display:grid;grid-template-columns:1fr 1fr}.touch #toast,#toast{top:122px;left:54%;font-size:18px}#life{left:112px;top:65px;transform:none;padding:4px 6px}#nav{top:62px}.touch #speed,.touch.mission #speed{top:12px;left:112px;font-size:20px;padding:7px 11px 5px}#tl{max-width:270px;gap:4px}#road{display:none}}
+</style>
+<div id="lap" aria-hidden="true" style="position:fixed;inset:0;background:#05060a;opacity:0;pointer-events:none"></div>
+<div id="hud" hidden>
+  <div id="tl"><div id="time" class="plate">2:00</div><div id="cash" class="plate">₹0</div><div id="want" class="plate" role="status" hidden></div><div id="road" class="plate"></div><div id="dest" class="plate" hidden><span><b id="destn"></b> <i id="destd"></i></span><button id="destx" aria-label="Nishaan hatao">×</button></div>
+    <div id="job" class="plate"><span id="jobt"></span><div id="heat"><i></i></div><small id="jobs"></small><ol id="rlist"></ol><div id="hp"><span>Dum</span><b><i id="hpb"></i></b></div></div></div>
+  <div id="fbt" role="group" aria-label="Maarne ke button"><button id="djan"><kbd>Z</kbd><span>Janjeer</span></button><button id="dlat"><kbd>X</kbd><span>Laat</span></button></div><div id="rpos" class="plate" role="status" hidden><b id="rp1">1</b><span id="rp2">/ 3</span></div><div id="rcd" aria-live="assertive" hidden></div>
+  <div id="life" class="plate" role="img" aria-label="4 life bachi"><svg viewBox="0 0 24 22"><path d="M12 20.5C4 14.6 1.5 11 1.5 7.2 1.5 4 4 1.6 7 1.6c2 0 3.900 1 5 2.800C13.100 2.600 15 1.600 17 1.600c3 0 5.500 2.400 5.500 5.600 0 3.800-2.500 7.400-10.500 13.300Z"/></svg><svg viewBox="0 0 24 22"><path d="M12 20.5C4 14.6 1.5 11 1.5 7.2 1.5 4 4 1.6 7 1.6c2 0 3.900 1 5 2.800C13.100 2.600 15 1.600 17 1.600c3 0 5.500 2.400 5.500 5.600 0 3.800-2.500 7.400-10.500 13.300Z"/></svg><svg viewBox="0 0 24 22"><path d="M12 20.5C4 14.6 1.5 11 1.5 7.2 1.5 4 4 1.6 7 1.6c2 0 3.900 1 5 2.800C13.100 2.600 15 1.600 17 1.600c3 0 5.500 2.400 5.500 5.600 0 3.800-2.500 7.400-10.500 13.300Z"/></svg><svg viewBox="0 0 24 22"><path d="M12 20.5C4 14.6 1.5 11 1.5 7.2 1.5 4 4 1.6 7 1.6c2 0 3.900 1 5 2.800C13.100 2.600 15 1.600 17 1.600c3 0 5.500 2.400 5.500 5.600 0 3.800-2.500 7.400-10.500 13.300Z"/></svg></div>
+  <div id="nav" hidden aria-hidden="true"><svg id="navi" viewBox="0 0 48 56"><path d="M24 3 45 28H32V53H16V28H3Z"/></svg></div>
+  <canvas id="map" width="248" height="248" role="button" tabindex="0" aria-label="Naqsha kholo"></canvas><div id="mapt" aria-hidden="true">Naqsha</div>
+  <div id="sys"><button id="brad">Radio</button><button id="bfeel">Feel</button><button id="bsound">Sound on</button><button id="bpause">Pause</button></div>
+  <div id="toast" role="status"></div>
+  <div id="speed" class="plate"><span id="kmh">0</span> km/h<b id="gear" aria-label="Gear">N</b><small>UP 32 KB 0420</small><i id="nbw" aria-hidden="true"><i id="nb"></i></i></div>
+  <div id="touch" hidden><div id="zone"></div><div id="al"><svg viewBox="0 0 74 92" aria-hidden="true"><path d="M58 10 14 46 58 82 46 46Z" fill="#fffdf6" stroke="#1c1418" stroke-width="5" stroke-linejoin="round"/></svg></div><div id="ar"><svg viewBox="0 0 74 92" aria-hidden="true"><path d="M16 10 60 46 16 82 28 46Z" fill="#fffdf6" stroke="#1c1418" stroke-width="5" stroke-linejoin="round"/></svg></div><div id="pad"><div id="stick"><i></i></div></div>
+    <div id="pedals"><button id="horn">Horn</button><button id="lat">Laat</button><button id="jan">Janjeer</button><button id="nit">Nitro</button><button id="brk">Brake</button><button id="drf">Drift</button><button id="gas">Race</button></div></div>
+</div>
+
+<style>
+.sheet{position:fixed;inset:0;display:grid;place-items:center;background:rgba(28,20,24,.45);padding:16px;overflow:auto}
+.card{background:var(--plate);border:3px solid var(--ink);border-radius:12px;padding:20px 22px;width:min(420px,100%)}
+.card h2{margin:0 0 8px;font:400 40px/1 Modak,"Baloo 2",system-ui,sans-serif;color:var(--red)}
+.card p{margin:0 0 14px}
+#big{font-size:54px;font-weight:800;line-height:1}
+#stats{margin:8px 0 18px;padding:0;list-style:none}
+#stats li{display:flex;justify-content:space-between;border-top:2px solid var(--ink);padding:5px 0}
+#stats b{font-variant-numeric:tabular-nums}
+.credit button{all:unset;cursor:pointer;text-decoration:underline;padding:6px 2px}.credit button:focus-visible{outline:3px solid var(--red)}.credl{text-align:left;max-height:calc(100dvh - 40px);overflow:auto}.credl p,.credl li{font-size:15px;line-height:1.4}.credl ul{padding-left:18px;margin:10px 0;display:block;list-style:disc}.credl li{display:list-item;padding:3px 0;border:0}
+#feel{position:fixed;right:12px;top:12px;bottom:12px;width:min(310px,calc(100% - 24px));overflow:auto;background:var(--plate);border:3px solid var(--ink);border-radius:12px;padding:14px 18px}
+#feel h2{margin:0;font-size:24px;line-height:1.1}
+#feel>p{margin:4px 0 10px;font-size:14px}
+#feel label{display:grid;grid-template-columns:1fr auto;font-weight:700;font-size:15px}
+#feel input{grid-column:1/-1;width:100%;height:34px;accent-color:var(--red);margin:0}
+#feel .row{margin-top:10px;gap:8px}#feel .row button{font-size:15px}
+</style>
+<div class="sheet" id="cred" hidden><div class="card credl"><h2>Credits</h2><p>In logon ke models is game mein lage hain. Size, rang aur likhai badli gayi hai.</p><ul>
+<li>Auto: <a href="https://sketchfab.com/3d-models/auto-rickshaw-44776bcb34e04c1a8b9c18a70376304e">Auto Rickshaw</a>, rSquare</li>
+<li>Khana thela: <a href="https://sketchfab.com/3d-models/indian-street-food-cart-and-vendor-c2106d6c043f486c8f17275c315326d8">Indian street food cart and vendor</a>, Mrinal Kukreti</li>
+<li>Policewala: <a href="https://sketchfab.com/3d-models/indian-police-officer-male-3d-model-fts-cabe01a490a4428aa0c9f1be4ab55a29">Indian police officer</a>, sunnykhude</li>
+<li>Barricade: <a href="https://sketchfab.com/3d-models/delhi-police-security-barricade-3d-model-f17ecc171f3441ceb0e9effd90f31c1f">Police Security Barricade</a>, InnoFrame</li>
+<li>Bijli 400: <a href="https://sketchfab.com/3d-models/low-poly-motorcycle-2-9e79295e99654e2a9fa930b5139a7d84">Low-Poly Motorcycle 2</a>, Sidra</li><li>Sadak, mitti aur concrete ki scan ki hui tasveerein: <a href="https://polyhaven.com">Poly Haven</a> aur <a href="https://ambientcg.com">ambientCG</a> (CC0)</li><li>Engine ki awaaz: <a href="https://github.com/ange-yaghi/engine-sim">engine-sim</a>, Ange Yaghi (MIT). Asli bike ke hisse: Triumph, <a href="https://freesound.org/people/lonemonk/sounds/107228/">lonemonk</a> aur Moped Motor, <a href="https://freesound.org/people/JustinBW/sounds/78651/">JustinBW</a> (CC BY), Motorbike Idling, lmbubec (CC0)</li><li>Gaadiyon ke horn: <a href="https://freesound.org/people/alukahn/sounds/144137/">alukahn</a>, <a href="https://freesound.org/people/Xampi8/sounds/153057/">Xampi8</a>, <a href="https://freesound.org/people/han1/sounds/19026/">han1</a> (CC BY), baaki toiletrolltube, genel, krissyeliot, guitarguy1985 (CC0). Sab kaat kar aur sur badal kar lagaye hain</li><li>Takkar, Nitro, sikke, tyre, log aur gaay: SFX Kit by Wyzowl, Kenney, rubberduck, Warfork, audible-edge, felix.blume, laribum, ReadeOnly, soundmary, mffm aur fastson (CC0)</li><li>Radio: teeno station ke gaane is game ke liye hi banaye gaye hain. Saaz: FluidR3 GM, Frank Wen (MIT). Tabla aur drum: Sonic Pi samples (CC0). RJ ki awaaz computer ki hai: <a href="https://github.com/hexgrad/kokoro">Kokoro</a> (Apache 2.0). Station, RJ aur ads sab kaalpanik hain</li></ul>
+<p>Upar wale sab <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> par hain. Nawab 350 grab3d ki bike se bani hai, CC0. Hero ka sharir MakeHuman ke model par bana hai, CC0. Rumi Darwaza, e-rickshaw, Mileage Raja 100, Toofan 200, thele, rider, shaam aur raat ka aasmaan, street lamp, railing, khadanja sadak, Husainabad ka gate, Ghantaghar, tanga, ghoda, raahgir, khudai wali machine, police bike aur SUV, baraat, riverfront, haveli aur kebab ki dukaan Ricky ki images se bani hain.</p><button id="ccred" class="main">Theek hai</button></div></div>
+<aside id="feel" hidden><h2>Bike ka feel</h2><p>Chalate hue badlo. Jo sahi lage, copy karke mujhe bhej do.</p><p><b id="fps">… FPS</b></p><div id="sliders"></div><p style="margin:10px 0"><button id="bcin">Film look: on</button> <button id="bkamp">Screen kaampna: on</button></p><p style="margin:12px 0 6px;font-weight:700;font-size:15px">Awaazein suno</p><div class="row" id="sounds" style="margin:0"></div>
+  <div class="row"><button id="fcopy">Copy settings</button><button id="freset">Reset</button><button id="bctl">Control</button><button id="fclose">Band karo</button></div></aside>
+<div id="paused" class="sheet" hidden><div class="card"><h2>Chai break</h2><p>Game ruka hua hai.</p><div class="row"><button class="go" id="resume">Wapas chalo</button><button id="prad">Radio</button><button id="quit">Menu</button></div><label class="from" for="jump" style="background:none;border:0;padding:0;margin-top:16px">Jagah badlo <select id="jump"></select></label></div></div>
+<style>#radst{margin:12px 0 6px;gap:8px}#radst button[aria-pressed=true]{background:var(--red);color:#fff}#radnow{font-weight:700;min-height:1.5em}#radio .vl{display:grid;gap:2px;font-weight:700;margin:0 0 14px}#radv{width:100%;height:34px;accent-color:var(--red);margin:0}#radio .my{border-top:2px solid var(--ink);padding-top:12px;margin-bottom:16px}#radio .my p{margin:8px 0 0;font-size:14px}#radio .card{max-height:calc(100dvh - 32px);overflow:auto}</style>
+<div id="radio" class="sheet" hidden><div class="card" role="dialog" aria-labelledby="radh"><h2 id="radh">Radio</h2><div class="row" id="radst"></div><p id="radnow" role="status"></p><label class="vl" for="radv">Radio ki awaaz<input id="radv" type="range" min="0" max="1" step=".05"></label><div class="my"><div class="row"><button id="mypick">Apna gaana chuno</button><button id="mydel" hidden>Hatao</button></div><p><span id="mylist"></span>. Gaana aapke phone mein hi rehta hai, kahin upload nahi hota.</p><input id="myfile" type="file" accept="audio/*,.mp3,.m4a,.aac,.ogg,.wav" multiple hidden></div><button class="go" id="rclose">Wapas chalo</button></div></div>
+<style>#map{pointer-events:auto;cursor:pointer;touch-action:manipulation}#map:focus-visible{outline:4px solid var(--gold)}#mapt{position:absolute;right:38px;top:120px;width:72px;text-align:center;background:var(--gold);border:2px solid var(--ink);border-radius:6px;font-weight:800;font-size:13px;line-height:18px}
+#sys{top:150px}#dest{display:flex;align-items:center;gap:8px;background:#0c5d66;color:#fff;font-size:15px;padding:2px 2px 2px 11px;max-width:min(300px,100%)}#dest[hidden]{display:none}#dest span{display:grid;min-width:0;line-height:1.2}#destn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#dest i{font-style:normal;font-weight:600;font-size:13px;white-space:nowrap}#hud #destx{min-height:34px;min-width:38px;padding:0;font-size:22px;line-height:1;background:none;border:0;color:#fff;box-shadow:none}
+.touch.going #speed{top:190px}.touch.mission.going #speed{top:284px}.touch.going:has(#want:not([hidden])) #speed{top:228px}.touch.mission.going:has(#want:not([hidden])) #speed{top:322px}
+#bmap{position:fixed;inset:0;background:var(--plate);display:grid;grid-template:auto 1fr auto/272px 1fr;z-index:5}#bmap[hidden]{display:none}#bmap header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-bottom:3px solid var(--ink);background:var(--gold)}#bmap h2{margin:0;font:400 34px/1 Modak,"Baloo 2",system-ui,sans-serif;color:var(--red)}
+#bml{overflow:auto;border-right:3px solid var(--ink);padding:8px;display:flex;flex-direction:column;gap:6px;overscroll-behavior:contain}#bml button{display:flex;justify-content:space-between;align-items:baseline;gap:10px;text-align:left;font-size:16px;min-height:44px;padding:6px 12px;flex:none}#bml button.ar{background:#f6ead2}#bml small{font-size:13px;font-weight:600;white-space:nowrap;opacity:.75}#bml button[aria-pressed=true]{background:#0c5d66;color:#fff}
+#bmw{position:relative;min-width:0;min-height:0;overflow:hidden}#bmc{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}#bmz{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}#bmz button{min-width:46px;min-height:46px;padding:0 8px;font-size:22px;line-height:1}#bmz #bmme{font-size:14px}
+#bmap footer{grid-column:1/-1;border-top:3px solid var(--ink);padding:10px 14px;display:flex;align-items:center;gap:12px;justify-content:space-between;background:var(--plate)}#bmi{margin:0;font-weight:700;font-size:17px;min-width:0;flex:1}#bmap footer .row{flex:none;gap:8px}#bmgo:disabled{opacity:.45}
+@media(max-width:760px) and (min-height:481px){#dest{max-width:min(152px,calc(50vw - 42px))}#bmap h2{font-size:27px;white-space:nowrap}#bmap header button{white-space:nowrap}#bmap{grid-template:auto 1fr auto auto/1fr}#bmw{grid-row:2}#bml{grid-row:3;flex-direction:row;border-right:0;border-top:3px solid var(--ink);overflow-x:auto;overflow-y:hidden}#bml button{flex-direction:column;gap:0;font-size:15px;white-space:nowrap}#bmap footer{flex-direction:column;align-items:stretch;padding:8px 12px 12px}#bmap footer .row>*{flex:1}}
+@media(max-height:480px){#sys{top:12px!important}#mapt{top:118px}#bmap{grid-template-columns:210px 1fr}#bmap header{padding:3px 12px}#bmap h2{font-size:26px}#bmap footer{padding:5px 12px}.touch.going #speed,.touch.mission.going #speed,.touch.going:has(#want:not([hidden])) #speed,.touch.mission.going:has(#want:not([hidden])) #speed{top:12px}#dest{position:fixed;left:270px;top:12px;max-width:clamp(86px,calc(100vw - 590px),220px);font-size:14px}}</style>
+<div id="bmap" role="dialog" aria-labelledby="bmh" hidden><header><h2 id="bmh">Lucknow ka naqsha</h2><button id="bmx">Band karo</button></header><div id="bml" aria-label="Jagah ke naam"></div><div id="bmw"><canvas id="bmc" role="img" aria-label="Lucknow ka naqsha. Jagah chunne ke liye naam ki list bhi hai."></canvas><div id="bmz"><button id="bmin" aria-label="Bada karo">+</button><button id="bmout" aria-label="Chhota karo">−</button><button id="bmme">Main</button></div></div><footer><p id="bmi" role="status"></p><div class="row"><button id="bmno" hidden>Nishaan hatao</button><button class="go" id="bmgo" disabled>Yahan chalo</button></div></footer></div>
+<style>
+#modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#modes button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:1px;text-align:left;min-height:66px;padding:8px 15px 9px;color:#fff;line-height:1.2;box-shadow:0 4px 0 var(--ink)}
+#modes b{font-size:20px;font-weight:800}#modes span{font-size:14px;font-weight:600}
+#modes button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+#play{background:var(--red)}#race{background:#b01468}#tour{background:var(--teal)}#modes #free{background:var(--gold);color:var(--ink)}
+#modes button:disabled{opacity:1;filter:saturate(.45) brightness(.92)}
+@media(max-width:420px){#modes{gap:8px}#modes button{padding-inline:11px;min-height:60px}#modes b{font-size:17px}#modes span{font-size:13px}}
+@media(min-width:820px) and (max-height:720px){#menu footer{max-width:940px!important}#modes{grid-template-columns:repeat(4,minmax(0,1fr))}#modes b{font-size:18px}}
+@media(max-height:480px){#modes{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#modes button{min-height:48px;padding:6px 10px;justify-content:center}#modes b{font-size:16px}#modes span{display:none}}
+#rpos{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;align-items:baseline;gap:6px;padding:0 14px;font-size:20px}
+#rpos b{font:400 46px/1.15 Modak,"Baloo 2",system-ui,sans-serif;color:#b01468}
+#rlist{display:none;margin:5px 0 0;padding:0;list-style:none;counter-reset:n}.racing #rlist{display:block}
+#rlist li{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;line-height:1.35;counter-increment:n}#rlist li::before{content:counter(n)}#rlist i{width:10px;height:10px;border-radius:50%;border:2px solid var(--ink)}#rlist .me{font-weight:800}
+.racekind #life,.racing #cash,.racebet #job,.racebet #nav,.racebet #road{display:none!important}
+#rcd{position:fixed;left:0;right:0;top:24%;text-align:center;font:400 min(30vh,150px,23vw)/1 Modak,"Baloo 2",system-ui,sans-serif;color:var(--gold);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;pointer-events:none}
+#fbt{position:absolute;right:12px;bottom:14px;display:flex;gap:10px}.touch #fbt,.racebet #fbt{display:none}#fbt button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:92px;min-height:78px;padding:8px 12px;color:#fff;font-size:17px;font-weight:800;box-shadow:0 4px 0 var(--ink)}#djan{background:#3a2b22}#dlat{background:#b01468}#fbt kbd{background:var(--gold);color:var(--ink);border:2px solid var(--ink);border-radius:6px;font:800 18px/1 "Baloo 2",system-ui,sans-serif;padding:3px 10px 1px}#fbt button.dn{transform:translateY(4px);box-shadow:none;filter:brightness(1.35)}
+#hp{display:none;align-items:center;gap:7px;margin-top:5px;font-size:13px;font-weight:700}.racing #hp{display:flex}#hp b{flex:1;height:11px;border:2px solid var(--ink);border-radius:6px;background:#cfd8d8;overflow:hidden;min-width:70px}#hp i{display:block;height:100%;width:100%;background:#2f9e44;transition:width .15s}#hp.low i{background:var(--red)}#hp.hit b{animation:hph .4s}@keyframes hph{30%{transform:scale(1.08);border-color:var(--red)}}@media(prefers-reduced-motion:reduce){#hp.hit b{animation:none}}
+#pedals #lat,#pedals #jan{color:#fff;font-size:17px;font-weight:800}.easy #pedals #horn{bottom:340px;right:30px}body:not(.easy) #pedals #horn{right:126px;bottom:196px}
+#pedals #lat{left:18px;right:auto;bottom:244px;width:84px;height:84px;background:#b01468}#pedals #jan{right:18px;bottom:244px;width:84px;height:84px;background:#3a2b22;font-size:15px}
+body:not(.easy) #pedals #lat{left:auto;right:200px;bottom:112px;width:74px;height:74px}body:not(.easy) #pedals #jan{right:112px;bottom:112px;width:74px;height:74px}
+@media(max-width:480px){body:not(.easy) #pedals #lat{right:106px;bottom:260px}body:not(.easy) #pedals #jan{right:20px;bottom:226px}body:not(.easy) #pedals #horn{right:30px;bottom:312px}}
+@media(max-height:480px){.easy #pedals #lat{left:118px;bottom:28px;width:78px;height:78px}.easy #pedals #jan{right:296px;bottom:28px;width:74px;height:74px}.easy #pedals #horn{right:132px;bottom:34px}}
+#rcd.pop{animation:rcd .9s ease-out}@keyframes rcd{0%{transform:scale(1.5);opacity:0}18%{transform:scale(1);opacity:1}}@media(prefers-reduced-motion:reduce){#rcd.pop{animation:none}}
+#bet{background:none;place-items:end center}#bet .card{width:min(520px,100%);padding:16px 20px 18px}@media(min-width:760px){#bet{place-items:center end;padding-right:clamp(16px,4vw,60px)}#bet .card{width:min(430px,46%)}}@media(min-width:481px) and (min-height:481px){.racing #nav{top:84px}}@media(max-width:480px){.racing #nav{top:96px;left:63%}.racing #road{display:none}}#over .row button{flex:1 1 auto}#bet h2{color:#b01468;font-size:34px}#bet p{margin:0 0 8px}
+#betc{float:right;margin:0 0 4px 12px;background:var(--gold);border:2px solid var(--ink);border-radius:7px;padding:2px 10px;font-weight:800}
+#bets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}#bets button{padding-inline:4px;font-size:18px;font-weight:800;min-height:48px}#bets [aria-pressed=true]{background:#b01468;color:#fff}#bets :disabled{opacity:.4}
+#betp{font-weight:700}#betgo{flex:1 1 190px;background:#b01468}#betno{flex:0 1 auto}
+@media(max-height:480px){#bet{place-items:end}#bet .card{width:min(400px,60%);padding:10px 14px}#bet h2{font-size:25px;margin:0 0 2px}#bet p{font-size:14px;margin:0 0 4px}#bets{margin:6px 0}#bets button{min-height:44px}#betgo{min-height:46px;font-size:17px}#rpos{top:12px;left:250px;transform:none;padding:0 10px}#menu .credit{bottom:auto;height:max-content}#over .card{width:min(620px,100%);padding:12px 18px}#over .card h2{font-size:30px;margin:0}#over #big{font-size:34px}#stats{columns:2;column-gap:26px;margin:6px 0 10px}#stats li{break-inside:avoid}#rpos b{font-size:36px}#rlist li{font-size:13px;line-height:1.2}}
+</style>
+<div id="bet" class="sheet" role="dialog" aria-labelledby="betn" hidden><div class="card"><span id="betc">₹500</span><h2 id="betn">Race</h2><p id="betd"></p><p id="betw"></p><div id="bets" role="group" aria-label="Shart kitni"></div><p id="betp"></p><div class="row"><button class="go" id="betgo">Shart lagao, race shuru</button><button id="betno">Nahi abhi</button></div></div></div>
+<div id="over" class="sheet" hidden><div class="card"><h2 id="oh">Time khatam</h2><div id="big">₹0</div><ul id="stats"></ul><div class="row"><button class="go" id="again">Ek aur round</button><button id="rnext" hidden>Doosri race</button><button id="tomenu">Menu</button></div></div></div>
+
