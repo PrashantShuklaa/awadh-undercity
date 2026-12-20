@@ -1829,7 +1829,7 @@ const STATS='https://awadh-stats.rickycreation97.workers.dev',STON=/(^|\.)github
 const SU=(()=>{let u=store.get('lr-uid');if(typeof u!=='string'||!/^[a-z0-9]{8,40}$/.test(u)){u=(Math.random().toString(36).slice(2)+Date.now().toString(36)).replace(/[^a-z0-9]/g,'').slice(0,20);store.set('lr-uid',u)}return u})();
 function trk(e){if(!STON)return;try{fetch(STATS+'/e',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({u:SU,e}),keepalive:true}).catch(()=>{})}catch(_){}}
 const LK={me:store.get('lr-liked')?1:0,n:null};
-function lkUi(){const b=$('like');if(!b)return;b.classList.toggle('on',!!LK.me);b.setAttribute('aria-pressed',LK.me?'true':'false');b.querySelector('i').textContent=LK.me?'❤️':'🤍';const n=LK.n==null?'':LK.n.toLocaleString('en-IN');$('lkn').textContent=LK.me?(n||'Pasand hai'):('Pasand aaya?'+(n?' · '+n:''))}
+function lkUi(){const b=$('like');if(!b)return;b.classList.toggle('on',!!LK.me);b.setAttribute('aria-pressed',LK.me?'true':'false');b.querySelector('i').textContent=LK.me?'❤️':'🤍';const n=LK.n?LK.n.toLocaleString('en-IN'):'';$('lkn').textContent=LK.me?(n||'Pasand hai'):('Pasand aaya?'+(n?' · '+n:''))}
 setTimeout(()=>{trk('open');lkUi();if(STON)fetch(STATS+'/likes?u='+SU).then(r=>r.json()).then(d=>{if(typeof d.n==='number')LK.n=d.n;if(d.me){LK.me=1;store.set('lr-liked',1)}lkUi()}).catch(()=>{});
  $('like').addEventListener('click',()=>{const b=$('like');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');if(LK.me)return;LK.me=1;store.set('lr-liked',1);if(LK.n!=null)LK.n++;lkUi();trk('like');
   if(STON)fetch(STATS+'/like',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({u:SU})}).then(r=>r.json()).then(d=>{if(typeof d.n==='number'){LK.n=d.n;lkUi()}}).catch(()=>{})})},0);
