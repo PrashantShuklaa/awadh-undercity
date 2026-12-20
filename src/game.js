@@ -1852,10 +1852,11 @@ setTimeout(()=>{gfxTo(GLV[GFX]);$('gfx').value=GFX},0);
 $('gfx').addEventListener('change',()=>{const v=$('gfx').value;store.set('lr-gfx',v);const p=Math.min(devicePixelRatio||1,v==='high'?(coarse?1.35:1.5):v==='med'?(coarse?1.1:1.25):(coarse?.85:1));PRMAX=p;PRMIN=v==='low'?.55:coarse?.62:.7;Q.pr=Math.min(Q.pr,p);if(v!=='low')Q.pr=p;size();if(GLV[v]>level){gfxTo(GLV[v]);toast('Graphics: '+$('gfx').selectedOptions[0].text)}else toast(GLV[v]<level?'Graphics '+$('gfx').selectedOptions[0].text+': poora asar game dobara kholne pe':'Graphics: '+$('gfx').selectedOptions[0].text);$('gfx').blur()});
 /* phones: fullscreen, turn the phone, no zoom gestures */
 const FSOK=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled),fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
-function goFS(on){try{if(on&&!fsEl()){const d=document.documentElement,p=d.requestFullscreen?d.requestFullscreen({navigationUI:'hide'}):d.webkitRequestFullscreen&&d.webkitRequestFullscreen();Promise.resolve(p).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{})}else if(!on&&fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}}catch(e){}}
-function fsLab(){const b=$('bfs');if(!b)return;b.hidden=!(FSOK&&document.body.classList.contains('touch'));b.lastElementChild.textContent=fsEl()?'Chhota':'Full'}
+let FSW=false;function goFS(on){FSW=!!on;try{if(on&&!fsEl()){const d=document.documentElement,p=d.requestFullscreen?d.requestFullscreen({navigationUI:'hide'}):d.webkitRequestFullscreen&&d.webkitRequestFullscreen();Promise.resolve(p).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{})}else if(!on&&fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}}catch(e){}}
+function fsLab(){const b=$('bfs');if(!b)return;b.hidden=!(FSOK&&document.body.classList.contains('touch'));$('rotgo').hidden=b.hidden;b.lastElementChild.textContent=fsEl()?'Chhota':'Full'}
 document.addEventListener('fullscreenchange',fsLab);document.addEventListener('webkitfullscreenchange',fsLab);
-on('bfs',()=>goFS(!fsEl()));
+on('bfs',()=>goFS(!fsEl()));$('rotgo').addEventListener('click',()=>{audioOn();goFS(true)});
+document.addEventListener('pointerdown',e=>{if(FSW&&FSOK&&!fsEl()&&document.body.classList.contains('touch')&&!(e.target.closest&&e.target.closest('#bfs,#mypick,input,select')))goFS(true)},true);
 addEventListener('touchstart',()=>setTimeout(fsLab,0),{once:true,passive:true});setTimeout(fsLab,0);
 {const pr=()=>{if(document.body.classList.contains('touch')&&innerHeight>innerWidth&&G.mode==='play')pause(true)};addEventListener('resize',pr);addEventListener('orientationchange',()=>setTimeout(pr,200))}
 document.addEventListener('gesturestart',e=>e.preventDefault());document.addEventListener('gesturechange',e=>e.preventDefault());
