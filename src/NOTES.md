@@ -202,3 +202,9 @@ Draw with LR.show() (film look = CIN, switch in Feel panel, turns itself off on 
 - Test /tmp/ak12.py (owner of sb wins ng → list raja,toofan,nawab,sb,ng,bijli), ak5 close view.
 - imp58b FIX: akng.py had put the ng alias outside the for-loop in needFight → ReferenceError → FGT never loaded → no fighter (ME.f undefined), no blows anywhere. Now braced. Quick check after any change: /tmp/kk1.py (ME.f exists) + bd3/dm1/fh1/pl2/ak9.
 - imp59 nightdev.py: Battle (dev) Time list shows only Night / Storm Night (other options hidden+disabled); switching to Battle sets night (remembers lr-todd), other modes restore lr-tod. Test /tmp/nd1.py. Public link: https://sssricky97.github.io/awadh-undercity/ (GitHub Pages from main /root, .nojekyll).
+
+## 20 Dec: AKKI -> Paul (LOCAL ONLY, not pushed / not in artifact yet)
+- imp50/paul.py (last step): every shown 'AKKI' -> 'Paul' in game.js/head.html (40). Store keys lr-akki*, files data/akki*, code names AK*, unchanged.
+- New Paul photo (long wavy hair + gold aviators) -> data/akki_shop.webp (1600x900 from user's 1672x941). Face crops changed to 74.1% 12.1%/750% (call + offer avatar).
+- New 3D Paul from user's long-hair sheet (/mnt/user-data/uploads/4c55ca51-image.png): /home/claude/paul/seg.py cuts f,sl,b,sr (order left->right: front, left-side, back, right-side; BGR+alpha), build.py -> data/akki.json + akki.webp. Old files backed up in /home/claude/paul/old/.
+- At publish: copy index.html, data/akki.json, data/akki.webp, data/akki_shop.webp, src steps; also redeploy stats worker label 'AKKI race' -> 'Paul race'.
