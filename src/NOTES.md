@@ -208,3 +208,14 @@ Draw with LR.show() (film look = CIN, switch in Feel panel, turns itself off on 
 - New Paul photo (long wavy hair + gold aviators) -> data/akki_shop.webp (1600x900 from user's 1672x941). Face crops changed to 74.1% 12.1%/750% (call + offer avatar).
 - New 3D Paul from user's long-hair sheet (/mnt/user-data/uploads/4c55ca51-image.png): /home/claude/paul/seg.py cuts f,sl,b,sr (order left->right: front, left-side, back, right-side; BGR+alpha), build.py -> data/akki.json + akki.webp. Old files backed up in /home/claude/paul/old/.
 - At publish: copy index.html, data/akki.json, data/akki.webp, data/akki_shop.webp, src steps; also redeploy stats worker label 'AKKI race' -> 'Paul race'.
+
+## 20 Dec: real bike sounds (artifact only, NOT pushed to GitHub yet)
+- Ricky picked Pixabay recordings (raw in /home/claude/sfx/bike/raw, meta2.json; picker artifact 407902ac..., engine A/B artifact 60d1b4b5...).
+- /home/claude/sfx/eng/rec.py: recordings -> eng_<bike>.json (pitch tracked, loops at rpm labels). NEW for raja, toofan, nawab, sb. bijli + ng kept OLD (too few recordings). Old files: /home/claude/sfx/extra/eng_before/.
+- /home/claude/sfx/extra/mk.py adds to awaaz.json: estart (ride start), e_bike (scooter loop for two-wheelers in traffic), bpass0-2 (pass-bys). Old: sfx/extra/awaaz_before.json.
+- imp50/sfx.py: shot('estart') at ride start; 4th traffic slot e_bike for c.m.two; pass-by at3('bpass') when a fast two-wheeler closes in ~1 s.
+- To push: index.html, data/awaaz.json, data/eng_{raja,toofan,nawab,sb}.json, src steps.
+
+## 20 Dec: mobile (artifact only, NOT pushed yet)
+- imp50/mobile.py (before paul.py): 2-D floating joystick in #pad (up=touch.gas, down=touch.brk, sideways=touch.x), #gas/#brk hidden in Manual on touch; right buttons re-laid (#nit #drf #jan #lat #horn) + new #cam; #bfs fullscreen in #sys (hidden where unsupported, e.g. iPhone Safari); auto fullscreen + landscape lock on Start (lr-nofs=1 turns off); #rot "Phone ghumao" overlay in portrait + auto pause; gesture/dblclick/pinch/long-press blocked on touch; Graphics select #gfx (lr-gfx low/med/high; phone default low, med on strong phones) -> start pixel ratio + start level of the slow-frame ladder (GLV high0 med1 low4: fewer trees/people/cars, smaller ring, shadows off, giants i>2 hidden); small landscape (<=700px) menu compact layout. CSS block appended after the LAST </style> of head.html (later blocks override earlier ones).
+- Tests: /tmp/mob1.py android|iphone|small (Chromium emulation; WebKit could not be installed here), /tmp/desk.py.
