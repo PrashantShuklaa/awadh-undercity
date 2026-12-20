@@ -56,7 +56,7 @@ button.go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 #over .shr2{width:52px;min-height:46px;border-radius:12px;font-size:20px;cursor:pointer}
 </style>
 </head>
-<body><div id="rot" role="alert"><div class="rph" aria-hidden="true">📱</div><b>Phone ghumao</b><span>Awadh Undercity aada (landscape) pakad ke khelo</span><button id="rotgo" hidden>▶ Aada karke kholo</button></div>
+<body><div id="rot" role="alert"><div class="rc"><svg class="rph" viewBox="0 0 64 64" aria-hidden="true"><rect class="ph" x="22" y="10" width="20" height="36" rx="4"/><circle cx="32" cy="41" r="1.6"/><path class="ar" d="M50 40a20 20 0 0 1-14 14m0 0 5 1m-5-1 2-5"/></svg><b>Rotate your phone</b><span>Landscape mein khelo</span><button id="rotgo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>Full screen<small>Recommended</small></button></div></div>
 <canvas id="view" aria-label="Game ka 3D view"></canvas>
 
 <style>
@@ -485,9 +485,17 @@ body:not(.easy) #pedals #lat{left:auto;right:200px;bottom:112px;width:74px;heigh
 html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
 .touch,.touch *{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .touch{-webkit-user-select:none;user-select:none}.touch canvas{touch-action:none}
-#rot{display:none;position:fixed;inset:0;z-index:2147483000;background:#0d1220;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;font:700 22px "Baloo 2",system-ui,sans-serif}
-#rot span{font:500 15px system-ui,sans-serif;color:#b9c1d6;max-width:280px}
-#rot .rph{font-size:64px;animation:rph 1.8s ease-in-out infinite}@keyframes rph{0%,25%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}
+#rot{display:none;position:fixed;inset:0;z-index:2147483000;align-items:center;justify-content:center;padding:20px;background:rgba(8,11,20,.38);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+#rot .rc{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:18px 20px 16px;border-radius:20px;background:rgba(17,15,25,.82);border:1px solid rgba(255,255,255,.16);box-shadow:0 14px 40px rgba(0,0,0,.45);color:#fff;max-width:280px}
+#rot b{font:800 19px "Baloo 2",system-ui,sans-serif}#rot span{font:500 13px system-ui,sans-serif;color:#b9c1d6}
+#rot .rph{width:62px;height:62px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#rot .rph circle{fill:#fff;stroke:none}#rot .rph .ar{stroke:#ffc21a}
+#rot .rph .ph,#rot .rph circle{transform-origin:32px 28px;animation:rph 2s ease-in-out infinite}
+@keyframes rph{0%,20%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+#rot button{margin-top:8px;display:grid;grid-template-columns:auto auto;align-items:center;column-gap:8px;min-height:48px;padding:6px 20px;border-radius:999px;border:0;background:#ffc21a;color:#1b1300;font:800 16px "Baloo 2",system-ui,sans-serif;cursor:pointer}
+#rot button svg{grid-row:span 2;width:20px;height:20px;fill:none;stroke:#1b1300;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#rot button small{grid-column:2;font:600 11px system-ui,sans-serif;opacity:.75;line-height:1;margin-top:-2px}
+#rot button[hidden]{display:none}
 @media (orientation:portrait){.touch #rot{display:flex}}
 /* joystick: a round base that comes to the thumb */
 .touch:not(.easy) #stick{width:150px;height:150px;border-radius:50%;left:calc(30px + env(safe-area-inset-left));bottom:calc(26px + env(safe-area-inset-bottom));background:rgba(255,253,246,.16);border:3px solid rgba(255,253,246,.55);box-shadow:inset 0 0 0 26px rgba(255,253,246,.06)}
@@ -527,7 +535,6 @@ html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
 .touch #radio .my .row{display:flex!important;gap:6px!important}.touch #radio .my button{min-height:34px!important;padding:3px 12px!important;font:700 13px/1 "Baloo 2",system-ui,sans-serif!important;border-radius:999px!important;background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.2)!important;color:#fff!important;box-shadow:none!important}
 .touch #radio .my p{font-size:11px!important;line-height:1.3!important;color:#9aa4bd!important;margin:6px 0 0!important}
 .touch #rclose{width:100%!important;min-height:38px!important;border-radius:12px!important;font:800 15px "Baloo 2",system-ui,sans-serif!important;background:#ffc21a!important;color:#1b1300!important;border:0!important;box-shadow:none!important;margin:0!important}
-#rot button{margin-top:10px;min-height:48px;padding:8px 22px;border-radius:999px;border:0;background:#ffc21a;color:#1b1300;font:800 17px "Baloo 2",system-ui,sans-serif}
 /* tap targets in the menu */
 .touch #menu select{min-height:44px}.touch #modes button{min-height:52px}.touch #menu .gorow button{min-height:48px}
 </style>
