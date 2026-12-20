@@ -200,3 +200,4 @@ Draw with LR.show() (film look = CIN, switch in Feel panel, turns itself off on 
 - BIKES.ng top 1.45 acc 1.5 f .72 b -.66 r .30; LAMP/EXH/INDP/ERV/kbox entries; FGT + rider r_ng aliases.
 - Ownership bOwn(k): sb needs lr-sb, ng needs lr-ng. AKKI (AKP) rides ng; Race 3 prize is ng (lr-ng); stall shows ng until won. Red Aandhi stays for owners. Roadblock smash works with sb or ng. Offer card l1 tinted green.
 - Test /tmp/ak12.py (owner of sb wins ng → list raja,toofan,nawab,sb,ng,bijli), ak5 close view.
+- imp58b FIX: akng.py had put the ng alias outside the for-loop in needFight → ReferenceError → FGT never loaded → no fighter (ME.f undefined), no blows anywhere. Now braced. Quick check after any change: /tmp/kk1.py (ME.f exists) + bd3/dm1/fh1/pl2/ak9.
