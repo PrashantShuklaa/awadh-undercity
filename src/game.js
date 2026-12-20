@@ -1825,7 +1825,7 @@ function rbSmash(n,o,k){if(!n.dyn||BK!=='sb'&&BK!=='ng'||Math.abs(P.v)<11)return
 function atkHit(f,M,p){const a=ATK.on;if(!a||!a.j||a.j.k!=='hit'||a.j.kd)return false;const r=rel(ME,a);if(Math.sign(r[0])!==f.sd||Math.abs(r[0])>M.r+.9||Math.abs(r[1])>M.f+.9||r[2]>1.6)return false;
   const s=f.sd,cx=Math.cos(p.h)*s,cz=-Math.sin(p.h)*s,j=a.j,k=f.mv==='kick'||f.mv==='chain'?8.5:6.5;Object.assign(j,{kd:1,kt:0,vx:cx*k+P.vx*.5,vz:cz*k+P.vz*.5,spin:rr(-6,6),l:0,d:1});
   dmBlow(ME,a,f.mv,cx,cz,(p.x+a.x)/2,(p.z+a.z)/2);at3(f.mv==='kick'||f.mv==='fist'?'thud':'hit',a.x,a.z,1,{ref:20});shout(a,1,rr(1.1,1.3));pow3(a.x,1.8,a.z,'K.O.!','ko');G.ko=(G.ko||0)+1;slowmo(.35,1.5);toast(pick(['Hawa-baaz ko hawa mein hi gira diya!','Pehle hi thok diya!','Mukka maarne aaya tha, khud ud gaya!']),false,1600);return true}
-const STATS='https://awadh-stats.rickycreation97.workers.dev',STON=/(^|\.)github\.io$/.test(location.hostname)||!!window.LR_TRK;
+const STATS='https://awadh-stats.rickycreation97.workers.dev',STON=(/(^|\.)github\.io$/.test(location.hostname)||!!window.LR_TRK)&&!navigator.webdriver&&!/bot|crawl|spider|slurp|Google-InspectionTool|Googlebot|HeadlessChrome|Lighthouse|PTST|facebookexternalhit|WhatsApp/i.test(navigator.userAgent);
 const SU=(()=>{let u=store.get('lr-uid');if(typeof u!=='string'||!/^[a-z0-9]{8,40}$/.test(u)){u=(Math.random().toString(36).slice(2)+Date.now().toString(36)).replace(/[^a-z0-9]/g,'').slice(0,20);store.set('lr-uid',u)}return u})();
 function trk(e){if(!STON)return;try{fetch(STATS+'/e',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({u:SU,e}),keepalive:true}).catch(()=>{})}catch(_){}}
 const LK={me:store.get('lr-liked')?1:0,n:null};

@@ -16,7 +16,7 @@ r("function begin(kind){","function begin(kind){trk('start');trk('m_'+kind);")
 r("function raceEnd_(){","function raceEnd_(){trk('race_done');if(RC.pos===1)trk('race_win');")
 r("function akEnd(){const a=RC.ak;if(!a){AKL.lv=0;return}","function akEnd(){const a=RC.ak;if(!a){AKL.lv=0;return}trk(a.test?'ak_test':'ak_race');")
 r("store.set('lr-ng',1)","store.set('lr-ng',1);trk('ak_ng')")
-r("function palDown(u,side,",r'''const STATS='https://awadh-stats.rickycreation97.workers.dev',STON=/(^|\.)github\.io$/.test(location.hostname)||!!window.LR_TRK;
+r("function palDown(u,side,",r'''const STATS='https://awadh-stats.rickycreation97.workers.dev',STON=(/(^|\.)github\.io$/.test(location.hostname)||!!window.LR_TRK)&&!navigator.webdriver&&!/bot|crawl|spider|slurp|Google-InspectionTool|Googlebot|HeadlessChrome|Lighthouse|PTST|facebookexternalhit|WhatsApp/i.test(navigator.userAgent);
 const SU=(()=>{let u=store.get('lr-uid');if(typeof u!=='string'||!/^[a-z0-9]{8,40}$/.test(u)){u=(Math.random().toString(36).slice(2)+Date.now().toString(36)).replace(/[^a-z0-9]/g,'').slice(0,20);store.set('lr-uid',u)}return u})();
 function trk(e){if(!STON)return;try{fetch(STATS+'/e',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({u:SU,e}),keepalive:true}).catch(()=>{})}catch(_){}}
 const LK={me:store.get('lr-liked')?1:0,n:null};
