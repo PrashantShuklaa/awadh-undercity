@@ -1866,6 +1866,8 @@ document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault
 document.addEventListener('contextmenu',e=>{if(document.body.classList.contains('touch'))e.preventDefault()});
 /* camera button */
 {const c=$('cam');c.addEventListener('pointerdown',e=>{e.preventDefault();c.classList.add('dn');camMode=(camMode+1)%3;camSnap=true});for(const n of['pointerup','pointercancel'])c.addEventListener(n,()=>c.classList.remove('dn'))}
+function shareGo(src){sfx('menu');trk('share');trk('share_'+src);const t=shText(),u=SH.u+'?s='+src;if(navigator.share&&document.body.classList.contains('touch')){navigator.share({title:'Awadh Undercity',text:t,url:u}).catch(()=>{})}else window.open('https://wa.me/?text='+encodeURIComponent(t+' '+u),'_blank','noopener')}
+setTimeout(()=>{$('shm').addEventListener('click',()=>{SH.k='';shareGo('menu')});$('psh').addEventListener('click',()=>shareGo('pause'))},0);
 function palDown(u,side,vx=Math.cos(u.h)*side*2.6,vz=-Math.sin(u.h)*side*2.6,f=.6){palFly(u,side,vx,vz,f);dmChain(u,side);at3('crash',u.x,u.z,.6,{ref:16,rate:1.1});at3(u.p.r==='didi'&&VAR.aahf?'aahf':'aah',u.x,u.z,.6,{ref:12})}
 /* every step: moves run, shoves die away, friends pick their moment */
 function fightStep(dt){if(!ME.f)return;for(const o of who()){const f=o.me?ME.f:o.p.f;if(!f)continue;const q=atP(o);f.hurt-=dt;f.calm-=dt;if(f.calm<0)f.hp=Math.min(100,f.hp+4*dt);if(downed(o)){f.t=-1;f.px=f.pz=0;continue}
