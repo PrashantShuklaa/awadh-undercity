@@ -50,6 +50,11 @@ button.go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 #menu header .lk.pop i{animation:lkpop .5s}@keyframes lkpop{40%{transform:scale(1.7)}}
 </style>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"b1c42b54d1b9488fa4d61f3cb64e681e"}'></script>
+<style>
+#over .shrow{display:flex;gap:8px;margin-top:12px}
+#over .shr{flex:1;min-height:46px;border-radius:12px;border:2px solid #0d6b38;background:#25d366;color:#05301a;font:800 16px Outfit,system-ui,sans-serif;cursor:pointer}
+#over .shr2{width:52px;min-height:46px;border-radius:12px;font-size:20px;cursor:pointer}
+</style>
 </head>
 <body>
 <canvas id="view" aria-label="Game ka 3D view"></canvas>
@@ -488,5 +493,5 @@ body:not(.easy) #pedals #lat{left:auto;right:200px;bottom:112px;width:74px;heigh
 
 
 <div id="bet" class="sheet" role="dialog" aria-labelledby="betn" hidden><div class="card"><span id="betc">₹0</span><h2 id="betn">Race</h2><p id="betd"></p><p id="betw"></p><div id="bets" role="group" aria-label="Shart kitni"></div><p id="betp"></p><div class="row"><button class="go" id="betgo">Shart lagao, race shuru</button><button id="betno">Nahi abhi</button></div></div></div>
-<div id="over" class="sheet" hidden><div class="card"><h2 id="oh">Time khatam</h2><div id="big">₹0</div><ul id="stats"></ul><div class="row"><button class="go" id="again">Ek aur round</button><button id="rnext" hidden>Doosri race</button><button id="tomenu">Menu</button></div></div></div>
+<div id="over" class="sheet" hidden><div class="card"><h2 id="oh">Time khatam</h2><div id="big">₹0</div><ul id="stats"></ul><div class="row"><button class="go" id="again">Ek aur round</button><button id="rnext" hidden>Doosri race</button><button id="tomenu">Menu</button></div><div class="shrow"><button id="shr" class="shr">📲 WhatsApp pe dost ko bhejo</button><button id="shr2" class="shr2" aria-label="Aur kahin share karo" hidden>🔗</button></div></div></div>
 
