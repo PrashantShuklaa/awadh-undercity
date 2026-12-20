@@ -1,0 +1,11 @@
+# tester feedback: Paul rings only once a visit and never in the menu; a graphics level the player picks stays put
+s=open('/home/claude/game/game.js').read()
+r("function menu(){bank();","function menu(){bank();$('call').hidden=true;AKO.on=0;AKO.t=-1;")
+r("else if(kind==='race'){raceSeek();AKO.t=3.5;AKO.n=0}","else if(kind==='race'){raceSeek();AKO.t=AKO.ses?-1:3.5;AKO.ses=1;AKO.n=0}")
+r("on('akno',()=>{akClose();toast('AKKI: Theek hai, jab mann ho bata dena!',false,2000);AKO.t=60});","on('akno',()=>{akClose();toast('AKKI: Theek hai! Mann ho toh Katta Market aa jaana.',false,2600);AKO.t=-1});")
+r("e.stopImmediatePropagation();akClose();AKO.t=60}","e.stopImmediatePropagation();akClose();AKO.t=-1}")
+r("else if(level<4){level++;","else if(level<4&&!(GFXU&&level>=GLV[GFX])){level++;")
+r("const GLV={high:0,med:1,low:4};","const GLV={high:0,med:1,low:4};let GFXU=store.get('lr-gfxu')===1;if(GFXU&&GFX!=='low')PRMIN=Math.max(PRMIN,PRMAX*.8);")
+r("$('gfx').addEventListener('change',()=>{const v=$('gfx').value;store.set('lr-gfx',v);","$('gfx').addEventListener('change',()=>{const v=$('gfx').value;store.set('lr-gfx',v);store.set('lr-gfxu',1);GFXU=true;")
+r("PRMIN=v==='low'?.55:coarse?.62:.7;","PRMIN=v==='low'?.55:Math.max(coarse?.62:.7,p*.8);")
+open('/home/claude/game/game.js','w').write(s)
