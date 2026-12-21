@@ -58,6 +58,9 @@ function mpOpen(){$('mpn').value=AV.n||'';$('mps').hidden=false;mpUi();if(MP.wan
 setTimeout(()=>{
   const q=new URLSearchParams(location.search).get('room');if(q&&/^[A-Za-z0-9]{4,6}$/.test(q)){MP.want=q.toUpperCase();setTimeout(()=>{if(G.mode==='menu')mpOpen()},1200)}
   $('mpb').addEventListener('click',()=>{audioOn();sfx('menu');mpOpen()});
+  {const S=$('mps'),fit=()=>{const v=window.visualViewport,h=v?v.height:innerHeight,kb=v&&innerHeight-v.height>120;S.style.setProperty('--vvh',h+'px');S.classList.toggle('kb',!!kb||S.contains(document.activeElement)&&document.activeElement.tagName==='INPUT'&&TCH())};
+   if(window.visualViewport)visualViewport.addEventListener('resize',fit);for(const id of['mpn','mpc']){$(id).addEventListener('focus',()=>{fit();setTimeout(()=>{fit();$(id).scrollIntoView({block:'nearest'})},300)});$(id).addEventListener('blur',()=>setTimeout(fit,100))}
+   $('mpn').addEventListener('keydown',e=>{if(e.key==='Enter')$('mpn').blur()})}
   $('mpnew').addEventListener('click',()=>{sfx('menu');mpJoin(mpCode())});
   $('mpjoin').addEventListener('click',()=>{sfx('menu');mpJoin($('mpc').value)});
   $('mpc').addEventListener('keydown',e=>{if(e.key==='Enter')mpJoin($('mpc').value)});

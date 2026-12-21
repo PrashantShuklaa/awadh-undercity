@@ -225,11 +225,10 @@ select{font:700 16px "Baloo 2",system-ui,sans-serif;color:var(--ink);background:
 <p class="avh">Ye sab Raat-e-Qayamat mein tumhare upar dikhega. Doston ke saath khelne mein yahi naam dikhega.</p>
 </div></div><button class="go" id="avok">Ho gaya</button></div></div>
 <div id="mps" class="sheet" hidden><div class="card mpc"><h2>👥 Doston ke saath</h2>
-<div id="mp1"><p class="mph">2 se 4 dost ek saath Raat-e-Qayamat mein ladenge. Ek room banata hai, baaki code se judte hain.</p>
-<label class="mpl">Tumhara naam<input id="mpn" maxlength="12" placeholder="Apna naam likho" autocomplete="nickname"></label>
-<button class="go" id="mpnew" type="button">Naya room banao</button>
-<div class="mpor">ya dost ka room code daalo</div>
-<div class="mpj"><input id="mpc" maxlength="6" placeholder="ABCD" autocapitalize="characters" autocomplete="off" spellcheck="false"><button id="mpjoin" type="button">Judo</button></div></div>
+<div id="mp1"><p class="mph">2–4 dost ek saath ladenge. Ek room banata hai, baaki code se judte hain.</p>
+<div class="mpr"><input id="mpn" maxlength="12" placeholder="Tumhara naam" aria-label="Tumhara naam" autocomplete="nickname" enterkeyhint="done"><button class="go" id="mpnew" type="button">Naya room</button></div>
+<div class="mpor">ya dost ka code</div>
+<div class="mpr mpj"><input id="mpc" maxlength="6" placeholder="ABCD" aria-label="Room code" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go"><button id="mpjoin" type="button">Judo</button></div></div>
 <div id="mp2" hidden><div class="mpcode">Room code<b id="mpcd"></b></div><button id="mpsh" class="mpsh" type="button">📲 Doston ko link bhejo</button>
 <ul id="mpl"></ul><p id="mpwait" class="mph" hidden>Host ke "Yuddh shuru karo" dabane ka intezaar…</p><button class="go" id="mpgo" type="button" hidden>Yuddh shuru karo</button><button id="mpx" class="mpx" type="button">Room chhodo</button></div>
 <p id="mpst" class="mpst" role="status"></p><button id="mpcl" class="mpcl" type="button">Band karo</button></div></div>
@@ -602,6 +601,10 @@ body.pzd #csub,body.pzd #call,body:has(#paused:not([hidden])) #csub,body:has(#pa
 #mps .mpl{display:grid;gap:6px;font-weight:700;font-size:14px;margin-bottom:10px}
 #mps input{font:600 16px Outfit,system-ui,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid #cfc3ad;background:#fff;color:#221a12;min-width:0}
 #mps .go{width:100%}
+#mps .mpr{display:flex;gap:8px;align-items:stretch}#mps .mpr input{flex:1 1 auto;width:0}#mps .mpr .go,#mps .mpr button{width:auto;flex:none;margin:0;padding:10px 16px;white-space:nowrap}
+#mps .mpor{margin:10px 0 6px}
+#mps.kb{place-items:start center;padding-top:6px}#mps.kb .mpc{max-height:calc(var(--vvh,100vh) - 12px)}#mps.kb h2,#mps.kb .mph,#mps.kb .mpcl{display:none}
+@media (max-height:520px){#mps{place-items:start center;padding:8px}#mps .mpc{padding:10px 14px;width:min(420px,94vw)}#mps h2{font-size:18px;margin-bottom:4px}#mps .mph{font-size:12px;margin-bottom:6px}#mps .mpcode b{font-size:30px}#mps #mpl li{padding:6px 10px}#mps .mpsh{margin:4px 0}#mps .mpcl{margin-top:2px}}
 #mps .mpor{text-align:center;margin:12px 0 8px;font-size:13px;opacity:.7}
 #mps .mpj{display:flex;gap:8px}#mps .mpj input{flex:1;text-transform:uppercase;letter-spacing:.25em;font-weight:800;text-align:center}
 #mps .mpj button,#mps .mpsh,#mps .mpx,#mps .mpcl{font:800 15px Outfit,system-ui,sans-serif;padding:10px 16px;border-radius:12px;border:1px solid #d8cdb8;background:#f1ebe0;color:#2b2118;cursor:pointer}
@@ -609,8 +612,8 @@ body.pzd #csub,body.pzd #call,body:has(#paused:not([hidden])) #csub,body:has(#pa
 #mps .mpsh{width:100%;margin:8px 0}
 #mps #mpl{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:6px}#mps #mpl li{display:flex;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:10px;background:#f1ebe0;color:#2b2118}#mps #mpl li span{font-size:13px;opacity:.75}
 #mps .mpx{width:100%;margin-top:8px;background:transparent}
-#mps .mpst{min-height:1.2em;margin:8px 0 0;font-weight:700;color:#b3261e;text-align:center}
-#mps .mpcl{display:block;margin:6px auto 0;background:transparent;border:0;text-decoration:underline}
+#mps .mpst{margin:6px 0 0;font-weight:700;color:#b3261e;text-align:center}
+#mps .mpst:empty{display:none}#mps .mpcl{display:block;margin:6px auto 0;background:transparent;border:0;text-decoration:underline}
 </style>
 
 
@@ -3134,6 +3137,9 @@ function mpOpen(){$('mpn').value=AV.n||'';$('mps').hidden=false;mpUi();if(MP.wan
 setTimeout(()=>{
   const q=new URLSearchParams(location.search).get('room');if(q&&/^[A-Za-z0-9]{4,6}$/.test(q)){MP.want=q.toUpperCase();setTimeout(()=>{if(G.mode==='menu')mpOpen()},1200)}
   $('mpb').addEventListener('click',()=>{audioOn();sfx('menu');mpOpen()});
+  {const S=$('mps'),fit=()=>{const v=window.visualViewport,h=v?v.height:innerHeight,kb=v&&innerHeight-v.height>120;S.style.setProperty('--vvh',h+'px');S.classList.toggle('kb',!!kb||S.contains(document.activeElement)&&document.activeElement.tagName==='INPUT'&&TCH())};
+   if(window.visualViewport)visualViewport.addEventListener('resize',fit);for(const id of['mpn','mpc']){$(id).addEventListener('focus',()=>{fit();setTimeout(()=>{fit();$(id).scrollIntoView({block:'nearest'})},300)});$(id).addEventListener('blur',()=>setTimeout(fit,100))}
+   $('mpn').addEventListener('keydown',e=>{if(e.key==='Enter')$('mpn').blur()})}
   $('mpnew').addEventListener('click',()=>{sfx('menu');mpJoin(mpCode())});
   $('mpjoin').addEventListener('click',()=>{sfx('menu');mpJoin($('mpc').value)});
   $('mpc').addEventListener('keydown',e=>{if(e.key==='Enter')mpJoin($('mpc').value)});
@@ -3738,7 +3744,7 @@ function tnMini(c){if(!TN.on)return;rsMini(c);for(const g of TN.L){if(g.die)cont
 function tnOff(){qyOff();mpHide();if(QYS.rm0&&LMK.rumi&&LMK.rumi.m){LMK.rumi.m.material=QYS.rm0;QYS.rm0=null}if(TN.call>0)callEnd();setTimeout(lyApply,0);rsOff();TN.orb=[];if(TN.on||RD_.K.size)rdClear();TN.on=0;TN.tb=0;TN.ec=0;if(YUD.w)YUD.w.g.gain.setTargetAtTime(0,AC.currentTime,.1);TN.eg=null;TN.cn=false;document.body.classList.remove('dcin');document.body.classList.remove('devyudh');$('dh').hidden=true;for(const k in TN.all||{}){const f=TN.all[k];f.root.visible=false;if(f.tag)f.tag.visible=false}for(const g of TN.pool||[]){g.off=1;g.m.visible=false}TN.L=[];for(const b of TN.B||[])b.m.visible=false;TN.B=[];if(TX.ok){for(const m of[TX.cb.m,TX.tr.m])m.visible=false;for(const q of[...TX.rg,...TX.sl])q.m.visible=false;TX.c.fill(0);TX.sp.geometry.attributes.c.needsUpdate=true;TX.pL.forEach(p=>p.t=-1);TX.sp.visible=false;TX.pt.visible=false}TN.me=null;TN.U=[]}
 const tnLoad=()=>TN.lp&&TN.lk0===RD?TN.lp:(TN.lk0=RD,TN.lp=(TN.lp||Promise.resolve()).catch(()=>{}).then(tnLoad_).catch(e=>{TN.lp=null;throw e}));
 async function tnLoad_(){tnKit();yudLoad();needDev();TN.all=TN.all||{};const me=RD,L=[me,...['jacket','didi','uncle','aunty','hero'].filter(k=>k!==me)];for(const k of L)if(!TN.all[k])TN.all[k]=await tnMake(k);for(let i=0;i<400&&!DEV.g;i++)await new Promise(r=>setTimeout(r,50));if(!DEV.g)throw new Error('dev');return L}
-function tnBegin(){const L=TN.ls;TN.me=TN.all[L[0]];TN.U=L.slice(1).map(k=>TN.all[k]);if(MP.on&&MP.peers.size)TN.U=MP.id===MP.host?TN.U.slice(0,Math.max(0,3-MP.peers.size)):[];for(const k in TN.all){const f=TN.all[k];if(f!==TN.me&&!TN.U.includes(f)){f.root.visible=false;if(f.tag)f.tag.visible=false}}setTimeout(()=>typeof callLoad==='function'&&callLoad(),0);Object.assign(TN,{on:1,call:0,cld:0,cT:0,cwq:0,wk:null,L:[],cy:P.h,cp:.1,cd:6,hp:100,gas:.45,dc:0,pw:{},pn:0,orb:[],josh:0,combo:0,ct:0,best:0,kills:0,perf:0,wave:0,nx:10,nk:0,fs:0,sh:null,ec:0,eg:null,el:null,won:0,dead:0,safe:2,warn:0,tg:null,aim:null,lk2:null,fp:null,ms:null,hv:null,kg:null,kt:0,kz:0,snap:1,t:0,rew:0,dmg:0,spun:0,lk:0,lock:0,hint:store.get('lr-dev3')?3:0,tb:0,cx:null,lo:null,co:null,cq:null,ay:0,ap:0});if(AK.cyl>0){AK.cyl--;AKS();TN.gas=1;TN.cyl=1;setTimeout(()=>toast('Paul ka cylinder lagaya: gas full!',false,1800),2500)};store.set('lr-dev3',1);rdClear();rdWarm();rsBegin();pwUi();G.life=DF().life;lifeHud();TX.sp.visible=TX.pt.visible=true;[TN.me,...TN.U].forEach((f,i)=>{const a=P.h+[0,2.5,-2.5,2.0,-2.0][i],D=i?4+i:0;f.p.set(P.x+Math.sin(a)*D,.9+Math.max(0,ground(P.x,P.z)),P.z+Math.cos(a)*D);f.pp.copy(f.p);f.v.set(0,0,0);f.h=P.h;f.q.setFromAxisAngle(TU,P.h);Object.assign(f,{air:0,kn:0,at:null,g:null,gt:0,cd:rr(3,7),hop:-9,lw:0,sl:0,ds:0,dry:0,rt:0,full:0});for(const h of f.hk)Object.assign(h,{on:0,out:0});f.tr[0].length=f.tr[1].length=0;f.root.visible=true});document.body.classList.add('devyudh');setTimeout(lyApply,0);qyBegin();drLoad();$('dh').hidden=false;$('dban').hidden=true;$('daim').hidden=true;tnHud()}
+function tnBegin(){const L=TN.ls;TN.me=TN.all[L[0]];TN.U=L.slice(1).map(k=>TN.all[k]);if(MP.on&&MP.peers.size)TN.U=[];for(const k in TN.all){const f=TN.all[k];if(f!==TN.me&&!TN.U.includes(f)){f.root.visible=false;if(f.tag)f.tag.visible=false}}setTimeout(()=>typeof callLoad==='function'&&callLoad(),0);Object.assign(TN,{on:1,call:0,cld:0,cT:0,cwq:0,wk:null,L:[],cy:P.h,cp:.1,cd:6,hp:100,gas:.45,dc:0,pw:{},pn:0,orb:[],josh:0,combo:0,ct:0,best:0,kills:0,perf:0,wave:0,nx:10,nk:0,fs:0,sh:null,ec:0,eg:null,el:null,won:0,dead:0,safe:2,warn:0,tg:null,aim:null,lk2:null,fp:null,ms:null,hv:null,kg:null,kt:0,kz:0,snap:1,t:0,rew:0,dmg:0,spun:0,lk:0,lock:0,hint:store.get('lr-dev3')?3:0,tb:0,cx:null,lo:null,co:null,cq:null,ay:0,ap:0});if(AK.cyl>0){AK.cyl--;AKS();TN.gas=1;TN.cyl=1;setTimeout(()=>toast('Paul ka cylinder lagaya: gas full!',false,1800),2500)};store.set('lr-dev3',1);rdClear();rdWarm();rsBegin();pwUi();G.life=DF().life;lifeHud();TX.sp.visible=TX.pt.visible=true;[TN.me,...TN.U].forEach((f,i)=>{const a=P.h+[0,2.5,-2.5,2.0,-2.0][i],D=i?4+i:0;f.p.set(P.x+Math.sin(a)*D,.9+Math.max(0,ground(P.x,P.z)),P.z+Math.cos(a)*D);f.pp.copy(f.p);f.v.set(0,0,0);f.h=P.h;f.q.setFromAxisAngle(TU,P.h);Object.assign(f,{air:0,kn:0,at:null,g:null,gt:0,cd:rr(3,7),hop:-9,lw:0,sl:0,ds:0,dry:0,rt:0,full:0});for(const h of f.hk)Object.assign(h,{on:0,out:0});f.tr[0].length=f.tr[1].length=0;f.root.visible=true});document.body.classList.add('devyudh');setTimeout(lyApply,0);qyBegin();drLoad();$('dh').hidden=false;$('dban').hidden=true;$('daim').hidden=true;tnHud()}
 function tnEnd(){const w=TN.won,d=G.life<=0;$('oh').textContent=w?'Lucknow bach gaya!':d?'Danav jeet gaye!':'Yuddh ruka';$('big').textContent=TN.kills+' Danav giraaye';const b=Math.max(store.get('lr-devbest')||0,TN.kills);store.set('lr-devbest',b);$('stats').innerHTML=[['Lehar',TN.wave+' / '+WAVES.length],['Zabardast vaar',TN.perf],['Sabse lamba combo',TN.best],['Samay',Math.floor(G.elapsed/60)+' min '+Math.floor(G.elapsed%60)+' sec'],['Log bachaye',RS.saved||0],['Powers mili',TN.pn||0],['Mushkil',DF().n],['Sabse zyada Danav',b]].map(r=>`<li><span>${r[0]}</span><b>${r[1]}</b></li>`).join('')}
 /* keys, mouse and fingers belong to the fight while it is on */
 addEventListener('keydown',e=>{if(!TN.on||G.mode!=='play'||e.ctrlKey||e.metaKey)return;const c=e.code;if(/^(Key[JKZXQNCHR]|Shift(Left|Right)|Tab)$/.test(c)){e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;if(c==='KeyR')radNext();if(c==='KeyZ'||c==='KeyJ')tnBtn('a');if(c==='KeyX'||c==='KeyK')tnBtn('x');if(c==='KeyN'||c.startsWith('Shift')||c==='KeyC')tnBtn('g');if(c==='KeyQ'||c==='Tab')tnNext()}},true);

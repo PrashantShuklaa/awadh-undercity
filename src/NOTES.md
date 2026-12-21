@@ -236,3 +236,5 @@ Draw with LR.show() (film look = CIN, switch in Feel panel, turns itself off on 
 - Apna Rider: 15 shirts/jackets, 12 lowers, 12 topi, 8 chashma, 8 gamchha (data/avcloth.webp, avacc.webp, avthumb.webp, avcat.json; cut by src/avcat/*.py). Clothes mapped in the FLYM shader; accessories on the head bone; saved in localStorage 'lr-av2'.
 - Battle riders without helmets: the helmet shell is fitted as a ball, pulled onto the skull and coloured as hair (avHair); eye heights per rider in EY. Topi/gamchha squash the hair (uHc).
 - Doston ke saath (mp.js): rooms of 2-4 on the Cloudflare worker awadh-rooms (rooms/worker.js, Durable Object Room). Host runs the danav and sends them 10x a second ('g'); friends send their blows ('hit'); each rider sends his state 15x a second ('s').
+
+- Dec 21 (later): room card compact on phones (name+button and code+Judo on one line; card moves above the keyboard); rooms have no AI saathi, only the players.
