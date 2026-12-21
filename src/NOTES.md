@@ -226,3 +226,6 @@ Draw with LR.show() (film look = CIN, switch in Feel panel, turns itself off on 
 - Film after Lehar 0: Doom Raja floats where the camera can see him (dmSpot), eyes zoom, "Hum hi hain Doom Raja" (data/doomraja.mp3, music removed with demucs), chain lash, hero leaps, half of Rumi Darwaza clipped away (clipping planes on a cityMat copy), yodha voice (data/yodha.mp3) while the hero flies at him, he melts away, then only "Switch!" (data/switch.mp3, Paul's call removed).
 - Rumi perch: the top chhatri is a ring of picture cards open from above, so the hero stands on the solid roof beside it (qyApex raycast).
 - Audio: qayamat.mp3 (horror), qroar1/2, qtrailer.mp3, mela_amb1/2, mela_chor; cheel cry and chain crack are made in code.
+
+## 21 Dec: Instagram follow button (pushed)
+- steps/insta.py (before paul.py): "📸 Follow" in the menu header and "📸 Insta pe follow karo" in the pause card, both to instagram.com/goricky97; trk insta, insta_menu, insta_pause.
