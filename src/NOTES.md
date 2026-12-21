@@ -229,3 +229,4 @@ Draw with LR.show() (film look = CIN, switch in Feel panel, turns itself off on 
 
 ## 21 Dec: Instagram follow button (pushed)
 - steps/insta.py (before paul.py): "📸 Follow" in the menu header and "📸 Insta pe follow karo" in the pause card, both to instagram.com/goricky97; trk insta, insta_menu, insta_pause.
+- insta.py also: Paul call card and subtitle hidden while the pause card is open (body.pzd + :has), subtitles never catch taps.

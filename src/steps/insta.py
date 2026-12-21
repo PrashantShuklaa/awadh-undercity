@@ -12,3 +12,12 @@ h=h[:_i]+'''<style>
 </style>'''+h[_i:]
 open(H,'w').write(h)
 r("function palDown(u,side,","setTimeout(()=>{for(const[i,k]of[['igm','insta_menu'],['pig','insta_pause']]){const e=$(i);if(e)e.addEventListener('click',()=>{sfx('menu');trk('insta');trk(k)})}},0);\nfunction palDown(u,side,")
+# a Paul line or his call card must never cover the pause card: hide both while it is open, and subtitles never catch taps
+h=open(H).read()
+_i=h.rfind('</style>')+8
+h=h[:_i]+'''<style>
+.csub{pointer-events:none}
+body.pzd #csub,body.pzd #call,body:has(#paused:not([hidden])) #csub,body:has(#paused:not([hidden])) #call{display:none!important}
+</style>'''+h[_i:]
+open(H,'w').write(h)
+r("function palDown(u,side,","setTimeout(()=>{const P=$('paused');if(P){const f=()=>document.body.classList.toggle('pzd',!P.hidden);new MutationObserver(f).observe(P,{attributes:true,attributeFilter:['hidden']});f()}},0);\nfunction palDown(u,side,")
