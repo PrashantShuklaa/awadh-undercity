@@ -238,3 +238,5 @@ Draw with LR.show() (film look = CIN, switch in Feel panel, turns itself off on 
 - Doston ke saath (mp.js): rooms of 2-4 on the Cloudflare worker awadh-rooms (rooms/worker.js, Durable Object Room). Host runs the danav and sends them 10x a second ('g'); friends send their blows ('hit'); each rider sends his state 15x a second ('s').
 
 - Dec 21 (later): room card compact on phones (name+button and code+Judo on one line; card moves above the keyboard); rooms have no AI saathi, only the players.
+
+- Dec 22: no police radio voice/text in the chase; battle shows only "Round N" banners (HUD says Round x/6); win banner "Fateh mubarak! / Qayamat tal gayi" (step quiet.py). Stats dashboard got a Multiplayer card (src/stats/worker.js).

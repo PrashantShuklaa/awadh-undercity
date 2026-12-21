@@ -1,13 +1,90 @@
-// Awadh Undercity: simple, privacy-friendly counters (no names, no IPs stored)
 const OK_ORIG=/^https:\/\/(sssricky97\.github\.io|[a-z0-9-]+\.claudeusercontent\.com|claude\.ai)$/;
-const day=()=>new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10); // IST day
+const day=()=>new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10);
 const cors=o=>({'Access-Control-Allow-Origin':o&&OK_ORIG.test(o)?o:'https://sssricky97.github.io','Access-Control-Allow-Methods':'GET,POST,OPTIONS','Access-Control-Allow-Headers':'Content-Type','Vary':'Origin'});
 const J=(d,h,s=200)=>new Response(JSON.stringify(d),{status:s,headers:{...h,'Content-Type':'application/json','Cache-Control':'no-store'}});
 const id=v=>typeof v==='string'&&/^[a-z0-9]{8,40}$/.test(v)?v:null;
 const evn=v=>typeof v==='string'&&/^[a-z0-9_]{1,24}$/.test(v)?v:null;
 async function bump(db,d,name,n=1){await db.prepare('INSERT INTO ev(day,name,n) VALUES(?1,?2,?3) ON CONFLICT(day,name) DO UPDATE SET n=n+?3').bind(d,name,n).run()}
 async function likes(db){const r=await db.prepare('SELECT COUNT(*) c FROM likes').first();return r?r.c:0}
-export default{async fetch(req,env){
+function page(D){return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#070a14"><title>Awadh Undercity · Analytics</title>
+<style>
+:root{--bg:#070a14;--ink:#eef1f8;--mut:#8b93ab;--line:rgba(255,255,255,.09);--gold:#ffc21a;--teal:#2dd4bf;--pink:#f472b6;--blue:#60a5fa;--green:#34d399}
+*{box-sizing:border-box}html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(1200px 600px at 10% -10%,rgba(255,194,26,.12),transparent 60%),radial-gradient(900px 500px at 110% 10%,rgba(45,212,191,.10),transparent 60%),var(--bg);min-height:100vh}
+main{max-width:980px;margin:auto;padding:22px 16px 48px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.brand small{display:block;letter-spacing:.28em;font-size:11px;color:var(--gold);font-weight:700}
+h1{margin:2px 0 0;font-size:26px;font-weight:800;letter-spacing:-.01em;background:linear-gradient(180deg,#fff,#c9cfdf);-webkit-background-clip:text;background-clip:text;color:transparent}
+.live{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.btn{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);border-radius:8px;padding:6px 12px;font:600 13px inherit;cursor:pointer}
+.card{position:relative;overflow:hidden;border-radius:14px;padding:16px;background:linear-gradient(150deg,rgba(255,255,255,.085),rgba(255,255,255,.02) 55%);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 30px rgba(0,0,0,.35);opacity:0;transform:translateY(12px);animation:up .6s cubic-bezier(.2,.8,.2,1) forwards}
+.card::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.08),transparent);transform:skewX(-18deg);animation:sheen 1.6s .5s ease-out forwards}
+@keyframes up{to{opacity:1;transform:none}}@keyframes sheen{to{left:130%}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px}
+.kpi .v{font-size:30px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.kpi .l{color:var(--mut);font-size:13px;margin-top:2px}
+.kpi .v.gold{color:var(--gold)}.kpi .v.teal{color:var(--teal)}.kpi .v.pink{color:var(--pink)}.kpi .v.blue{color:var(--blue)}.kpi .v.green{color:var(--green)}
+h2{font-size:15px;margin:0 0 12px;font-weight:700;color:#dfe3ee;display:flex;justify-content:space-between;align-items:baseline}h2 span{font-weight:500;font-size:12px;color:var(--mut)}
+.grid2{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
+.rings{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:12px}
+.ring{display:flex;flex-direction:column;align-items:center;text-align:center}
+.ring svg{width:112px;height:112px;transform:rotate(-90deg);overflow:visible}.ring circle{fill:none;stroke-width:10}.ring .bgc{stroke:rgba(255,255,255,.08)}
+.ring .fg{stroke-linecap:round;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 6px currentColor)}
+.ring .in{position:relative;width:112px;height:112px}.ring .pc{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.ring .l{font-size:13px;color:#dfe3ee;margin-top:8px;font-weight:600}.ring .s{font-size:12px;color:var(--mut)}
+.chart{display:flex;align-items:flex-end;gap:6px;height:170px;padding-top:18px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.bar{width:100%;max-width:34px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#ffd75e,#e09a00);height:0;transition:height 1.2s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 12px rgba(255,194,26,.25),inset 0 1px 0 rgba(255,255,255,.5);position:relative}
+.bar.dim{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.08));box-shadow:none}
+.bar b{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:11px;color:#fff;font-weight:700}
+.col i{font-style:normal;font-size:11px;color:var(--mut);margin-top:6px}
+.hb{margin:10px 0}.hb .t{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:5px}.hb .t b{font-variant-numeric:tabular-nums}.hb .t span{color:var(--mut);font-size:12px;margin-left:6px}
+.track{height:10px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden}.fill{height:100%;width:0;border-radius:6px;transition:width 1.3s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 10px currentColor}
+.funnel .hb .fill{background:linear-gradient(90deg,#2dd4bf,#60a5fa);color:rgba(45,212,191,.5)}
+.foot{color:var(--mut);font-size:12px;text-align:center;margin-top:22px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
+</style></head><body><main id="m"></main>
+<script>const D=${JSON.stringify(D).replace(/</g,'\\u003c')};
+(function(){
+var T={};D.tot.forEach(function(r){T[r.name]=r.n});var by={};D.rows.forEach(function(r){(by[r.day]=by[r.day]||{})[r.name]=r.n});var td=by[D.today]||{};
+var g=function(k){return T[k]||0},f=function(n){return Math.round(n||0).toLocaleString('en-IN')},pc=function(a,b){return b?Math.round(a/b*100):0};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var days=[];for(var i=13;i>=0;i--)days.push(new Date(Date.now()+5.5*36e5-i*864e5).toISOString().slice(0,10));
+var mx=Math.max.apply(null,[1].concat(days.map(function(d){return(by[d]||{}).players||0})));
+var plays=g('start'),phone=g('d_phone'),pcN=g('d_pc'),dev=phone+pcN,shares=g('share');
+var cc=Object.keys(T).filter(function(k){return k.indexOf('cc_')===0}).map(function(k){return[k.slice(3).toUpperCase(),T[k]]}).sort(function(a,b){return b[1]-a[1]});
+var ccTot=cc.reduce(function(a,c){return a+c[1]},0),india=(cc.filter(function(c){return c[0]==='IN'})[0]||[0,0])[1];
+var dn=null;try{dn=new Intl.DisplayNames(['en'],{type:'region'})}catch(e){}
+var flag=function(c){return /^[A-Z]{2}$/.test(c)&&c!=='XX'?String.fromCodePoint.apply(null,[].map.call(c,function(x){return 127397+x.charCodeAt(0)})):'🌐'};
+var K=function(v,l,c,d){return '<div class="card kpi" style="animation-delay:'+d+'ms"><div class="v '+c+'" data-n="'+v+'">0</div><div class="l">'+l+'</div></div>'};
+var R=function(p,l,s,col,d){var C=2*Math.PI*46;return '<div class="card ring" style="animation-delay:'+d+'ms"><div class="in"><svg viewBox="0 0 112 112"><circle class="bgc" cx="56" cy="56" r="46"/><circle class="fg" cx="56" cy="56" r="46" stroke="'+col+'" style="color:'+col+'" stroke-dasharray="'+C+'" stroke-dashoffset="'+C+'" data-p="'+p+'"/></svg><div class="pc" data-n="'+p+'" data-s="%">0%</div></div><div class="l">'+l+'</div><div class="s">'+s+'</div></div>'};
+var HB=function(name,n,tot,col){return '<div class="hb"><div class="t"><span style="margin:0;color:#dfe3ee;font-size:13.5px">'+name+'</span><b>'+f(n)+'<span>'+pc(n,tot)+'%</span></b></div><div class="track"><div class="fill" data-w="'+pc(n,tot)+'" style="background:'+col+';color:'+col+'"></div></div></div>'};
+var modes=[['Raat-e-Qayamat · Giant battle',g('m_dev'),'linear-gradient(90deg,#f472b6,#a855f7)'],['Street Race',g('m_race'),'linear-gradient(90deg,#ffd75e,#f59e0b)'],['Lucknow Tour',g('m_tour'),'linear-gradient(90deg,#2dd4bf,#0ea5e9)'],['Delivery',g('m_play'),'linear-gradient(90deg,#34d399,#16a34a)']].sort(function(a,b){return b[1]-a[1]});
+var mTot=modes.reduce(function(a,m){return a+m[1]},0);
+var upd=new Date(Date.now()+5.5*36e5).toISOString().slice(11,16);
+var h='<header><div class="brand"><small>AWADH UNDERCITY</small><h1>Player Analytics</h1></div><div class="live"><span class="dot"></span>Live · updated '+upd+' IST <button class="btn" onclick="location.reload()">Refresh</button></div></header>';
+h+='<div class="kpis">'+K(td.players||0,'Players today','gold',0)+K(D.all,'Total players','teal',60)+K(td.start||0,'Plays today','blue',120)+K(D.likes,'Likes','pink',180)+K(shares,'Shares','green',240)+K(D.all?(plays/D.all).toFixed(1):0,'Plays per player','',300)+'</div>';
+h+='<div class="rings">'+R(pc(phone,dev),'Mobile players',f(phone)+' of '+f(dev),'#60a5fa',350)+R(pc(india,ccTot),'From India',f(india)+' of '+f(ccTot),'#ffc21a',410)+R(pc(g('race_done'),g('m_race')),'Races finished',f(g('race_done'))+' of '+f(g('m_race'))+' started','#2dd4bf',470)+R(pc(D.likes,D.all),'Like rate',f(D.likes)+' likes','#f472b6',530)+'</div>';
+h+='<div class="card" style="margin-top:12px;animation-delay:560ms"><h2>Players · last 14 days <span>IST</span></h2><div class="chart">'+days.map(function(d){var v=(by[d]||{}).players||0;return '<div class="col"><div class="bar'+(d===D.today?'':' dim')+'" data-h="'+(v/mx*100)+'">'+(v?'<b>'+v+'</b>':'')+'</div><i>'+d.slice(8)+'</i></div>'}).join('')+'</div></div>';
+h+='<div class="grid2"><div class="card" style="animation-delay:620ms"><h2>Game modes <span>all time</span></h2>'+modes.map(function(m){return HB(m[0],m[1],mTot,m[2])}).join('')+'</div>';
+h+='<div class="card funnel" style="animation-delay:680ms"><h2>Races &amp; Paul <span>all time</span></h2>'+HB('Races started',g('m_race'),g('m_race'),'linear-gradient(90deg,#2dd4bf,#60a5fa)')+HB('Races finished',g('race_done'),g('m_race'),'linear-gradient(90deg,#2dd4bf,#60a5fa)')+HB('Races won',g('race_win'),g('m_race'),'linear-gradient(90deg,#ffd75e,#f59e0b)')+HB('Paul races',g('ak_race'),g('m_race'),'linear-gradient(90deg,#f472b6,#a855f7)')+HB('Green bike won',g('ak_ng'),Math.max(1,g('ak_race')),'linear-gradient(90deg,#34d399,#16a34a)')+'</div></div>';
+h+='<div class="card" style="margin-top:12px;animation-delay:710ms"><h2>👥 Multiplayer · Doston ke saath <span>today '+f(td.mp_join||0)+' joined · '+f(td.mp_go||0)+' played</span></h2>'+HB('Joined a room',g('mp_join'),g('mp_join'),'linear-gradient(90deg,#f472b6,#a855f7)')+HB('Played a battle together',g('mp_go'),g('mp_join'),'linear-gradient(90deg,#a855f7,#60a5fa)')+'<p style="color:var(--mut);font-size:12px;margin:6px 0 0">Counted once per player each time</p></div>';
+h+='<div class="grid2"><div class="card" style="animation-delay:740ms"><h2>Devices</h2>'+HB('📱 Phone',phone,dev,'linear-gradient(90deg,#60a5fa,#6366f1)')+HB('💻 Laptop / PC',pcN,dev,'linear-gradient(90deg,#94a3b8,#64748b)')+'</div>';
+h+='<div class="card" style="animation-delay:800ms"><h2>Countries</h2>'+(cc.length?cc.slice(0,6).map(function(c){var nm=c[0];try{nm=(dn&&dn.of(c[0]))||c[0]}catch(e){}return HB(flag(c[0])+' '+esc(nm),c[1],ccTot,'linear-gradient(90deg,#ffd75e,#f59e0b)')}).join(''):'<p style="color:var(--mut)">No visits yet</p>')+'</div></div>';
+h+='<p class="foot">Bots and test visits are not counted · No names or IPs are stored</p>';
+document.getElementById('m').innerHTML=h;
+var ease=function(t){return 1-Math.pow(1-t,3)};
+setTimeout(function(){
+ document.querySelectorAll('[data-n]').forEach(function(el){var to=parseFloat(el.dataset.n)||0,dec=String(el.dataset.n).indexOf('.')>=0?1:0,s=el.dataset.s||'',t0=performance.now();(function st(t){var k=Math.min(1,(t-t0)/1400);el.textContent=(dec?(to*ease(k)).toFixed(1):Math.round(to*ease(k)).toLocaleString('en-IN'))+s;if(k<1)requestAnimationFrame(st)})(t0)});
+ document.querySelectorAll('.fg').forEach(function(c){var C=2*Math.PI*46;c.style.strokeDashoffset=C*(1-Math.min(100,+c.dataset.p)/100)});
+ document.querySelectorAll('.bar').forEach(function(b){b.style.height=Math.max(2,+b.dataset.h)+'%'});
+ document.querySelectorAll('.fill').forEach(function(b){b.style.width=Math.max(1,+b.dataset.w)+'%'});
+},250);
+setTimeout(function(){location.reload()},90000);
+})();
+<\/script></body></html>`}
+export default{fetch:async function fetch(req,env){
  const u=new URL(req.url),h=cors(req.headers.get('Origin')),db=env.DB;
  if(req.method==='OPTIONS')return new Response(null,{headers:h});
  try{
@@ -15,8 +92,8 @@ export default{async fetch(req,env){
   const b=await req.json().catch(()=>({}));const uid=id(b.u),ev=evn(b.e);if(!uid||!ev)return J({ok:0},h,400);
   const d=day();
   if(ev==='open'){const r=await db.prepare('INSERT OR IGNORE INTO vis(day,sid) VALUES(?1,?2)').bind(d,uid).run();
-   if(r.meta.changes){await bump(db,d,'players');const cc=(req.cf&&req.cf.country||'XX').replace(/[^A-Z]/g,'').slice(0,2)||'XX';await bump(db,d,'cc_'+cc.toLowerCase())}
-   const dev=/Mobi|Android|iPhone/i.test(req.headers.get('User-Agent')||'')?'d_phone':'d_pc';if(r.meta.changes)await bump(db,d,dev)}
+   if(r.meta.changes){await bump(db,d,'players');const cc=(req.cf&&req.cf.country||'XX').replace(/[^A-Z]/g,'').slice(0,2)||'XX';await bump(db,d,'cc_'+cc.toLowerCase());
+    await bump(db,d,/Mobi|Android|iPhone/i.test(req.headers.get('User-Agent')||'')?'d_phone':'d_pc')}}
   await bump(db,d,ev);return J({ok:1},h)}
  if(u.pathname==='/like'&&req.method==='POST'){
   const b=await req.json().catch(()=>({}));const uid=id(b.u);if(!uid)return J({ok:0},h,400);
@@ -27,31 +104,8 @@ export default{async fetch(req,env){
   if(!env.DASH_KEY||u.searchParams.get('k')!==env.DASH_KEY)return new Response('Galat chaabi',{status:403});
   const rows=(await db.prepare("SELECT day,name,n FROM ev WHERE day>=date('now','-30 day') ORDER BY day").all()).results;
   const tot=(await db.prepare('SELECT name,SUM(n) n FROM ev GROUP BY name').all()).results;
-  const lk=(await db.prepare('SELECT day,COUNT(*) n FROM likes GROUP BY day').all()).results;
   const all=(await db.prepare('SELECT COUNT(DISTINCT sid) n FROM vis').first()).n;
-  return new Response(page({rows,tot,lk,likes:await likes(db),all,today:day()}),{headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex'}})}
+  return new Response(page({rows,tot,likes:await likes(db),all,today:day()}),{headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex'}})}
  return new Response('Awadh Undercity stats',{headers:h});
  }catch(e){return J({ok:0,err:String(e).slice(0,200)},h,500)}
 }};
-function page(D){return `<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Awadh Undercity – Dashboard</title>
-<style>body{margin:0;font:15px/1.4 system-ui,sans-serif;background:#0b1020;color:#f3efe6}main{max-width:760px;margin:auto;padding:18px}h1{font-size:22px;margin:4px 0 2px}.s{color:#9aa3b8;font-size:13px;margin:0 0 16px}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.c{background:#161d33;border:1px solid #27304d;border-radius:12px;padding:12px}.c b{display:block;font-size:28px;color:#ffc21a;font-variant-numeric:tabular-nums}.c span{color:#b7bfd2;font-size:13px}
-h2{font-size:16px;margin:22px 0 8px}.bars{display:flex;align-items:flex-end;gap:3px;height:130px;background:#161d33;border-radius:12px;padding:10px 10px 22px;position:relative}.bars i{flex:1;background:#ffc21a;border-radius:3px 3px 0 0;min-height:2px;position:relative}.bars i em{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-style:normal;font-size:10px;color:#8b93a8}
-table{width:100%;border-collapse:collapse;background:#161d33;border-radius:12px;overflow:hidden}td{padding:7px 10px;border-top:1px solid #222b45}td:last-child{text-align:right;font-variant-numeric:tabular-nums;color:#ffc21a;font-weight:700}</style></head><body><main id="m"></main>
-<script>const D=${JSON.stringify(D).replace(/</g,'\\u003c')};
-const N={players:'Khiladi (alag log)',open:'Game khola',start:'Game shuru kiya',m_dev:'Raat-e-Qayamat',m_play:'Delivery',m_race:'Race',m_tour:'Lucknow darshan',race_done:'Race poori ki',race_win:'Race jeeti',ak_race:'AKKI race',ak_ng:'Hari bike jeeti',like:'Like dabaya',d_phone:'Phone se',d_pc:'Laptop/PC se'};
-const T={};for(const r of D.tot)T[r.name]=r.n;const by={};for(const r of D.rows)(by[r.day]=by[r.day]||{})[r.name]=r.n;const td=by[D.today]||{};
-const f=n=>(n||0).toLocaleString('en-IN'),esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
-const days=[];for(let i=13;i>=0;i--){const d=new Date(Date.now()+5.5*36e5-i*864e5).toISOString().slice(0,10);days.push(d)}
-const mx=Math.max(1,...days.map(d=>(by[d]||{}).players||0));
-const cc=Object.entries(T).filter(([k])=>k.startsWith('cc_')).sort((a,b)=>b[1]-a[1]).slice(0,8);
-const dn=new Intl.DisplayNames(['hi'],{type:'region'});
-const row=k=>'<tr><td>'+esc(N[k]||k)+'</td><td>'+f(T[k])+'</td></tr>';
-document.getElementById('m').innerHTML='<h1>Awadh Undercity – Dashboard</h1><p class="s">Aaj: '+D.today+' · har baar page kholne par naya data</p>'+
-'<div class="g"><div class="c"><b>'+f(td.players)+'</b><span>Aaj ke khiladi</span></div><div class="c"><b>'+f(D.all)+'</b><span>Kul khiladi (ab tak)</span></div><div class="c"><b>'+f(D.likes)+'</b><span>❤️ Kul likes</span></div><div class="c"><b>'+f(td.start)+'</b><span>Aaj kitni baar khela</span></div></div>'+
-'<h2>Pichhle 14 din ke khiladi</h2><div class="bars">'+days.map(d=>{const v=(by[d]||{}).players||0;return '<i style="height:'+(v/mx*100)+'%" title="'+d+': '+v+'"><em>'+d.slice(8)+'</em></i>'}).join('')+'</div>'+
-'<h2>Kaunsa mode zyada chala (ab tak)</h2><table>'+['m_dev','m_race','m_play','m_tour'].map(row).join('')+'</table>'+
-'<h2>Race aur AKKI</h2><table>'+['race_done','race_win','ak_race','ak_ng'].map(row).join('')+'</table>'+
-'<h2>Phone ya PC</h2><table>'+['d_phone','d_pc'].map(row).join('')+'</table>'+
-'<h2>Kahan se (desh)</h2><table>'+(cc.map(([k,n])=>{let nm=k.slice(3).toUpperCase();try{nm=dn.of(nm)||nm}catch{}return '<tr><td>'+esc(nm)+'</td><td>'+f(n)+'</td></tr>'}).join('')||'<tr><td>Abhi koi nahi</td><td>0</td></tr>')+'</table>';
-</script></body></html>`}
