@@ -69,7 +69,7 @@ setTimeout(()=>{
   $('mpcl').addEventListener('click',()=>{sfx('menu');$('mps').hidden=true});
   $('mpsh').addEventListener('click',async()=>{const u=MPLINK+'?room='+MP.code,t='Awadh Undercity mein mere saath lado! Room code: '+MP.code;try{if(navigator.share){await navigator.share({title:'Awadh Undercity',text:t,url:u});return}}catch(e){}try{await navigator.clipboard.writeText(t+' '+u);toast('Link copy ho gaya',false,1500)}catch(e){prompt('Ye link doston ko bhejo',u)}});
   $('rider').addEventListener('change',()=>{if(MP.on)mpSend({t:'me',n:AV.n,k:$('rider').value,av:mpAv()})});
-  Object.assign(window.LR,{MP,mpJoin,mpStart,mpLeave,mpT:{hit:i=>{const g=TN.L.filter(g=>!g.die)[i];if(g)tnHit(TN.me,g,'nape',false,10);return g&&g.uid}}})},0);
+  Object.assign(window.LR,{MP,mpJoin,mpStart,mpLeave,finish,mpT:{hit:i=>{const g=TN.L.filter(g=>!g.die)[i];if(g)tnHit(TN.me,g,'nape',false,10);return g&&g.uid}}})},0);
 /* ---- Phase 2: one set of danav for everyone. The host's game runs them; the others are told where each one is and what it does, and send their blows to the host */
 MP.gu=0;MP.gt=0;MP.gs=null;MP.gx=0;
 const mpHost=()=>MP.on&&MP.id===MP.host&&MP.peers.size>0;

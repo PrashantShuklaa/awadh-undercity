@@ -1,0 +1,17 @@
+# Paul's race ladder: nobody has won the green bike yet (0 of 45 Paul races). Count each step, and make Paul's own race (race 3) fairer.
+s=open('/home/claude/game/game.js').read()
+r("(u.p.ak?.03:0)","(u.p.ak?.01:0)")
+r("u.p.ak?clamp(gap/110,-.3,.22)","u.p.ak?clamp(gap/130,-.3,.12)")
+r("u.rgd=u.p.ak&&RC.t>5&&!(u.wbl>0)?2:","u.rgd=u.p.ak&&RC.t>5&&!(u.wbl>0)&&Math.sin(clock*.5)>-.2?2:")
+r("(o.p.ak?rr(.8,1.5)","(o.p.ak?rr(1.1,2)")
+r("RC.ak={lv,i,b:RC.bet,test:!!test};","RC.ak={lv,i,b:RC.bet,test:!!test};if(!test)trk('ak_s'+(4-lv));")
+r("if(won){let t;if(a.lv===1&&!store.get('lr-ng'))","if(won){trk('ak_w'+(4-a.lv));let t;if(a.lv===1&&!store.get('lr-ng'))")
+open('/home/claude/game/game.js','w').write(s)
+# races were 1.3 to 3.2 km and more than half were left midway: every race now ends by about 1.3 km
+s=open('/home/claude/game/game.js').read()
+r("X=X.slice(s0);Z=Z.slice(s0);const n=X.length,","X=X.slice(s0);Z=Z.slice(s0);if(X.length>352){X.length=326;Z.length=326;Q_.cut=1}const n=X.length,")
+open('/home/claude/game/game.js','w').write(s)
+r("$('betn').textContent=r.n+' se '+r.to;","$('betn').textContent=r.n+' se '+(r.cut?r.to+' ki taraf':r.to);")
+r("name:'Race: '+RACES[RC.i].to+' tak'","name:'Race: '+(RACES[RC.i].cut?RACES[RC.i].to+' ki taraf':RACES[RC.i].to+' tak')")
+r("<b>${q.n} → ${q.to}</b>","<b>${q.n} → ${(raceWay(AKO.R[lv]),q.cut)?q.to+' ki taraf':q.to}</b>")
+open('/home/claude/game/game.js','w').write(s)

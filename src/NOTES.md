@@ -240,3 +240,5 @@ Draw with LR.show() (film look = CIN, switch in Feel panel, turns itself off on 
 - Dec 21 (later): room card compact on phones (name+button and code+Judo on one line; card moves above the keyboard); rooms have no AI saathi, only the players.
 
 - Dec 22: no police radio voice/text in the chase; battle shows only "Round N" banners (HUD says Round x/6); win banner "Fateh mubarak! / Qayamat tal gayi" (step quiet.py). Stats dashboard got a Multiplayer card (src/stats/worker.js).
+
+- Dec 22 (later): Paul race 3 fairer + ladder counted (ak_s1-3/ak_w1-3); races cut to ~1.3 km ("ki taraf" in names); Sikke (coins.js): kills 10/40, win 100, Apna Rider items locked with prices; end card: like button and "Doston ke saath khelo".
