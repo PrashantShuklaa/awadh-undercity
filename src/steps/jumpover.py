@@ -1,0 +1,6 @@
+# a bike in the air goes over low things: railings, fences, anything in C.solid that carries a height (ht)
+s=open('/home/claude/game/game.js').read()
+r("for(const v of C.solid){if(PB&&(v.rm&&P.y>.35||v.lo&&(J.air||J.on)))continue;","for(const v of C.solid){if(PB&&(v.rm&&P.y>.35||v.lo&&(J.air||J.on)||v.ht&&(J.air||J.on)&&P.y-Math.max(0,ground(P.x,P.z))>v.ht-.35))continue;")
+r("for(const t of[.28,.6]){const L=blocked(P.x+P.vx*t,P.z+P.vz*t,1.7,[]);","for(const t of[.28,.6]){PB=1;const L=blocked(P.x+P.vx*t,P.z+P.vz*t,1.7,[]);PB=0;")
+r("for(const r of RN)obst(r,1.2,.05,'Railing hai bhai!');","if(!(J.air&&P.y-Math.max(0,ground(P.x,P.z))>.75))for(const r of RN)obst(r,1.2,.05,'Railing hai bhai!');")
+open('/home/claude/game/game.js','w').write(s)
