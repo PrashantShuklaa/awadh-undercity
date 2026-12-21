@@ -75,10 +75,10 @@ select{font:700 16px "Baloo 2",system-ui,sans-serif;color:var(--ink);background:
 </style>
 <section id="menu">
   <div id="mfade" aria-hidden="true"></div>
-  <header><h1><span class="aw">Awadh</span> Undercity</h1><p id="mtag"></p><button id="like" class="lk" aria-pressed="false" aria-label="Game pasand aaya? Like karo"><i aria-hidden="true">🤍</i> <span id="lkn">Pasand aaya?</span></button><button id="shm" class="lk shm" aria-label="Dost ko bhejo"><i aria-hidden="true">📲</i> <span>Dost ko bhejo</span></button><a id="igm" class="lk igm" href="https://www.instagram.com/goricky97/" target="_blank" rel="noopener" aria-label="Instagram pe follow karo"><i aria-hidden="true">📸</i> <span>Follow</span></a></header>
+  <header><h1><span class="aw">Awadh</span> Undercity</h1><p id="mtag"></p><button id="like" class="lk" aria-pressed="false" aria-label="Game pasand aaya? Like karo"><i aria-hidden="true">🤍</i> <span id="lkn">Pasand aaya?</span></button><button id="shm" class="lk shm" aria-label="Dost ko bhejo"><i aria-hidden="true">📲</i> <span>Dost ko bhejo</span></button><a id="igm" class="lk igm" href="https://www.instagram.com/goricky97/" target="_blank" rel="noopener" aria-label="Instagram pe follow karo"><i aria-hidden="true">📸</i> <span>Follow</span></a><button id="mpb" class="lk mpb" type="button" aria-label="Doston ke saath khelo"><i aria-hidden="true">👥</i> <b>Doston ke saath</b></button></header>
   <div id="modes" role="group" aria-label="Mode chuno"><button id="dev" disabled aria-pressed="false"><b>Raat-e-Qayamat</b><span>Taar se udo, talwar se danav giraao, logon ko nikaalo</span></button><button id="play" disabled aria-pressed="false"><b>Delivery</b><span>Garam kebab time par pahunchao</span></button><button id="race" disabled aria-pressed="false"><b>Race</b><span>Dosto se shart lagao, jeeto</span></button><button id="tour" disabled aria-pressed="false"><b>Lucknow darshan</b><span>Mashhoor jagah ek ek karke dekho</span></button></div>
   <footer>
-    <div class="picks"><div class="from fdf"><span class="lb">Level</span><div id="mdf" role="group" aria-label="Level"><button data-d="0" aria-pressed="false">Easy</button><button data-d="1" aria-pressed="false">Medium</button><button data-d="2" aria-pressed="false">Hard</button></div></div><label class="from" for="place"><span class="lb">Places</span> <select id="place" aria-label="Kahan se shuru"></select></label><label class="from" for="tod"><span class="lb">Time</span> <select id="tod" aria-label="Samay"></select></label><label class="from" for="rider"><span class="lb">Rider</span> <select id="rider" aria-label="Rider"></select></label><label class="from nodev" for="bike"><span class="lb">Bike</span> <select id="bike" aria-label="Bike"></select></label><label class="from nodev" for="ctl"><span class="lb">Control</span> <select id="ctl" aria-label="Control"><option value="manual">Manual</option><option value="easy">Automatic</option></select></label><label class="from" for="gfx"><span class="lb">Graphics</span> <select id="gfx" aria-label="Graphics"><option value="low">Low</option><option value="med">Medium</option><option value="high">High</option></select></label></div>
+    <div class="picks"><div class="from fdf"><span class="lb">Level</span><div id="mdf" role="group" aria-label="Level"><button data-d="0" aria-pressed="false">Easy</button><button data-d="1" aria-pressed="false">Medium</button><button data-d="2" aria-pressed="false">Hard</button></div></div><label class="from" for="place"><span class="lb">Places</span> <select id="place" aria-label="Kahan se shuru"></select></label><label class="from" for="tod"><span class="lb">Time</span> <select id="tod" aria-label="Samay"></select></label><label class="from" for="rider"><span class="lb">Rider</span> <select id="rider" aria-label="Rider"></select></label><button id="avb" class="from avb" type="button"><span class="lb">Apna rider</span><b>Sajao ✨</b></button><label class="from nodev" for="bike"><span class="lb">Bike</span> <select id="bike" aria-label="Bike"></select></label><label class="from nodev" for="ctl"><span class="lb">Control</span> <select id="ctl" aria-label="Control"><option value="manual">Manual</option><option value="easy">Automatic</option></select></label><label class="from" for="gfx"><span class="lb">Graphics</span> <select id="gfx" aria-label="Graphics"><option value="low">Low</option><option value="med">Medium</option><option value="high">High</option></select></label></div>
     <div class="gorow"><button id="katta" class="kt" aria-label="Katta Market, Paul ki dukaan"><b>Katta Market</b><span id="ktj">₹0</span></button><button id="start" class="go" disabled>Lucknow ban raha hai… 0%</button><p class="keys" id="keys"></p></div>
     <div id="bar"><i></i></div>
   </footer>
@@ -214,6 +214,25 @@ select{font:700 16px "Baloo 2",system-ui,sans-serif;color:var(--ink);background:
 <p>Upar wale sab <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> par hain. Nawab 350 grab3d ki bike se bani hai, CC0. Hero ka sharir MakeHuman ke model par bana hai, CC0. Rumi Darwaza, e-rickshaw, Mileage Raja 100, Toofan 200, thele, rider, shaam aur raat ka aasmaan, street lamp, railing, khadanja sadak, Husainabad ka gate, Ghantaghar, tanga, ghoda, raahgir, khudai wali machine, police bike aur SUV, baraat, riverfront, haveli aur kebab ki dukaan Ricky ki images se bani hain.</p><button id="ccred" class="main">Theek hai</button></div></div>
 <aside id="feel" hidden><h2>Bike ka feel</h2><p>Chalate hue badlo. Jo sahi lage, copy karke mujhe bhej do.</p><p><b id="fps">… FPS</b></p><div id="sliders"></div><p style="margin:10px 0"><button id="bcin">Film look: on</button> <button id="bkamp">Screen kaampna: on</button></p><p style="margin:12px 0 6px;font-weight:700;font-size:15px">Awaazein suno</p><div class="row" id="sounds" style="margin:0"></div>
   <div class="row"><button id="fcopy">Copy settings</button><button id="freset">Reset</button><button id="bctl">Control</button><button id="fclose">Band karo</button></div></aside>
+<div id="avs" class="sheet" hidden><div class="card avc"><h2>Apna Rider</h2><div class="avw"><div class="avpw"><canvas id="avpv" aria-label="Rider ko ungli se ghumao, do ungliyon se zoom karo"></canvas><div class="avpb"><button id="avsp" type="button" aria-label="Ghoomna rok/chalu">⏸</button><button id="avzo" type="button" aria-label="Chhota karo">−</button><button id="avzi" type="button" aria-label="Bada karo">+</button></div><p class="avt">Ungli se ghumao · do ungli se zoom · double tap se wapas</p></div><div class="avf">
+<label class="avl">Naam<input id="avn" maxlength="12" placeholder="Apna naam likho" autocomplete="nickname"></label>
+<div class="avl">Rider<div id="avr" class="avrow"></div></div>
+<div class="avl">👕 Shirt / jacket<div id="avj" class="avrow"></div></div>
+<div class="avl">👖 Lower / pant<div id="avs2" class="avrow"></div></div>
+<div class="avl">🧢 Topi<div id="avt" class="avrow"></div></div>
+<div class="avl">🕶️ Chashma<div id="avc" class="avrow"></div></div>
+<div class="avl">🧣 Gamchha<div id="avg" class="avrow"></div></div>
+<p class="avh">Ye sab Raat-e-Qayamat mein tumhare upar dikhega. Doston ke saath khelne mein yahi naam dikhega.</p>
+</div></div><button class="go" id="avok">Ho gaya</button></div></div>
+<div id="mps" class="sheet" hidden><div class="card mpc"><h2>👥 Doston ke saath</h2>
+<div id="mp1"><p class="mph">2 se 4 dost ek saath Raat-e-Qayamat mein ladenge. Ek room banata hai, baaki code se judte hain.</p>
+<label class="mpl">Tumhara naam<input id="mpn" maxlength="12" placeholder="Apna naam likho" autocomplete="nickname"></label>
+<button class="go" id="mpnew" type="button">Naya room banao</button>
+<div class="mpor">ya dost ka room code daalo</div>
+<div class="mpj"><input id="mpc" maxlength="6" placeholder="ABCD" autocapitalize="characters" autocomplete="off" spellcheck="false"><button id="mpjoin" type="button">Judo</button></div></div>
+<div id="mp2" hidden><div class="mpcode">Room code<b id="mpcd"></b></div><button id="mpsh" class="mpsh" type="button">📲 Doston ko link bhejo</button>
+<ul id="mpl"></ul><p id="mpwait" class="mph" hidden>Host ke "Yuddh shuru karo" dabane ka intezaar…</p><button class="go" id="mpgo" type="button" hidden>Yuddh shuru karo</button><button id="mpx" class="mpx" type="button">Room chhodo</button></div>
+<p id="mpst" class="mpst" role="status"></p><button id="mpcl" class="mpcl" type="button">Band karo</button></div></div>
 <div id="paused" class="sheet" hidden><div class="card"><h2>Chai break</h2><p>Game ruka hua hai.</p><div class="row"><button class="go" id="resume">Wapas chalo</button><button id="prad">Radio</button><button id="psnd">Sound on</button><button id="pfeel">Feel</button><button id="play2">Buttons khiskao</button><button id="quit">Menu</button><button id="psh" class="psh">📲 Dost ko bhejo</button><a id="pig" class="pig" href="https://www.instagram.com/goricky97/" target="_blank" rel="noopener">📸 Insta pe follow karo</a></div><label class="from" for="jump" style="background:none;border:0;padding:0;margin-top:16px">Jagah badlo <select id="jump"></select></label></div></div>
 <style>#radst{margin:12px 0 6px;gap:8px}#radst button[aria-pressed=true]{background:var(--red);color:#fff}#radnow{font-weight:700;min-height:1.5em}#radio .vl{display:grid;gap:2px;font-weight:700;margin:0 0 14px}#radv{width:100%;height:34px;accent-color:var(--red);margin:0}#radio .my{border-top:2px solid var(--ink);padding-top:12px;margin-bottom:16px}#radio .my p{margin:8px 0 0;font-size:14px}#radio .card{max-height:calc(100dvh - 32px);overflow:auto}</style>
 <div id="radio" class="sheet" hidden><div class="card" role="dialog" aria-labelledby="radh"><h2 id="radh">Radio</h2><div class="row" id="radst"></div><p id="radnow" role="status"></p><label class="vl" for="radv">Radio ki awaaz<input id="radv" type="range" min="0" max="1" step=".05"></label><div class="my"><div class="row"><button id="mypick">Apna gaana chuno</button><button id="mydel" hidden>Hatao</button></div><p><span id="mylist"></span>. Gaana aapke phone mein hi rehta hai, kahin upload nahi hota.</p><input id="myfile" type="file" accept="audio/*,.mp3,.m4a,.aac,.ogg,.wav" multiple hidden></div><button class="go" id="rclose">Wapas chalo</button></div></div>
@@ -553,6 +572,45 @@ html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
 </style><style>
 .csub{pointer-events:none}
 body.pzd #csub,body.pzd #call,body:has(#paused:not([hidden])) #csub,body:has(#paused:not([hidden])) #call{display:none!important}
+</style><style>
+#menu .avb{cursor:pointer;text-align:left;font:inherit;color:inherit}
+#menu .avb b{display:block;font-weight:800;color:#ffc21a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:9em}
+#avs{z-index:40;background:rgba(10,8,14,.55)}
+#avs .avc{width:min(860px,96vw);max-height:94vh;overflow:auto;padding:16px 18px}
+#avs h2{margin:0 0 10px}
+#avs .avw{display:grid;grid-template-columns:minmax(150px,34%) 1fr;gap:16px;align-items:start}
+#avs .avpw{position:sticky;top:0}#avs .avpb{position:absolute;right:8px;bottom:34px;display:flex;gap:6px}#avs .avpb button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.45);color:#fff;font:800 17px Outfit,system-ui,sans-serif;cursor:pointer;line-height:1}#avs .avt{margin:6px 0 0;font-size:11px;opacity:.7;text-align:center}
+#avpv{touch-action:none;cursor:grab;width:100%;aspect-ratio:3/4;border-radius:14px;background:radial-gradient(circle at 50% 35%,#4a3a52,#201a26);display:block}
+#avs .avf{display:grid;gap:10px}
+#avs .avl{display:grid;gap:6px;font-weight:700;font-size:14px}
+#avs input{font:600 16px Outfit,system-ui,sans-serif;padding:9px 12px;border-radius:10px;border:1px solid #cfc3ad;background:#fff;color:#221a12}
+#avs .avrow{display:flex;flex-wrap:wrap;gap:7px}
+#avs .avrow button{font:700 13px Outfit,system-ui,sans-serif;padding:7px 12px;border-radius:999px;border:1px solid #d8cdb8;background:#f1ebe0;color:#2b2118;cursor:pointer;line-height:1.2}
+#avs .avrow button[aria-pressed=true]{background:#ffc21a;color:#2a1a00;border-color:#ffc21a}
+#avs .avrow .sw{flex:none;width:30px;height:30px;min-height:0;max-height:30px;font-size:0;line-height:0;box-sizing:border-box;padding:0;border-radius:50%;border:2px solid rgba(0,0,0,.18);background:var(--c)}
+#avs .avrow .sw[aria-pressed=true]{background:var(--c);outline:3px solid #ffc21a;outline-offset:2px}
+#avs .avrow .th{padding:2px;width:46px;height:46px;border-radius:10px;background:#fff}#avs .avrow .th i{display:block;width:64px;height:64px;transform:scale(.65);transform-origin:0 0;background-image:url(data/avthumb.webp);background-repeat:no-repeat}#avs .avrow .th[aria-pressed=true]{background:#fff;outline:3px solid #ffc21a;outline-offset:1px}
+#avs .avh{margin:2px 0 0;font-size:12px;opacity:.75}
+#avs #avok{margin-top:12px;width:100%}
+@media (max-height:480px){#avs .avc{padding:10px 12px}#avs .avw{grid-template-columns:minmax(120px,28%) 1fr;gap:10px}#avs .avf{gap:6px}#avs .avrow .sw{width:26px;height:26px;max-height:26px}#avs h2{font-size:18px;margin-bottom:6px}}
+@media (max-width:560px){#avs .avw{grid-template-columns:1fr}#avs .avpw{position:relative}#avpv{max-height:38vh;margin:auto;height:38vh}}
+</style><style>
+#menu header .lk.mpb{margin-left:8px;color:#1b1200;background:linear-gradient(180deg,#ffd54a,#ffb300);border-color:#ffe28a;font-weight:800}#menu header .lk.mpb b{font-weight:800}
+#mps{z-index:40;background:rgba(10,8,14,.55)}
+#mps .mpc{width:min(440px,94vw);max-height:94vh;overflow:auto;padding:16px 18px}
+#mps h2{margin:0 0 8px}#mps .mph{margin:0 0 10px;font-size:14px;opacity:.8}
+#mps .mpl{display:grid;gap:6px;font-weight:700;font-size:14px;margin-bottom:10px}
+#mps input{font:600 16px Outfit,system-ui,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid #cfc3ad;background:#fff;color:#221a12;min-width:0}
+#mps .go{width:100%}
+#mps .mpor{text-align:center;margin:12px 0 8px;font-size:13px;opacity:.7}
+#mps .mpj{display:flex;gap:8px}#mps .mpj input{flex:1;text-transform:uppercase;letter-spacing:.25em;font-weight:800;text-align:center}
+#mps .mpj button,#mps .mpsh,#mps .mpx,#mps .mpcl{font:800 15px Outfit,system-ui,sans-serif;padding:10px 16px;border-radius:12px;border:1px solid #d8cdb8;background:#f1ebe0;color:#2b2118;cursor:pointer}
+#mps .mpcode{text-align:center;font-weight:700;font-size:13px;opacity:.85}#mps .mpcode b{display:block;font-size:44px;letter-spacing:.18em;color:#c98a00;line-height:1.1}
+#mps .mpsh{width:100%;margin:8px 0}
+#mps #mpl{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:6px}#mps #mpl li{display:flex;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:10px;background:#f1ebe0;color:#2b2118}#mps #mpl li span{font-size:13px;opacity:.75}
+#mps .mpx{width:100%;margin-top:8px;background:transparent}
+#mps .mpst{min-height:1.2em;margin:8px 0 0;font-weight:700;color:#b3261e;text-align:center}
+#mps .mpcl{display:block;margin:6px auto 0;background:transparent;border:0;text-decoration:underline}
 </style>
 
 

@@ -21,3 +21,5 @@ body.pzd #csub,body.pzd #call,body:has(#paused:not([hidden])) #csub,body:has(#pa
 </style>'''+h[_i:]
 open(H,'w').write(h)
 r("function palDown(u,side,","setTimeout(()=>{const P=$('paused');if(P){const f=()=>document.body.classList.toggle('pzd',!P.hidden);new MutationObserver(f).observe(P,{attributes:true,attributeFilter:['hidden']});f()}},0);\nfunction palDown(u,side,")
+
+open('/home/claude/game/game.js','w').write(s)
