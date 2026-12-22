@@ -61,3 +61,15 @@ Per frame on a phone view, before → after: Rumi chowk 1,612k → 711k triangle
 - Data in a full room: about 3 KB/s down for each player, under 2 MB for a 10-minute night (measured with short names and 4 danavs).
 - Cloudflare free plan, per day: 100,000 requests and 13,000 GB-s. 20 incoming socket messages count as 1 request, outgoing ones are free. A player near others sends about 7 messages a second, so a full night costs about 210 requests: roughly 450 player-nights a day. The room's time is about 28 hours a day over all rooms.
 - `tools/rooms-test.mjs` checks the server with 20 simulated players (run `npx wrangler dev` in `rooms/` first).
+
+## Fight without hitches (23 Dec)
+First 14 s of a night at Husainabad, simulated phone (4× slower), longest frame: about 230 ms → 50–67 ms.
+- Height map of big buildings (`topSoon`): made in 4 ms slices when a fight is near, not at the moment a danav arrives.
+- Buildings a danav will hit (`rdSoon`): cut into pieces while it walks up and winds up; the blow only sets them flying.
+- Doom Raja's model: faster decoding.
+- Race with 2 ghosts: same frame times as without (one mesh and one draw each).
+- Festival nights: same median as normal nights.
+
+## Data for profiles and boards
+- One message of about 200 letters after each round, one when the khaata is opened. A race run is about 3 KB up, three ghosts about 8 KB down, only when a race is chosen.
+- Nothing is asked before the first round is over or the khaata is opened, except the small festival list.
