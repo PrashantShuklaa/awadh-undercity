@@ -133,3 +133,14 @@ open('/home/claude/game/game.js','w').write(s)
 s=open('/home/claude/game/game.js').read()
 r("roughnessFactor=mix(.93,.13,gG);')\n     .replace(","roughnessFactor=mix(.93,.13,gG);').replace('#include <lights_physical_fragment>','#include <lights_physical_fragment>\\nif(abs(L-120.)<.4){material.specularColor=vec3(0.);material.specularF90=0.;}').replace(")
 open('/home/claude/game/game.js','w').write(s)
+# new street things stay solid inside the landmark zones too; no grass tufts through the paving
+s=open('/home/claude/game/game.js').read()
+r("if(lmHas(x,z))return out}\n  around(","if(lmHas(x,z)){for(const v of C.solid)if(v.hu)solPush(v,x,z,r,out);return out}}\n  around(")
+i=s.index("  for(const v of C.solid){if(v.rm&&G.kind!=='race'"); j=s.index("\n",i); L=s[i:j]
+body=L[len("  for(const v of C.solid){"):-1]
+assert body.count("continue")==2 and L.endswith("}"),L
+s=s[:i]+"  for(const v of C.solid)solPush(v,x,z,r,out);"+s[j:]
+r("function blocked(x,z,r,out){","function solPush(v,x,z,r,out){"+body.replace("continue","return")+"}\nfunction blocked(x,z,r,out){")
+r("g=h2>.12&&grows(X,Z)?","g=h2>.12&&!hPave(X,Z)&&grows(X,Z)?")
+r("function hTrees(){","const hPave=(x,z)=>{if(!hZone(x,z))return false;const[u,v]=HsU(x,z);return u>420&&u<548&&v>-2&&v<130||Math.abs(v-hMid(u))<hHw(u)+8.5||Math.hypot(x+1768,z+2013)<80||FCLR.slice(2).some(c=>Math.hypot(x-c[0],z-c[1])<c[2])};\nfunction hTrees(){")
+open('/home/claude/game/game.js','w').write(s)
