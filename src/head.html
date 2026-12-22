@@ -630,6 +630,10 @@ body.pzd #csub,body.pzd #call,body:has(#paused:not([hidden])) #csub,body:has(#pa
 #over .omp{background:linear-gradient(180deg,#ffd54a,#ffb300);color:#1b1200;border:2px solid #e9a400}
 </style>
 <style>
+/* road plate flashes when you turn onto a different named road (#11) */
+#road.flash{animation:rflash 1.6s}
+@keyframes rflash{0%,25%{background:var(--gold);transform:scale(1.07)}100%{}}
+@media (prefers-reduced-motion:reduce){#road.flash{animation:none}}
 /* area banner: shown when you ride into a major area of Lucknow (data/areas.json) */
 #areab{position:absolute;left:50%;top:clamp(104px,17vh,150px);transform:translate(-50%,-6px);text-align:center;pointer-events:none;opacity:0;transition:opacity .45s,transform .45s;padding:6px 22px 8px;border-radius:10px;background:rgba(11,16,32,.62);color:#fff;border:1.5px solid rgba(255,194,26,.8);box-shadow:0 6px 18px rgba(0,0,0,.25)}
 #areab.on{opacity:1;transform:translate(-50%,0)}
