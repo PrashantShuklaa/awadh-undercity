@@ -43,7 +43,7 @@ s=open('/home/claude/game/game.js').read()
 r("scene.add(m);LMK[L[0]].m=m}).catch(","scene.add(m);LMK[L[0]].m=m;try{lmMap(L[0],m)}catch(x){}}).catch(")
 r("function ground(x,z){let y=0;const[i,j]=tij(x,z),t=TL[i+','+j];if(!t||t.none)return 0;","function ground(x,z,yb){if(yb!==undefined&&LMG.length){const q=lmGround(x,z,yb);if(q>.05)return Math.max(q,ground(x,z))}let y=0;const[i,j]=tij(x,z),t=TL[i+','+j];if(!t||t.none)return 0;")
 s=s.replace("ground(P.x,P.z)","ground(P.x,P.z,P.y)")
-r("function blocked(x,z,r,out){ // returns push vector list","function blocked(x,z,r,out){ // returns push vector list\n  if(PB&&LMG.length)for(let k=0;k<8;k++){const a=k*.785,dx=Math.sin(a)*r,dz=Math.cos(a)*r;if(lmWall(x+dx,z+dz,P.y))out.push([-Math.sin(a),-Math.cos(a),.12])}")
+r("function blocked(x,z,r,out){ // returns push vector list","function blocked(x,z,r,out){ // returns push vector list\n  if(PB&&LMG.length){for(let k=0;k<8;k++){const a=k*.785,dx=Math.sin(a)*r,dz=Math.cos(a)*r;if(lmWall(x+dx,z+dz,P.y))out.push([-Math.sin(a),-Math.cos(a),.12])}if(lmHas(x,z))return out}")
 r("const qyChB=(x,z,y)=>","""const LMG=[];
 /* each landmark read once into a grid: floors (up to 3 heights a cell) and wall spans (up to 3 a cell) */
 function lmMap(k,m){if(m.userData.lg)return;m.userData.lg=1;const g=m.geometry,p=g.attributes.position,I=g.index?g.index.array:null,n=I?I.length:p.count,W=m.matrix.elements,S=.5;let a=1e9,b=1e9,c=-1e9,d=-1e9;const V=new Float32Array(p.count*3);for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),X=W[0]*x+W[4]*y+W[8]*z+W[12],Y=W[1]*x+W[5]*y+W[9]*z+W[13],Z=W[2]*x+W[6]*y+W[10]*z+W[14];V[i*3]=X;V[i*3+1]=Y;V[i*3+2]=Z;if(Y<14){a=Math.min(a,X);b=Math.min(b,Z);c=Math.max(c,X);d=Math.max(d,Z)}}
@@ -51,18 +51,20 @@ function lmMap(k,m){if(m.userData.lg)return;m.userData.lg=1;const g=m.geometry,p
   const fput=(q,y)=>{const o=q*3;for(let e=0;e<3;e++){if(F[o+e]<-90){F[o+e]=y;return}if(Math.abs(F[o+e]-y)<.45){if(y>F[o+e])F[o+e]=y;return}}let lo=0;for(let e=1;e<3;e++)if(F[o+e]<F[o+lo])lo=e;if(y>F[o+lo])F[o+lo]=y};
   const wput=(q,l,u)=>{const o=q*6;for(let e=0;e<3;e++){const A=Wl[o+e*2],B=Wl[o+e*2+1];if(A<-90){Wl[o+e*2]=l;Wl[o+e*2+1]=u;return}if(l<=B+.15&&u>=A-.15){Wl[o+e*2]=Math.min(A,l);Wl[o+e*2+1]=Math.max(B,u);return}}Wl[o+4]=Math.min(Wl[o+4],l);Wl[o+5]=Math.max(Wl[o+5],u)};
   for(let t=0;t<n;t+=3){const A=(I?I[t]:t)*3,B=(I?I[t+1]:t+1)*3,C_=(I?I[t+2]:t+2)*3;const ax=V[A],ay=V[A+1],az=V[A+2],bx=V[B],by=V[B+1],bz=V[B+2],cx=V[C_],cy=V[C_+1],cz=V[C_+2];if(Math.min(ay,by,cy)>13)continue;
-    const ux=bx-ax,uy=by-ay,uz=bz-az,vx=cx-ax,vy=cy-ay,vz=cz-az,nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,nl=Math.hypot(nx,ny,nz)||1,up=Math.abs(ny)/nl;if(up>.4&&up<.7)continue;
+    const ux=bx-ax,uy=by-ay,uz=bz-az,vx=cx-ax,vy=cy-ay,vz=cz-az,nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,nl=Math.hypot(nx,ny,nz)||1,up=Math.abs(ny)/nl;if(up>.35&&up<.7&&ny/nl<0)continue;
     const L=Math.max(Math.hypot(ux,uz),Math.hypot(vx,vz),Math.hypot(cx-bx,cz-bz),up<.4?Math.max(Math.abs(uy),Math.abs(vy)):0),q=Math.min(400,Math.max(1,Math.ceil(L/.3)));
-    if(up>=.7){if(ny/nl<0)continue;for(let i=0;i<=q;i++)for(let j=0;j<=q-i;j++){const u=i/q,v=j/q,y=ay+uy*u+vy*v;if(y>12.5)continue;const c_=cell(ax+ux*u+vx*v,az+uz*u+vz*v);if(c_>=0)fput(c_,y)}}
+    if(up>=.35){if(ny/nl<0)continue;for(let i=0;i<=q;i++)for(let j=0;j<=q-i;j++){const u=i/q,v=j/q,y=ay+uy*u+vy*v;if(y>12.5)continue;const c_=cell(ax+ux*u+vx*v,az+uz*u+vz*v);if(c_>=0)fput(c_,y)}}
     else{const M_=new Map();for(let i=0;i<=q;i++)for(let j=0;j<=q-i;j++){const u=i/q,v=j/q,y=ay+uy*u+vy*v,c_=cell(ax+ux*u+vx*v,az+uz*u+vz*v);if(c_<0)continue;const o=M_.get(c_);if(o){o[0]=Math.min(o[0],y);o[1]=Math.max(o[1],y)}else M_.set(c_,[y,y])}for(const[c_,o]of M_)wput(c_,o[0],o[1])}}
-  LMG.push({k,a,b,w,h,S,F,Wl})}
+  const NR=new Uint8Array(w*h),T_=new Uint8Array(w*h);for(let q=0;q<w*h;q++)NR[q]=F[q*3]>-90||Wl[q*6]>-90?1:0;const R_=10;for(let j=0;j<h;j++){let last=-1e9;for(let i=0;i<w;i++){if(NR[j*w+i])last=i;if(i-last<=R_)T_[j*w+i]=1}last=1e9;for(let i=w-1;i>=0;i--){if(NR[j*w+i])last=i;if(last-i<=R_)T_[j*w+i]=1}}NR.fill(0);for(let i=0;i<w;i++){let last=-1e9;for(let j=0;j<h;j++){if(T_[j*w+i])last=j;if(j-last<=R_)NR[j*w+i]=1}last=1e9;for(let j=h-1;j>=0;j--){if(T_[j*w+i])last=j;if(last-j<=R_)NR[j*w+i]=1}}
+  LMG.push({k,a,b,w,h,S,F,Wl,NR})}
+function lmHas(x,z){const c=lmCell(x,z);if(!c)return false;const[G_,q]=c;return G_.NR[q]===1}
 function lmCell(x,z){for(const G_ of LMG){const i=Math.floor((x-G_.a)/G_.S),j=Math.floor((z-G_.b)/G_.S);if(i>=0&&j>=0&&i<G_.w&&j<G_.h)return[G_,j*G_.w+i]}return null}
 function lmGround(x,z,y){const c=lmCell(x,z);if(!c)return 0;const[G_,q]=c;let best=0;for(let e=0;e<3;e++){const f=G_.F[q*3+e];if(f>-90&&f<=y+1.65&&f>best)best=f}return best}
 function lmWall(x,z,y){const c=lmCell(x,z);if(!c)return false;const[G_,q]=c;for(let e=0;e<3;e++){const l=G_.Wl[q*6+e*2],u=G_.Wl[q*6+e*2+1];if(l>-90&&l<y+1.5&&u>y+1.65)return true}return false}
 const qyChB=(x,z,y)=>""")
 open('/home/claude/game/game.js','w').write(s)
 s=open('/home/claude/game/game.js').read()
-r("setTimeout(()=>{if(window.LR)Object.assign(window.LR,{brkBlast,rdAround,rdAt})},0);","setTimeout(()=>{if(window.LR)Object.assign(window.LR,{brkBlast,rdAround,rdAt,LMG,lmGround,lmWall})},0);")
+r("setTimeout(()=>{if(window.LR)Object.assign(window.LR,{brkBlast,rdAround,rdAt})},0);","setTimeout(()=>{if(window.LR)Object.assign(window.LR,{brkBlast,rdAround,rdAt,LMG,lmGround,lmWall,blk:(x,z,y)=>{const o=P.y;P.y=y;PB=1;const r=blocked(x,z,.5,[]);PB=0;P.y=o;return r}})},0);")
 open('/home/claude/game/game.js','w').write(s)
 # no park trees on the Ghanta Ghar square, the tank, the Picture Gallery and Satkhanda
 s=open('/home/claude/game/game.js').read()

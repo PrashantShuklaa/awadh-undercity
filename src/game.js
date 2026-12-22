@@ -478,7 +478,7 @@ function around(x,z,f){const[i,j]=tij(x,z);for(let a=-1;a<2;a++)for(let b=-1;b<2
 function inPoly(v,x,z){let c=false;for(let i=0,j=v.length-2;i<v.length;j=i,i+=2)if((v[i+1]>z)!==(v[j+1]>z)&&x<(v[j]-v[i])*(z-v[i+1])/(v[j+1]-v[i+1])+v[i])c=!c;return c}
 function polyPush(v,x,z,r){let bd=1e9,bx=0,bz=0;for(let i=0,j=v.length-2;i<v.length;j=i,i+=2){const ax=v[j],az=v[j+1],dx=v[i]-ax,dz=v[i+1]-az,l=dx*dx+dz*dz||1,t=clamp(((x-ax)*dx+(z-az)*dz)/l,0,1),px=ax+dx*t,pz=az+dz*t,d=Math.hypot(x-px,z-pz);if(d<bd){bd=d;bx=px;bz=pz}}const ins=inPoly(v,x,z);if(!ins&&bd>=r)return null;const l=bd||1e-3,s=ins?-1:1;return[(x-bx)/l*s,(z-bz)/l*s,ins?r+bd:r-bd]}
 function blocked(x,z,r,out){ // returns push vector list
-  if(PB&&LMG.length)for(let k=0;k<8;k++){const a=k*.785,dx=Math.sin(a)*r,dz=Math.cos(a)*r;if(lmWall(x+dx,z+dz,P.y))out.push([-Math.sin(a),-Math.cos(a),.12])}
+  if(PB&&LMG.length){for(let k=0;k<8;k++){const a=k*.785,dx=Math.sin(a)*r,dz=Math.cos(a)*r;if(lmWall(x+dx,z+dz,P.y))out.push([-Math.sin(a),-Math.cos(a),.12])}if(lmHas(x,z))return out}
   around(x,z,t=>{const o=t.obb;for(let k=0;k<o.length;k+=6){const dx=x-o[k],dz=z-o[k+1];if(dx*dx+dz*dz>225)continue;const c=o[k+2],s=o[k+3],u=dx*c+dz*s,v=-dx*s+dz*c,pu=o[k+4]+r-Math.abs(u),pv=o[k+5]+r-Math.abs(v);if(pu>0&&pv>0){if(pu<pv){const q=Math.sign(u)||1;out.push([c*q,s*q,pu])}else{const q=Math.sign(v)||1;out.push([-s*q,c*q,pv])}}}
     for(const v of t.polys){if(Math.abs(v[0]-x)>140||Math.abs(v[1]-z)>140)continue;const q=polyPush(v,x,z,r);if(q)out.push(q)}});
   for(const v of C.solid){if(PB&&(v.rm&&P.y>.35||v.lo&&(J.air||J.on)||v.ht&&(J.air||J.on)&&P.y-Math.max(0,ground(P.x,P.z,P.y))>v.ht-.35))continue;if(v.bb===undefined){v.bb=[1e9,1e9,-1e9,-1e9];for(let i=0;i<v.length;i+=2){v.bb[0]=Math.min(v.bb[0],v[i]);v.bb[1]=Math.min(v.bb[1],v[i+1]);v.bb[2]=Math.max(v.bb[2],v[i]);v.bb[3]=Math.max(v.bb[3],v[i+1])}}const b=v.bb;if(x<b[0]-r||z<b[1]-r||x>b[2]+r||z>b[3]+r)continue;const q=polyPush(v,x,z,r);if(q)out.push(q)}
@@ -3113,7 +3113,7 @@ function brkDraw(dt){if(!BRK.m)return;for(const f of BRK.F){if(f.t>.7){f.s.visib
   let n=0;for(const p of BRK.L){p.t+=dt;if(!p.rest){p.vy-=14*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;p.rx+=p.wx*dt;p.ry+=p.wy*dt;if(p.y<p.gy+.09*p.s){p.y=p.gy+.09*p.s;if(Math.abs(p.vy)<2.6)p.rest=1;else{p.vy*=-.3;p.vx*=.5;p.vz*=.5;p.wx*=.45;p.wy*=.45}}}
     brkP.set(p.x,p.y-Math.max(0,p.t-7)*.25,p.z);brkE.set(p.rest?Math.round(p.rx/1.5708)*1.5708:p.rx,p.ry,0);brkQ.setFromEuler(brkE);brkS.setScalar(p.s);brkM.compose(brkP,brkQ,brkS);BRK.m.setMatrixAt(n++,brkM)}
   BRK.L=BRK.L.filter(p=>p.t<9);BRK.m.count=n;BRK.m.instanceMatrix.needsUpdate=true}
-setTimeout(()=>{if(window.LR)Object.assign(window.LR,{brkBlast,rdAround,rdAt,LMG,lmGround,lmWall})},0);
+setTimeout(()=>{if(window.LR)Object.assign(window.LR,{brkBlast,rdAround,rdAt,LMG,lmGround,lmWall,blk:(x,z,y)=>{const o=P.y;P.y=y;PB=1;const r=blocked(x,z,.5,[]);PB=0;P.y=o;return r}})},0);
 const LMG=[],FCLR=[[-2184,-2323,64],[-2222.5,-2389.7,36],[-2238.5,-2417.4,26],[-2245.5,-2355.6,14]];
 /* each landmark read once into a grid: floors (up to 3 heights a cell) and wall spans (up to 3 a cell) */
 function lmMap(k,m){if(m.userData.lg)return;m.userData.lg=1;const g=m.geometry,p=g.attributes.position,I=g.index?g.index.array:null,n=I?I.length:p.count,W=m.matrix.elements,S=.5;let a=1e9,b=1e9,c=-1e9,d=-1e9;const V=new Float32Array(p.count*3);for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),X=W[0]*x+W[4]*y+W[8]*z+W[12],Y=W[1]*x+W[5]*y+W[9]*z+W[13],Z=W[2]*x+W[6]*y+W[10]*z+W[14];V[i*3]=X;V[i*3+1]=Y;V[i*3+2]=Z;if(Y<14){a=Math.min(a,X);b=Math.min(b,Z);c=Math.max(c,X);d=Math.max(d,Z)}}
@@ -3121,11 +3121,13 @@ function lmMap(k,m){if(m.userData.lg)return;m.userData.lg=1;const g=m.geometry,p
   const fput=(q,y)=>{const o=q*3;for(let e=0;e<3;e++){if(F[o+e]<-90){F[o+e]=y;return}if(Math.abs(F[o+e]-y)<.45){if(y>F[o+e])F[o+e]=y;return}}let lo=0;for(let e=1;e<3;e++)if(F[o+e]<F[o+lo])lo=e;if(y>F[o+lo])F[o+lo]=y};
   const wput=(q,l,u)=>{const o=q*6;for(let e=0;e<3;e++){const A=Wl[o+e*2],B=Wl[o+e*2+1];if(A<-90){Wl[o+e*2]=l;Wl[o+e*2+1]=u;return}if(l<=B+.15&&u>=A-.15){Wl[o+e*2]=Math.min(A,l);Wl[o+e*2+1]=Math.max(B,u);return}}Wl[o+4]=Math.min(Wl[o+4],l);Wl[o+5]=Math.max(Wl[o+5],u)};
   for(let t=0;t<n;t+=3){const A=(I?I[t]:t)*3,B=(I?I[t+1]:t+1)*3,C_=(I?I[t+2]:t+2)*3;const ax=V[A],ay=V[A+1],az=V[A+2],bx=V[B],by=V[B+1],bz=V[B+2],cx=V[C_],cy=V[C_+1],cz=V[C_+2];if(Math.min(ay,by,cy)>13)continue;
-    const ux=bx-ax,uy=by-ay,uz=bz-az,vx=cx-ax,vy=cy-ay,vz=cz-az,nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,nl=Math.hypot(nx,ny,nz)||1,up=Math.abs(ny)/nl;if(up>.4&&up<.7)continue;
+    const ux=bx-ax,uy=by-ay,uz=bz-az,vx=cx-ax,vy=cy-ay,vz=cz-az,nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,nl=Math.hypot(nx,ny,nz)||1,up=Math.abs(ny)/nl;if(up>.35&&up<.7&&ny/nl<0)continue;
     const L=Math.max(Math.hypot(ux,uz),Math.hypot(vx,vz),Math.hypot(cx-bx,cz-bz),up<.4?Math.max(Math.abs(uy),Math.abs(vy)):0),q=Math.min(400,Math.max(1,Math.ceil(L/.3)));
-    if(up>=.7){if(ny/nl<0)continue;for(let i=0;i<=q;i++)for(let j=0;j<=q-i;j++){const u=i/q,v=j/q,y=ay+uy*u+vy*v;if(y>12.5)continue;const c_=cell(ax+ux*u+vx*v,az+uz*u+vz*v);if(c_>=0)fput(c_,y)}}
+    if(up>=.35){if(ny/nl<0)continue;for(let i=0;i<=q;i++)for(let j=0;j<=q-i;j++){const u=i/q,v=j/q,y=ay+uy*u+vy*v;if(y>12.5)continue;const c_=cell(ax+ux*u+vx*v,az+uz*u+vz*v);if(c_>=0)fput(c_,y)}}
     else{const M_=new Map();for(let i=0;i<=q;i++)for(let j=0;j<=q-i;j++){const u=i/q,v=j/q,y=ay+uy*u+vy*v,c_=cell(ax+ux*u+vx*v,az+uz*u+vz*v);if(c_<0)continue;const o=M_.get(c_);if(o){o[0]=Math.min(o[0],y);o[1]=Math.max(o[1],y)}else M_.set(c_,[y,y])}for(const[c_,o]of M_)wput(c_,o[0],o[1])}}
-  LMG.push({k,a,b,w,h,S,F,Wl})}
+  const NR=new Uint8Array(w*h),T_=new Uint8Array(w*h);for(let q=0;q<w*h;q++)NR[q]=F[q*3]>-90||Wl[q*6]>-90?1:0;const R_=10;for(let j=0;j<h;j++){let last=-1e9;for(let i=0;i<w;i++){if(NR[j*w+i])last=i;if(i-last<=R_)T_[j*w+i]=1}last=1e9;for(let i=w-1;i>=0;i--){if(NR[j*w+i])last=i;if(last-i<=R_)T_[j*w+i]=1}}NR.fill(0);for(let i=0;i<w;i++){let last=-1e9;for(let j=0;j<h;j++){if(T_[j*w+i])last=j;if(j-last<=R_)NR[j*w+i]=1}last=1e9;for(let j=h-1;j>=0;j--){if(T_[j*w+i])last=j;if(last-j<=R_)NR[j*w+i]=1}}
+  LMG.push({k,a,b,w,h,S,F,Wl,NR})}
+function lmHas(x,z){const c=lmCell(x,z);if(!c)return false;const[G_,q]=c;return G_.NR[q]===1}
 function lmCell(x,z){for(const G_ of LMG){const i=Math.floor((x-G_.a)/G_.S),j=Math.floor((z-G_.b)/G_.S);if(i>=0&&j>=0&&i<G_.w&&j<G_.h)return[G_,j*G_.w+i]}return null}
 function lmGround(x,z,y){const c=lmCell(x,z);if(!c)return 0;const[G_,q]=c;let best=0;for(let e=0;e<3;e++){const f=G_.F[q*3+e];if(f>-90&&f<=y+1.65&&f>best)best=f}return best}
 function lmWall(x,z,y){const c=lmCell(x,z);if(!c)return false;const[G_,q]=c;for(let e=0;e<3;e++){const l=G_.Wl[q*6+e*2],u=G_.Wl[q*6+e*2+1];if(l>-90&&l<y+1.5&&u>y+1.65)return true}return false}
