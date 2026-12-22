@@ -53,3 +53,11 @@ Per frame on a phone view, before → after: Rumi chowk 1,612k → 711k triangle
 - Ridable ground and walls of a landmark are worked out in a worker (`lgCalc`), kept in cm, and freed with the landmark.
 - Crowd and parked vehicles are set up in the menu (`hSetup()`), not on first approach.
 - `tools/phone-test` checks all this in about a minute.
+
+## Public rooms of 20 (23 Dec)
+- One player's phone runs the danavs, the server only passes messages on. Danavs 5 times a second, near players 7 times, far players once in 2 s, board once a second.
+- Only the 5 nearest players are drawn as full fighters on a phone (8 on a computer, within 150 m), borrowed from the riders already in memory. Everyone else is a name: one mesh, one draw, 0.007 ms a frame.
+- Simulated phone (4× slower), alone → 20 in the room: median 16.7 → 16.7 ms, longest frame 33 → 33 ms.
+- Data in a full room: about 3 KB/s down for each player, under 2 MB for a 10-minute night (measured with short names and 4 danavs).
+- Cloudflare free plan, per day: 100,000 requests and 13,000 GB-s. 20 incoming socket messages count as 1 request, outgoing ones are free. A player near others sends about 7 messages a second, so a full night costs about 210 requests: roughly 450 player-nights a day. The room's time is about 28 hours a day over all rooms.
+- `tools/rooms-test.mjs` checks the server with 20 simulated players (run `npx wrangler dev` in `rooms/` first).
