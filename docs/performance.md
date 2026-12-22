@@ -26,9 +26,12 @@
 
 Long ride, simulated phone (4×): 34 km, 0 frames over 40 ms; heap 113–211 MB (highest in the old city with its landmarks, then flat 113–140 MB for 30 km); at most 4 region files and 8 landmark models held; geometries steady at 226–269.
 
+With 101,792 outer buildings (#7): long ride at 4× still 0 frames over 40 ms (heap 116–155 MB after the old city, draws max 126); low-end 6×: about 2 frames of ~50 ms per 4.85 km ride, when big landmark models load (to shrink with #16).
+
 ## What keeps it smooth
 - Landmark models load in a Web Worker (fetch, JSON parse, base64 decode off the main thread; arrays are transferred, not copied). Before: 50–67 ms stalls when Fun Mall and Hathi Park loaded on a slow phone; after: none.
 - Every city material is compiled at start-up, so a landmark coming into view doesn't stall on shader compilation (before: occasional ~300 ms frames).
+- Region files are fetched, parsed and base64-decoded in the same worker; the tile builder receives ready arrays.
 - Tiles build at most one per frame (Ricky's design; worst 8 ms on a 6× slower CPU), so tile building can stay on the main thread.
 - Unloading: tiles beyond the ring are freed; region files with nothing loaded nearby are dropped; landmark models over 3 km away are freed from GPU memory and load again within 1 km.
 
