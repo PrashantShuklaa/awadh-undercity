@@ -1,0 +1,79 @@
+name: PR preview
+
+# Each open PR gets a test copy at https://<owner>.github.io/<repo>/pr-<number>/.
+# Every run rebuilds the whole preview site from the PRs that are open right now,
+# so a merged or closed PR disappears, and with no PR open only a placeholder is left.
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  pages: write
+
+concurrency:
+  group: pr-preview
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Build the preview site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git fetch -q origin '+refs/pull/*/head:refs/remotes/pull/*'
+          site=$(mktemp -d)
+          touch "$site/.nojekyll"
+          printf 'User-agent: *\nDisallow: /\n' > "$site/robots.txt"
+          list=""
+          for row in $(gh pr list --state open --limit 50 --json number,headRefOid --jq '.[]|"\(.number):\(.headRefOid)"'); do
+            n=${row%%:*}; sha=${row#*:}
+            git fetch -q origin "$sha" || true
+            mkdir -p "$site/pr-$n"
+            git archive "$sha" | tar -x -C "$site/pr-$n"
+            # test copies only: no source, no tooling, no analytics, not indexed
+            rm -rf "$site/pr-$n"/{.github,src,docs,.gitignore,googlece3ce9ebde80b191.html,sitemap.xml}
+            for f in "$site/pr-$n/index.html" "$site/pr-$n/purana/index.html"; do
+              [ -f "$f" ] || continue
+              sed -i '/cloudflareinsights/d' "$f"
+              sed -i '0,/<head>/s//<head><meta name="robots" content="noindex">/' "$f"
+            done
+            title=$(gh pr view "$n" --json title --jq .title | sed 's/&/\&amp;/g;s/</\&lt;/g')
+            list="$list<li><a href=\"pr-$n/\">PR #$n</a>: $title (<a href=\"pr-$n/tools/map-check.html\">map check</a>)</li>"
+          done
+          body=${list:+<ul>$list</ul>}
+          cat > "$site/index.html" <<HTML
+          <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+          <meta name="viewport" content="width=device-width,initial-scale=1"><title>Awadh Undercity previews</title>
+          <style>body{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:60px auto;padding:0 16px}</style></head>
+          <body><h1>Awadh Undercity previews</h1>${body:-<p>No preview running.</p>}</body></html>
+          HTML
+          cd "$site"
+          git init -q -b gh-pages
+          git -c user.name=preview-bot -c user.email=preview-bot@users.noreply.github.com add -A
+          git -c user.name=preview-bot -c user.email=preview-bot@users.noreply.github.com commit -q -m "Preview site"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" gh-pages
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || true
+
+      - name: Link on the PR
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ github.event.pull_request.number }}
+          ACTION: ${{ github.event.action }}
+          MERGED: ${{ github.event.pull_request.merged }}
+        run: |
+          url="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/pr-$N/"
+          case "$ACTION" in
+            opened|reopened) gh pr comment "$N" --body "Preview: $url (map check: ${url}tools/map-check.html). It updates on every push and goes away when this PR is merged or closed." ;;
+            closed) gh pr comment "$N" --body "Preview removed." ;;
+          esac
