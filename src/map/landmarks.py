@@ -41,7 +41,11 @@ def moved(key, gx, gz):
     path = os.path.join(HERE, '..', '..', 'data', 'relocate.json')
     if not os.path.exists(path):
         return gx, gz
-    g = json.load(open(path))['groups'].get(key)
+    R = json.load(open(path))
+    if key == 'airport' and R.get('airport'):
+        t = R['airport']['term']
+        return gx + t['to'][0] - t['from'][0], gz + t['to'][1] - t['from'][1]
+    g = R['groups'].get(key)
     if not g:
         return gx, gz
     dx, dz, c, s = gx - g['from'][0], gz - g['from'][1], math.cos(g['rot']), math.sin(g['rot'])
@@ -59,7 +63,7 @@ def main():
         if r.get('ll'):
             x, z = to_game(*r['ll'])
             d = math.hypot(x - gx, z - gz)
-            inside = key in SITES and in_ring(SITES[key]['ring'], gx, gz)
+            inside = 'ring' in SITES.get(key, {}) and in_ring(SITES[key]['ring'], gx, gz)
             row.update(real=[round(x), round(z)], off=round(d), ok=d <= OK or inside)
             if inside:
                 row['note'] = (row['note'] + ' ' if row['note'] else '') + '(inside the real site outline)'

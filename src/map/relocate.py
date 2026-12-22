@@ -99,7 +99,20 @@ def main():
     zone = unary_union([plot(V, r).buffer(25) for r in V['r']] +
                        [LineString(list(zip(city['edges'][i][6][0::2], city['edges'][i][6][1::2]))).buffer(15) for i in drop_edges])
     zone = zone.convex_hull if zone.geom_type == 'MultiPolygon' else zone
-    data = dict(v=1, about='Where the venue attractions move (see src/map/relocate.py). p\' = to + R(rot)(p - from).',
+    # the airport: Ricky's terminal set goes onto Terminal 3, his runway is drawn along the real runway 09/27
+    air = sites.get('airport')
+    airport = None
+    if air and air['runway']:
+        rw = [p for r in air['runway'] for p in r['pts']]
+        xs, zs = [p[0] for p in rw], [p[1] for p in rw]
+        t3 = next((t for t in air['terminals'] if t['ref'] == 'Terminal 3'), air['terminals'][0])
+        tx = sum(p[0] for p in t3['pts']) / len(t3['pts'])
+        tz = sum(p[1] for p in t3['pts']) / len(t3['pts'])
+        airport = dict(term={'from': [-1399, 2434], 'to': [round(tx, 1), round(tz, 1)]},
+                       runway=[round(min(xs), 1), round(max(xs), 1), round(sum(zs) / len(zs), 1)],
+                       plane=[round(tx + 600, 1), round(sum(zs) / len(zs), 1)])
+        print(f"airport: terminal -> {airport['term']['to']} (Terminal 3), runway x {airport['runway'][0]}..{airport['runway'][1]} at z {airport['runway'][2]}")
+    data = dict(v=1, about='Where the venue attractions move (see src/map/relocate.py). p\' = to + R(rot)(p - from).', airport=airport,
                 groups=out, drop_rects=[i for i in range(len(V['r'])) if i not in GROUP.values()],
                 drop_edges=drop_edges, zone=[round(v, 1) for p in zone.exterior.coords for v in p])
     with open(os.path.join(DATA, 'relocate.json'), 'w') as f:

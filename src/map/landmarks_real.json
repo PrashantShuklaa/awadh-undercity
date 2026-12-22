@@ -144,13 +144,13 @@
       ]
     },
     "airport": {
-      "n": "Chaudhary Charan Singh Airport",
-      "osm": "w (aerodrome)",
+      "n": "Chaudhary Charan Singh Airport, Terminal 3",
+      "osm": "aeroway=terminal (Terminal 3)",
       "ll": [
-        26.76087,
-        80.89297
+        26.76484,
+        80.87906
       ],
-      "note": "the game's airport is a small copy near Charbagh"
+      "note": "the game's terminal stands on Terminal 3"
     },
     "station": {
       "n": "Lucknow Charbagh Station (building)",

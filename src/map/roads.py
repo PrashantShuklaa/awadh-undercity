@@ -30,7 +30,7 @@ from shapely.geometry import LineString, Point, box
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
 
-from proj import CORE, TILE, box_xz, to_game
+from proj import CORE, TILE, box_xz, to_game, to_ll
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, 'cache')
@@ -85,10 +85,22 @@ def main():
         ways.append(dict(pts=pts, c=CLASS[base], o=1 if oneway else 0, w=width(t, CLASS[base], oneway),
                          n=t.get('name', t.get('ref', '')), hi=t.get('name:hi', ''), fl=fl))
 
+    # airport access roads (service roads to the terminals) from sites.py, as small asphalt roads
+    sites_path = os.path.join(CACHE, 'sites.json')
+    if os.path.exists(sites_path):
+        for r in json.load(open(sites_path)).get('airport', {}).get('roads', []):
+            pts = [tuple(to_ll_pt) for to_ll_pt in r['pts']]
+            ll = [(lon, lat) for lat, lon in (to_ll(x, z) for x, z in pts)]
+            for p in ll:
+                use[p] += 1
+            use[ll[0]] += 1
+            use[ll[-1]] += 1
+            ways.append(dict(pts=ll, c=2, o=1 if r['oneway'] else 0, w=6.0 if r['oneway'] else 7.0, n=r['name'], hi='', fl=0, air=1))
+
     # 2. split ways at junctions, clip to the box, drop what lies inside the core
     names, names_hi, nidx = [''], [''], {'': 0}
     nodes, nid = [], {}
-    edges, cut_ends = [], []
+    edges, cut_ends, air_edges = [], [], set()
 
     def node(p):
         k = (round(p[0], 1), round(p[1], 1))
@@ -126,6 +138,8 @@ def main():
                         cut_ends.append(node(end))
                 flat = [round(v, 1) for p in xs for v in p]
                 edges.append([w['c'], w['o'], w['w'], nidx[w['n']], a, b, flat, w['fl']])
+                if w.get('air'):
+                    air_edges.add(len(edges) - 1)
 
     # 3. join loose ends to the nearest core road
     joins = []
@@ -146,6 +160,13 @@ def main():
     CORE_ID = len(nodes)
     for k, *_ in joins:
         unite(k, CORE_ID)
+    # airport roads that don't reach the city (airside perimeter and apron roads) are left out
+    main_root = find(CORE_ID)
+    if air_edges:
+        keep = [k for k, e in enumerate(edges) if k not in air_edges or find(e[4]) == main_root]
+        dropped = len(edges) - len(keep)
+        edges = [edges[k] for k in keep]
+        print(f'  airport: {len(air_edges) - dropped} road pieces joined to the city, {dropped} airside pieces left out')
     size = defaultdict(float)
     for e in edges:
         size[find(e[4])] += sum(math.hypot(e[6][i + 2] - e[6][i], e[6][i + 3] - e[6][i + 1])
