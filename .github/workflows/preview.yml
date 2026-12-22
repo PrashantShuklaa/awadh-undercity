@@ -1,12 +1,13 @@
 name: PR preview
 
-# Each open PR gets a test copy at https://<owner>.github.io/<repo>/pr-<number>/.
+# Each open PR labelled "preview" gets a test copy at https://<owner>.github.io/<repo>/pr-<number>/.
+# Other PRs are not built (work is tested locally; only the last PR of a series is previewed).
 # Every run rebuilds the whole preview site from the PRs that are open right now,
 # so a merged or closed PR disappears, and with no PR open only a placeholder is left.
 
 on:
   pull_request:
-    types: [opened, reopened, synchronize, closed]
+    types: [opened, reopened, synchronize, closed, labeled, unlabeled]
   workflow_dispatch:
 
 permissions:
@@ -36,7 +37,7 @@ jobs:
           touch "$site/.nojekyll"
           printf 'User-agent: *\nDisallow: /\n' > "$site/robots.txt"
           list=""
-          for row in $(gh pr list --state open --limit 50 --json number,headRefOid --jq '.[]|"\(.number):\(.headRefOid)"'); do
+          for row in $(gh pr list --state open --label preview --limit 50 --json number,headRefOid --jq '.[]|"\(.number):\(.headRefOid)"'); do
             n=${row%%:*}; sha=${row#*:}
             git fetch -q --depth=1 origin "$sha"
             mkdir -p "$site/pr-$n"
@@ -74,7 +75,9 @@ jobs:
           MERGED: ${{ github.event.pull_request.merged }}
         run: |
           url="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/pr-$N/"
+          HAS=$(gh pr view "$N" --json labels --jq '[.labels[].name]|index("preview")!=null')
           case "$ACTION" in
-            opened|reopened) gh pr comment "$N" --body "Preview: $url (map check: ${url}tools/map-check.html). It updates on every push and goes away when this PR is merged or closed." ;;
-            closed) gh pr comment "$N" --body "Preview removed." ;;
+            opened|reopened|labeled) [ "$HAS" = true ] && gh pr comment "$N" --body "Preview: $url (map check: ${url}tools/map-check.html). It updates on every push and goes away when this PR is merged or closed." ;;
+            closed|unlabeled) [ "$HAS" = true ] || [ "$ACTION" = unlabeled ] && gh pr comment "$N" --body "Preview removed." ;;
           esac
+          true
