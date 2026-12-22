@@ -1,0 +1,25 @@
+# Map tools
+
+Scripts that turn OpenStreetMap data into the game's map. Plan: `docs/lucknow-map-plan.md`; tracking issue #19 on the fork.
+
+| Script | What it does |
+|---|---|
+| `proj.py` | Game x/z ↔ latitude/longitude, the map box and a landmark check. Run it to see the box. |
+| `fetch.py` | Downloads Geofabrik's India central-zone extract (contains Lucknow, ~350 MB) and cuts the layers for the box: places, ward and admin lines, main roads, water, railways. Output in `cache/` (not in git). |
+
+## Facts
+- The world is in real metres at 1:1 scale: **x = east, z = south**. Game (0, 0) = **26.85301 N, 80.92999 E**.
+- Tiles are 200 m. Ricky's detailed core is `x0 −2640, z0 −2500`, 26 × 25 tiles.
+- The full box is **x −9040 to 12760, z −11100 to 12100** (21.8 × 23.2 km, 109 × 116 tiles). It reaches Dubagga, Chinhat and Gomti Nagar Extension, IIM Lucknow and Jankipuram Extension, Telibagh and Amausi airport.
+
+## Run
+```
+python3 src/map/proj.py        # box and landmark check (should print ok)
+uv run src/map/fetch.py        # download the extract once, then cut the layers (a few minutes)
+uv run src/map/fetch.py --update   # get a fresh extract first
+```
+Needs Python 3.10+ and [uv](https://docs.astral.sh/uv/). uv installs each script's packages (listed at the top of the script) by itself.
+
+**Why an extract and not Overpass:** the public Overpass servers returned 502/504 errors for city-sized queries (22 Dec 2026), and later phases (every building in the box) are far too big for them.
+
+Map data © OpenStreetMap contributors (ODbL).
