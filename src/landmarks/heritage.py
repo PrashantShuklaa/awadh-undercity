@@ -368,3 +368,35 @@ def kgmu():
         for x in (28, 44): m.chhatri(s * x, D / 2 - 2, 14.2, 1.9, 8, C)
     m.steps(20, D / 2 + 4, 1.2, 4)
     return m
+
+
+def resmain():
+    """The Residency's main building: red brick shell with a tall verandah, a round bay and the octagonal flag tower."""
+    m = Model(); B, D, P = 0xffc9a6, 0xd79c80, 0xe6cfa8
+    m.box(0, 0, 36, 30, 0, .9, BRICK, D, solid=True); m.steps(8, 15, .9, 4)
+    def side(w, z):
+        n = 5 if w > 26 else 4
+        m.arcade(-w / 2, w / 2, z, .9, 6.6, n, BRICK, B, 'round', .5, .72, 1.0, back=None, rim=P)
+        with m.at(turn=180): m.arcade(-w / 2, w / 2, -z + 1.0, .9, 6.6, n, BRICK, D, 'round', .5, .72, .02, back=None)
+        for i in range(n):          # the upper floor stands only in parts
+            up = [1, 1, 0, 1, 0][(i + n) % 5]; a = -w / 2 + w * i / n; b = a + w / n
+            if up:
+                m.arcade(a, b, z, 6.8, 12, 1, BRICK, B, 'round', .46, .72, 1.0, back=None, rim=P)
+                with m.at(turn=180): m.arcade(-b, -a, -z + 1.0, 6.8, 12, 1, BRICK, D, 'round', .46, .72, .02, back=None)
+            for j in range(4):
+                h = [1.6, .5, 1.1, .2, 2.1, .8, 1.4][(i * 4 + j + n) % 7]; y = 12 if up else 6.6
+                m.box(a + (b - a) * (j + .5) / 4, z - .5, (b - a) / 4, 1, y, y + h, BRICK, B)
+    m.around(28, 22, side)
+    for i in range(6):              # what is left of the verandah columns
+        h = [9.5, 9.5, 5.2, 9.5, 3.1, 7.4][i]; m.column(-12.5 + 5 * i, 13.6, .9, .9 + h, .55, PLASTER, P, 10)
+    m.box(-10, 13.6, 6.2, 1.2, 10.4, 11.3, PLASTER, P)
+    with m.at(-14, 0, 0): m.lathe([(4.6, .9), (4.6, 7.4), (4.9, 7.6), (4.9, 8), (4.4, 8), (4.4, 10.4)], 12, BRICK, B, a0=math.pi, a1=math.tau)
+    with m.at(10.5, 0, -7.5):       # flag tower
+        m.lathe([(4.1, .9), (3.9, 8), (4.4, 8.2), (4.4, 8.8), (3.7, 8.9), (3.5, 15.4), (4.0, 15.6), (4.0, 16.2), (3.3, 16.3), (3.1, 25.4), (3.7, 25.7), (3.7, 26.3), (0, 26.3)], 8, BRICK, B)
+        for i in range(8):
+            with m.at(turn=45 * i + 22.5):
+                for y, r in ((3, 3.66), (10.4, 3.36), (18.8, 3.0)): m.box(0, r, 1.1, .3, y, y + 2.9, PLAIN, 0x1a1210)
+                if i not in (2, 5): m.box(0, 3.1, 2.2, .5, 26.3, 27.5, BRICK, B)
+        m.box(0, 0, .22, .22, 26.3, 35, PLAIN, 0xd8d8d4)
+    m.box(-3, -1, 18, .9, .9, 7.6, BRICK, D)
+    return m
