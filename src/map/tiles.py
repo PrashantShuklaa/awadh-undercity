@@ -17,7 +17,8 @@ Per 200 m tile (keys "i,j" on the core's grid, so i and j can be negative):
   l  centre dashes [ax, az, bx, bz] (tile-local)
   m  river walls [ax, az, bx, bz, 0] (absolute)
   t  roadside trees [type 0/1, x, z, scale, angle] (absolute)
-  b, o  buildings: empty for now (#7)
+  b  buildings from buildings.py in Ricky's 13-number format, positions relative to the tile (bl=1)
+  o  outline buildings: none
 Water is cut out under road decks, so bridges carry you over the Gomti.
 """
 import base64, json, math, os, struct
@@ -112,6 +113,11 @@ def main():
         river.append(Polygon(rings[0], rings[1:]).buffer(0))
     river = unary_union(river)
 
+    # buildings (buildings.py): by tile, so each tile carries its own; trees must not stand inside them
+    bpath = os.path.join(HERE, 'cache', 'outer_buildings.json')
+    btile = defaultdict(list)
+    for b in (json.load(open(bpath)) if os.path.exists(bpath) else []):
+        btile[(int((b[0] - cx0) // T), int((b[1] - cz0) // T))].append(b)
     regions = defaultdict(dict)
     stats = defaultdict(int)
     for i in range(i0, i0 + ni):
@@ -122,7 +128,8 @@ def main():
             rect = box(ox, oz, ox + T, oz + T)
             near = [pieces[k] for k in ltree.query(rect.buffer(20))]
             wet = river.intersection(rect) if river.intersects(rect) else Polygon()
-            if not near and wet.is_empty:
+            bl = btile.get((i, j), [])
+            if not near and wet.is_empty and not bl:
                 continue
             main = unary_union([l.buffer(w / 2, quad_segs=3, cap_style='flat') for l, w, c, _ in near if c <= 2]) if near else Polygon()
             minor = unary_union([l.buffer(w / 2, quad_segs=3, cap_style='flat') for l, w, c, _ in near if c >= 3]) if near else Polygon()
@@ -182,7 +189,11 @@ def main():
                 nonlocal_rng[0] = (nonlocal_rng[0] * 16807) % 2147483647
                 return nonlocal_rng[0] / 2147483647
             nonlocal_rng = [rng or 1]
-            keep_out = unary_union([allroad.buffer(1.5), walk, river]) if near else river
+            foot = []
+            for b in bl:
+                ca, sa = math.cos(b[2]), math.sin(b[2])
+                foot.append(Polygon([(b[0] + ca * u - sa * v, b[1] + sa * u + ca * v) for u, v in ((-b[3] / 2, -b[4] / 2), (b[3] / 2, -b[4] / 2), (b[3] / 2, b[4] / 2), (-b[3] / 2, b[4] / 2))]).buffer(1.5))
+            keep_out = unary_union([allroad.buffer(1.5), walk, river] + foot) if near else unary_union([river] + foot)
             for ln, w, c, _ in near:
                 gap = TREE_GAP.get(c)
                 if not gap:
@@ -216,9 +227,14 @@ def main():
                                (abs(az - bz) < 0.01 and (abs(az - oz) < 0.01 or abs(az - oz - T) < 0.01)):
                                 continue
                             m.append([round(ax, 1), round(az, 1), round(bx, 1), round(bz, 1), 0])
-            if not (g or k or l or m or trees):
+            # buildings in Ricky's format, positions relative to this tile (flag bl): x, z, angle, w, d (x10 / x1000), floors, style, ground floor, r, g, b, seed, faces_road
+            bv = []
+            for b in bl:
+                bv += [round((b[0] - ox) * 10), round((b[1] - oz) * 10), round(b[2] * 1000), round(b[3] * 10), round(b[4] * 10)] + [int(v) for v in b[5:13]]
+            stats['buildings'] += len(bl)
+            if not (g or k or l or m or trees or bl):
                 continue
-            regions[f'{i // REGION}_{j // REGION}'][f'{i},{j}'] = dict(g=g, b='', o=[], k=k, t=trees, l=l, m=m)
+            regions[f'{i // REGION}_{j // REGION}'][f'{i},{j}'] = dict(g=g, b=b64([min(65535, max(0, v)) for v in bv], 'H') if bv else '', bl=1, o=[], k=k, t=trees, l=l, m=m)
             stats['trees'] += len(trees)
             stats['tiles'] += 1
 
@@ -258,7 +274,7 @@ def main():
     with open(os.path.join(DATA, 'world.json'), 'w') as f:
         json.dump(world, f, separators=(',', ':'))
     print(f"{stats['tiles']} outer tiles in {len(regions)} region files, {total / 1e6:.1f} MB")
-    print(f"pieces: verge {stats[24]}, asphalt {stats[21]}, gali {stats[22]}, footpath {stats[23]}, river {stats[31]}, trees {stats['trees']}")
+    print(f"pieces: verge {stats[24]}, asphalt {stats[21]}, gali {stats[22]}, footpath {stats[23]}, river {stats[31]}, trees {stats['trees']}, buildings {stats['buildings']}")
 
 
 if __name__ == '__main__':

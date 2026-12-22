@@ -118,7 +118,9 @@ function unpack(e){ // Blender export -> geometry
 /* ===== landmark models load in a Web Worker (#14): fetch, JSON parse and base64 decode happen off the main thread;
    the finished arrays are handed over (transferred, not copied), so a big model arriving doesn't stall the ride ===== */
 const LMW=(()=>{try{const src=`const b64=(s,C)=>{const t=atob(s),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return new C(u.buffer)};
-onmessage=async ev=>{const{id,url}=ev.data;try{const r=await fetch(url);if(!r.ok)throw new Error(url+' '+r.status);const e=await r.json();
+const tu=(s,T)=>{if(typeof s!=='string')return s;const a=b64(s,Uint16Array);T.push(a.buffer);return a};
+onmessage=async ev=>{const{id,url,kind}=ev.data;try{const r=await fetch(url);if(!r.ok)throw new Error(url+' '+r.status);const e=await r.json();
+if(kind==='reg'){const T=[];for(const k in e){const t=e[k];t.b=tu(t.b,T);for(const g of t.g){g[3]=tu(g[3],T);g[4]=tu(g[4],T)}for(const q of t.k)q[2]=tu(q[2],T)}postMessage({id,reg:e},T);return}
 const p=b64(e.p,Int16Array),q=e.q||50,P=new Float32Array(p.length);let a=[1e9,1e9,1e9],b=[-1e9,-1e9,-1e9];for(let i=0;i<p.length;i++){const v=P[i]=p[i]/q,k=i%3;if(v<a[k])a[k]=v;if(v>b[k])b[k]=v}
 const c=[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2];let r2=0;for(let i=0;i<P.length;i+=3){const d=(P[i]-c[0])**2+(P[i+1]-c[1])**2+(P[i+2]-c[2])**2;if(d>r2)r2=d}
 const u=b64(e.u,Int16Array),uq=e.uq||64,V=new Float32Array(u.length);for(let i=0;i<u.length;i++)V[i]=u[i]/uq;
@@ -127,6 +129,8 @@ if(e.w){const w=b64(e.w,Int16Array);WA=new Float32Array(e.n*4);WB=new Float32Arr
 const T=[P.buffer,V.buffer,N.buffer,Co.buffer,L.buffer,I.buffer];if(WA)T.push(WA.buffer,WB.buffer);postMessage({id,x:e.x,z:e.z,h:e.h,P,V,N,C:Co,L,I,WA,WB,bs:[c[0],c[1],c[2],Math.sqrt(r2)]},T)}catch(err){postMessage({id,err:String(err)})}}`;
   const w=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));w.onerror=()=>{};return w}catch(e){return null}})();
 const LWP={};let lwN=0;if(LMW)LMW.onmessage=e=>{const d=e.data,p=LWP[d.id];if(!p)return;delete LWP[d.id];d.err?p[1](new Error(d.err)):p[0](d)};
+// region file: parsed and decoded in the worker (main thread only receives ready arrays)
+function regLoad(url){if(!LMW)return getJ(url);url=new URL(url,location.href).href;return new Promise((a,b)=>{const id=++lwN;LWP[id]=[a,b];LMW.postMessage({id,url,kind:'reg'})}).then(d=>d.reg)}
 function lmLoad(name){const url=new URL('data/lm_'+name+'.json',location.href).href;
   if(!LMW)return getJ(url).then(unpackSoon).then(e=>({g:unpack(e),x:e.x,z:e.z,h:e.h}));
   return new Promise((a,b)=>{const id=++lwN;LWP[id]=[a,b];LMW.postMessage({id,url})}).then(d=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(d.P,3));g.setAttribute('normal',new T.BufferAttribute(d.N,3,true));g.setAttribute('uv2x',new T.BufferAttribute(d.V,2));g.setAttribute('col',new T.BufferAttribute(d.C,4,true));g.setAttribute('lay',new T.BufferAttribute(d.L,1));if(d.WA){g.setAttribute('wa',new T.BufferAttribute(d.WA,4));g.setAttribute('wb',new T.BufferAttribute(d.WB,4))}g.setIndex(new T.BufferAttribute(d.I,1));g.boundingSphere=new T.Sphere(new T.Vector3(d.bs[0],d.bs[1],d.bs[2]),d.bs[3]);return{g,x:d.x,z:d.z,h:d.h}})}
@@ -194,7 +198,7 @@ function buildTile(key,t){if(!t.hk){t.hk=1;t.t=t.t.filter(q=>!HOLE(q[1],q[2],q[0
   for(const[y,kind,e]of t.k){const K=b64(e,Uint16Array);for(let k=0;k<K.length;k+=4){const ax=ox+(K[k]-5000)/100,az=oz+(K[k+1]-5000)/100,bx=ox+(K[k+2]-5000)/100,bz=oz+(K[k+3]-5000)/100,L=Math.hypot(bx-ax,bz-az);B.wall(ax,az,bx,bz,0,y,kind===2?26:22,0,kind===2?L/2:L/5,0,.2,W,.85)}}
   for(const[ax,az,bx,bz,r]of t.m){const L=Math.hypot(bx-ax,bz-az);B.wall(bx,bz,ax,az,-3.4,0,18,0,L/4,0,.85,0xb9a98e,.6);if(r){for(const[p,q,m]of[[ax,az,1],[bx,bz,1]]);const dx=(bx-ax)/L,dz=(bz-az)/L,nx=-dz,nz=dx;for(const o of[.12,-.12])B.wall(o>0?ax+nx*o:bx+nx*o,o>0?az+nz*o:bz+nz*o,o>0?bx+nx*o:ax+nx*o,o>0?bz+nz*o:az+nz*o,0,1.05,19,0,L/3.3,0,.32,0xf0c6b0,.85);B.flat([ax+nx*.16,az+nz*.16,bx+nx*.16,bz+nz*.16,bx-nx*.16,bz-nz*.16,ax-nx*.16,az-nz*.16],1.06,18,4,0xf2e6cf)}}
   for(const[ax,az,bx,bz]of t.l){const L=Math.hypot(bx-ax,bz-az),nx=-(bz-az)/L*.07,nz=(bx-ax)/L*.07;B.flat([ox+ax+nx,oz+az+nz,ox+bx+nx,oz+bz+nz,ox+bx-nx,oz+bz-nz,ox+ax-nx,oz+az-nz],.015,30,9,0xd8d4c8)}
-  const b=b64(t.b,Uint16Array),obb=[],oh=[],rg={};for(let k=0;k<b.length;k+=13){const x=C.x0+b[k]/10,z=C.z0+b[k+1]/10,a=b[k+2]/1000,w=b[k+3]/10,d=b[k+4]/10;if(HOLE(x,z,Math.max(w,d)/2+.5))continue;if(b[k+12]&&b[k+7]>9&&b[k+7]<13){const n=Math.max(1,Math.round(w/7));for(let e=0;e<n;e++){const u=((e+.5)/n-.5)*w,v=-d/2-1.1;sh.push(x+Math.cos(a)*u-Math.sin(a)*v,z+Math.sin(a)*u+Math.cos(a)*v,4.6)}}const rk=B.k;house(B,x,z,a,w,d,b[k+5],b[k+6],b[k+7],b[k+8]<<16|b[k+9]<<8|b[k+10],b[k+11],b[k+12]);rg['o'+oh.length]=[rk,B.k];obb.push(x,z,Math.cos(a),Math.sin(a),w/2,d/2);oh.push(4.2+b[k+5]*3.2)}
+  const b=b64(t.b,Uint16Array),obb=[],oh=[],rg={},bx0=t.bl?ox:C.x0,bz0=t.bl?oz:C.z0;for(let k=0;k<b.length;k+=13){const x=bx0+b[k]/10,z=bz0+b[k+1]/10,a=b[k+2]/1000,w=b[k+3]/10,d=b[k+4]/10;if(HOLE(x,z,Math.max(w,d)/2+.5))continue;if(b[k+12]&&b[k+7]>9&&b[k+7]<13){const n=Math.max(1,Math.round(w/7));for(let e=0;e<n;e++){const u=((e+.5)/n-.5)*w,v=-d/2-1.1;sh.push(x+Math.cos(a)*u-Math.sin(a)*v,z+Math.sin(a)*u+Math.cos(a)*v,4.6)}}const rk=B.k;house(B,x,z,a,w,d,b[k+5],b[k+6],b[k+7],b[k+8]<<16|b[k+9]<<8|b[k+10],b[k+11],b[k+12]);rg['o'+oh.length]=[rk,B.k];obb.push(x,z,Math.cos(a),Math.sin(a),w/2,d/2);oh.push(4.2+b[k+5]*3.2)}
   const polys=[];for(const[lv,st,gf,tint,v,ix]of t.o){const n=v.length/2,H=3.8+lv*3.2;v.h=H+.4;const rk=B.k;polys.push(v);let per=0;for(let k=0;k<n;k++){const x0=v[k*2],z0=v[k*2+1],m=(k+1)%n,x1=v[m*2],z1=v[m*2+1],L=Math.hypot(x1-x0,z1-z0);if(L<.4)continue;const u=L<2.4?L/7.2:Math.max(1,Math.round(L/3.6))/2,big=L>=2.4;
       B.wall(x1,z1,x0,z0,0,3.8,big?gf>9&&gf<13&&Math.round(L*7)%5<2?35:gf:17,0,u,0,1,gf>=14||!big?tint:W,.82);B.wall(x1,z1,x0,z0,3.8,H,big?st:17,0,u,0,lv/2,st===5||st===6?W:tint,.95);B.wall(x1,z1,x0,z0,H,H+.95,17,u,0,.1,.25,tint);B.wall(x0,z0,x1,z1,H,H+.95,17,u,0,.1,.25,tint,.8);
       if(gf<14&&L>3.4){const k2=Math.round(L/3.6),dx=(x1-x0)/L,dz=(z1-z0)/L,nx=dz,nz=-dx;for(let e=0;e<k2;e++){const i2=Math.floor((Math.abs(Math.sin(x0*3.1+e*7.7))*32)%32),cx=i2&1,cy=i2>>1&7,p=(e+.06)/k2*L,q=(e+.94)/k2*L,o=.16;B.wall(x0+dx*q+nx*o,z0+dz*q+nz*o,x0+dx*p+nx*o,z0+dz*p+nz*o,2.95,3.78,27+(i2>>4),cx*.5+.004,cx*.5+.496,1-(cy+1)/8+.004,1-cy/8-.004,W,1,60)}}}
@@ -207,7 +211,7 @@ function buildTile(key,t){if(!t.hk){t.hk=1;t.t=t.t.filter(q=>!HOLE(q[1],q[2],q[0
 }
 const WIRE=new T.LineBasicMaterial({color:0x1d1b1c});
 const regKey=(i,j)=>(Math.floor(i/7))+'_'+(Math.floor(j/7));
-function needReg(k){if(!(k in REG)){REG[k]=null;const L=[];if(coreReg(k))L.push(getJ('data/r_'+k+'.json'));if(OUTREG.has(k))L.push(getJ('data/o_'+k+'.json'));Promise.all(L).then(a=>REG[k]=Object.assign({},...a)).catch(()=>{delete REG[k]})}return REG[k]}
+function needReg(k){if(!(k in REG)){REG[k]=null;const L=[];if(coreReg(k))L.push(regLoad('data/r_'+k+'.json'));if(OUTREG.has(k))L.push(regLoad('data/o_'+k+'.json'));Promise.all(L).then(a=>REG[k]=Object.assign({},...a)).catch(()=>{delete REG[k]})}return REG[k]}
 const tij=(x,z)=>[Math.floor((x-C.x0)/C.T),Math.floor((z-C.z0)/C.T)];
 let tileT=0;
 function stream(x,z,max=1){ // nearest missing tile first, at most `max` per frame so the ride never hitches
