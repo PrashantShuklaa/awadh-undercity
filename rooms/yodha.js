@@ -73,6 +73,7 @@ export class Board extends DurableObject{
     const now=NOW(),d=dayN(now),L=this.rows('SELECT id,n FROM r WHERE v<? AND g<? LIMIT 40',d,d);for(const r of L)this.q.exec('UPDATE r SET g=? WHERE id=?',d,r.id);
     await Promise.all(L.map(async r=>{const s=await this.send(r.n).catch(()=>0);if(s===404||s===410)this.q.exec('DELETE FROM r WHERE id=?',r.id)}));
     if(L.length===40)await this.ctx.storage.setAlarm(now+5e3);else await this.next()}
+  async test(url){const n=()=>this.rows('SELECT COUNT(*) c FROM r')[0].c,a=n(),s=url?await this.send(url):0;await this.ctx.storage.deleteAlarm();await this.alarm();return{s,a,b:n(),next:await this.ctx.storage.getAlarm()}}
   async send(url){const k=await this.key(),j=o=>b64u(new TextEncoder().encode(JSON.stringify(o))),h=j({typ:'JWT',alg:'ES256'})+'.'+j({aud:new URL(url).origin,exp:Math.floor(NOW()/1000)+43200,sub:'https://github.com/sssricky97/awadh-undercity'}),key=await crypto.subtle.importKey('jwk',k.d,{name:'ECDSA',namedCurve:'P-256'},false,['sign']),sig=b64u(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},key,new TextEncoder().encode(h)));
     const r=await fetch(url,{method:'POST',headers:{Authorization:`vapid t=${h}.${sig}, k=${k.p}`,TTL:'14400',Urgency:'normal',Topic:'aaj'}});return r.status}
 }
@@ -86,6 +87,7 @@ export async function yodha(req,env,a){
   if(env.TEST==='1')SH=num(o.sh,0,4e10);
   const B=k=>env.BOARD.get(env.BOARD.idFromName(k)),now=NOW(),d=day(now);
   if(a==='load'){const w=String(o.w||'').toLowerCase().replace(/[^a-z ]/g,' ').trim().split(/\s+/).slice(0,6).join(' ');return B('code').open(w,req.headers.get('CF-Connecting-IP')||'x')}
+  if(a==='pushtest'&&env.TEST==='1')return B('push').test(o.url);
   if(a==='pushkey')return{k:await B('push').pub()};
   const u=String(o.u||'');if(!/^[\w-]{10,24}$/.test(u))return{err:'id'};const P=env.PLAYER.get(env.PLAYER.idFromName(u)),pid=await pidOf(u);
   if(a==='me'||a==='add'||a==='seen')return P.run(a,u,o);
