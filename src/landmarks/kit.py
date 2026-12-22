@@ -255,12 +255,9 @@ class Model:
         from shapely.ops import unary_union
         import mapbox_earcut as ec
         tp = TextPath((0, 0), s, size=1, prop=FontProperties(family=font or 'DejaVu Sans', weight='bold' if bold else 'normal'))
-        polys = [Polygon(q) for q in tp.to_polygons() if len(q) > 3]
-        polys.sort(key=lambda q: -q.area)
-        shape = None
-        for q in polys:
-            q = q.buffer(0)
-            shape = q if shape is None else shape.symmetric_difference(q)
+        polys = sorted((Polygon(q) for q in tp.to_polygons() if len(q) > 3), key=lambda q: -q.area)
+        way = polys[0].exterior.is_ccw          # holes run the other way round; joined Hindi letters overlap a little
+        shape = unary_union([q.buffer(0) for q in polys if q.exterior.is_ccw == way]).difference(unary_union([q.buffer(0) for q in polys if q.exterior.is_ccw != way]))
         k = h / .73
         a, _, b, _ = shape.bounds
         off = {'c': (a + b) / 2, 'l': a, 'r': b}[align]
