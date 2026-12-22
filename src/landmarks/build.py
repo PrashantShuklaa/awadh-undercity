@@ -35,7 +35,9 @@ SITES = [
     ('palace', 'Nawab Palace Mall', M.palace, 8209.1, 4893.2, -2.278, 'Shaheed Path ka shahi mall, game mein', 95),
     ('lala', 'Awadh Lala Mall', M.lala, *M.LALA, 'Shehar ka sabse lamba mall, game mein', 130),
     ('ganjmall', 'Ganj Mall', M.ganjmall, *M.GANJ, 'Hazratganj ke paas sheeshe wala mall, game mein', 20),
-    ('funmall', 'Fun Mall', M.funmall, *M.FUN, 'Shopping, cinema aur momo', 48),
+    ('funmall', 'Fun Mall', M.funmall, *M.FUN, 'Shopping, cinema aur momo', 3),
+    ('funplaza', 'Shehar Plaza', M.funplaza, *M.PLAZA, 'Fun Mall ke saamne ki dukaanein', 12),
+    ('paryatan', 'Paryatan Bhawan', M.paryatan, *M.PARYATAN, 'UP Tourism ka daftar, Fun Mall ke saamne', 16),
     ('ekana', 'Ekana Stadium', M.ekana, 8622, 4616.8, -.85, 'International cricket stadium, Shaheed Path ke paas', 60),
     ('highcourt', 'Lucknow High Court', M.highcourt, *M.COURT, 'Allahabad High Court ki Lucknow bench, bada gumbad', 60),
     ('resmain', 'Residency', H.resmain, -341, -899, 1.186, '1857 ki ladaai ke nishaan aaj bhi deewaron par', 20),
@@ -45,7 +47,8 @@ SITES = [
 PART = {'resmain'}          # belongs to a place that already has a name in the game
 # shops kept away from older landmarks that could not be seen from the road: x, z, direction, half length, half width
 VIEW = [[735, -1084, 0, 1, 36, 66], [829, -1140, .97, -.24, 40, 52],      # Lucknow University: lawn in front, side to the road
-        [654, -238, 1, 0, 28, 62], [758, -160, 0, 1, 26, 52]]             # KD Singh Babu Stadium
+        [654, -238, 1, 0, 28, 62], [758, -160, 0, 1, 26, 52],
+        [4574.7, -660.5, 0.987, -0.161, 42, 6]]             # KD Singh Babu Stadium; the road behind Fun Mall
 DROP = ['fun', 'mega']      # old boxes these replace
 # Teele Wali Masjid, the Picture Gallery and Satkhanda stand in Ricky's own old-city models (azad, husn, clock)
 

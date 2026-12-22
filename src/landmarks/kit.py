@@ -314,6 +314,17 @@ class _At:
         self.m.M = self.m.stack.pop()
 
 
+def limb(m, a, b, r0, r1, tint, seg=8, gloss=.1):
+    """A round bar from point a to point b, thicker at one end if asked."""
+    a, b = np.array(a, float), np.array(b, float); d = b - a; d /= np.linalg.norm(d)
+    u = np.cross(d, (0, 0, 1) if abs(d[2]) < .9 else (1, 0, 0)); u /= np.linalg.norm(u); v = np.cross(d, u)
+    p = lambda c, r, t: tuple(c + (u * math.cos(t) + v * math.sin(t)) * r)
+    nn = lambda t: tuple(u * math.cos(t) + v * math.sin(t))
+    for i in range(seg):
+        s, t = TAU * i / seg, TAU * (i + 1) / seg
+        m.face([p(a, r0, s), p(a, r0, t), p(b, r1, t), p(b, r1, s)], PLAIN, tint, gloss, n=[nn(s), nn(t), nn(t), nn(s)])
+
+
 def shade(t, k):
     return sum(min(255, int((t >> s & 255) * k)) << s for s in (16, 8, 0))
 
