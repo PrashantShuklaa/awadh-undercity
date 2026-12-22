@@ -23,7 +23,12 @@
    "id": "saadatganj",
    "n": "Saadatganj",
    "hi": "सआदतगंज",
-   "osm": "Sadat Ganj"
+   "osm": "Sadat Ganj",
+   "at": [
+    -3350,
+    -550
+   ],
+   "note": "Centre between the Saadatganj health centres (-3686,-718), (-4401,-705) and the old city, so it reaches toward Chowk (local knowledge)"
   },
   {
    "id": "yahiyaganj",
@@ -70,10 +75,11 @@
    "n": "Narhi",
    "hi": "नरही",
    "at": [
-    1800,
-    650
+    1919,
+    620
    ],
-   "note": "OSM has no point; the game's AREA list"
+   "note": "OSM has no place point; OSM residential 'Narahi' at (1919, 620). A small locality behind Hazratganj: reaches 700 m, the rest goes to its neighbours",
+   "small": 600
   },
   {
    "id": "aishbagh",
@@ -148,16 +154,6 @@
    "osm": "Mahanagar Colony"
   },
   {
-   "id": "kapoorthala",
-   "n": "Kapoorthala",
-   "hi": "कपूरथला",
-   "at": [
-    1700,
-    -3250
-   ],
-   "note": "OSM has no point; Kapoorthala Chauraha (1815, -3211)"
-  },
-  {
    "id": "khadra",
    "n": "Khadra",
    "hi": "खदरा",
@@ -191,7 +187,9 @@
    "id": "kalyanpur",
    "n": "Kalyanpur",
    "hi": "कल्याणपुर",
-   "osm": "Kalyanpur"
+   "osm": "Kalyanpur",
+   "r": 2300,
+   "note": "Kept close to its OSM point and Ring Road; the empty land further east is left as outskirts"
   },
   {
    "id": "jankipuram",
@@ -269,7 +267,8 @@
     1300,
     3300
    ],
-   "note": "Lucknow Cantonment Area (1604, 3794) and Sadar Mod (998, 2859)"
+   "note": "Real outline: OSM's military land 'Lucknow Cantonment'. Centre at Sadar",
+   "land": "Lucknow Cantonment"
   },
   {
    "id": "alambagh",
@@ -305,7 +304,8 @@
    "id": "telibagh",
    "n": "Telibagh",
    "hi": "तेलीबाग",
-   "osm": "Telibagh"
+   "osm": "Telibagh",
+   "r": 2300
   },
   {
    "id": "vrindavan-colony",
@@ -343,7 +343,19 @@
    "n": "Sushant Golf City",
    "hi": "सुशांत गोल्फ़ सिटी",
    "osm": "Sushant Golf City",
-   "note": "Shaheed Path malls (Lulu, Phoenix Palassio)"
+   "note": "Shaheed Path malls (Lulu, Phoenix Palassio). Kept close to Shaheed Path; the farmland around is outskirts",
+   "r": 2300
+  }
+ ],
+ "subs": [
+  {
+   "n": "Kapoorthala",
+   "hi": "कपूरथला",
+   "at": [
+    1700,
+    -3250
+   ],
+   "note": "Commercial hub (OSM landuse=commercial) round Kapoorthala Chauraha, inside Aliganj/Mahanagar"
   }
  ]
 }
