@@ -1,5 +1,5 @@
 // node tools/yodha-test.mjs : profiles, streak, league, mohallas, daily board, races, save code (needs `npx wrangler dev --var TEST:1` in rooms/)
-const B=process.argv[2]||'http://127.0.0.1:8787';let bad=0,SH=Math.floor(Math.random()*200)*7*864e5;const ok=(c,t)=>{console.log((c?'ok   ':'FAIL ')+t);if(!c)bad++};
+const B=process.argv[2]||'http://127.0.0.1:8787';let bad=0,SH=Math.floor(Math.random()*50)*7*864e5;const ok=(c,t)=>{console.log((c?'ok   ':'FAIL ')+t);if(!c)bad++};
 const y=async(a,o)=>(await fetch(B+'/y/'+a,{method:'POST',body:JSON.stringify({sh:SH,...o})})).json(),id=()=>'t'+Math.random().toString(36).slice(2,12)+'xyz',D=864e5;
 /* start on a Tuesday noon of some later week, so earlier test runs do not matter */
 {const m=await y('me',{u:id()});const wd=(m.dn+3)%7;SH+=((8-wd)%7)*D}
