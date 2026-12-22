@@ -48,7 +48,8 @@ Readout from a real Android phone at Narhi: 37 fps with only 54 draws and 155k t
 ## Old city models (22 Dec, night)
 Per frame on a phone view, before → after: Rumi chowk 1,612k → 711k triangles, Burlington 1,511k → 646k, Imambara gate 1,856k → 685k. Same picture.
 - Parked rickshaws, autos and tangas: near model, light copy, nothing beyond 170 m (`parked()`).
-- Models over 20k triangles are drawn in 55 m blocks, each with its own detail by distance (`lmBlocks()`).
+- Models over 20k triangles are drawn in 55 m blocks, each with its own detail by distance (`lmBlocks()`). When no block needs full detail, the whole building is one light mesh and one draw.
+- Empty instanced pools hide themselves: three.js sorts and binds them every frame even with nothing in them.
 - Ridable ground and walls of a landmark are worked out in a worker (`lgCalc`), kept in cm, and freed with the landmark.
 - Crowd and parked vehicles are set up in the menu (`hSetup()`), not on first approach.
 - `tools/phone-test` checks all this in about a minute.
