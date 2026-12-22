@@ -10,17 +10,18 @@ const num=(v,a,b)=>{v=+v;return Number.isFinite(v)?Math.min(b,Math.max(a,v)):0};
 const look=s=>{let av;try{av=JSON.parse(s||'null')}catch(e){}if(!av||typeof av!=='object')return null;const o={};for(const k of['tp','pt','ht','gl','gm'])o[k]=Number.isInteger(av[k])&&av[k]>=-1&&av[k]<40?av[k]:-1;return o};
 const code=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),v=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[v%32]).join('');
 
-/* rooms known: id -> {n players, e end of the night, t last word from it, r seats promised but not taken yet} */
+/* rooms known: id -> {n players, e end of the night, t last word from it, r seats promised but not taken yet: [until, ticket]}.
+   A room names the tickets of the people already inside, so nobody is counted twice when many come at once */
 export class Lobby{
   constructor(ctx,env){setup(env);this.ctx=ctx;this.R=new Map();ctx.blockConcurrencyWhile(async()=>{for(const[k,v]of(await ctx.storage.get('R'))||[])this.R.set(k,v)})}
   save(){return this.ctx.storage.put('R',[...this.R])}
   async fetch(req){const u=new URL(req.url),now=Date.now(),id=u.searchParams.get('h');
-    for(const[k,v]of this.R)if(now-v.t>15*60e3||!v.n&&!(v.r||[]).some(t=>t>now))this.R.delete(k);
-    if(u.pathname==='/up'){this.R.set(id,{n:+u.searchParams.get('n'),e:+u.searchParams.get('e'),t:now,r:(this.R.get(id)?.r||[]).filter(t=>t>now).slice(u.searchParams.get('in')?1:0)});await this.save();return new Response('ok')}
+    for(const[k,v]of this.R)if(now-v.t>15*60e3||!v.n&&!(v.r||[]).some(t=>t[0]>now))this.R.delete(k);
+    if(u.pathname==='/up'){const o=this.R.get(id),at=+u.searchParams.get('at'),K=(u.searchParams.get('k')||'').split(',');if(o&&o.at>at)return new Response('old');this.R.set(id,{n:+u.searchParams.get('n'),e:+u.searchParams.get('e'),t:now,at,r:(o?.r||[]).filter(t=>t[0]>now&&!K.includes(t[1]))});await this.save();return new Response('ok')}
     const last=u.searchParams.get('last');let b=null,bn=-1;
-    for(const[k,v]of this.R){v.r=(v.r||[]).filter(t=>t>now);const n=v.n+v.r.length;if(n>=MAX||v.e-now<Math.min(LATE,NIGHT/4)&&k!==last)continue;if(k===last){b=k;break}if(n>bn){bn=n;b=k}}
+    for(const[k,v]of this.R){v.r=(v.r||[]).filter(t=>t[0]>now);const n=v.n+v.r.length;if(n>=MAX||v.e-now<Math.min(LATE,NIGHT/4)&&k!==last)continue;if(k===last){b=k;break}if(n>bn){bn=n;b=k}}
     if(!b){b=code();this.R.set(b,{n:0,e:now+NIGHT,t:now,r:[]})}
-    this.R.get(b).r.push(now+12e3);await this.save();return Response.json({h:b})}
+    const k=code();this.R.get(b).r.push([now+12e3,k]);await this.save();return Response.json({h:b,k})}
 }
 
 export class Hall{
@@ -31,7 +32,7 @@ export class Hall{
   /* the host is whoever is really playing: a phone in a pocket stops running the danavs, so it must not keep the job */
   pickHost(L=this.all(),not=0){const now=Date.now(),ok=L.filter(([,a])=>a.id!==not&&now-(this.P.get(a.id)?.t||0)<4500).map(([,a])=>a.id),any=L.filter(([,a])=>a.id!==not).map(([,a])=>a.id),h=ok.length?Math.min(...ok):this.h&&any.includes(this.h)?this.h:any.length?Math.min(...any):0;
     if(h!==this.h){this.h=h;this.gt=now;return true}return false}
-  tell(L,inn){const e=this.R?this.R.t0+NIGHT:0;this.rt=Date.now();return this.env.LOBBY.get(this.env.LOBBY.idFromName('lobby')).fetch(`https://l/up?h=${this.id}&n=${L.length}&e=${e}${inn?'&in=1':''}`).catch(()=>{})}
+  tell(L){const e=this.R?this.R.t0+NIGHT:0,now=this.rt=Date.now(),k=L.filter(([,a])=>a.tk&&now-a.ja<15e3).map(([,a])=>a.tk).join(',');this.at=Math.max(now,(this.at||0)+1);return this.env.LOBBY.get(this.env.LOBBY.idFromName('lobby')).fetch(`https://l/up?h=${this.id}&n=${L.length}&e=${e}&at=${this.at}&k=${k}`).catch(()=>{})}
   async night(){this.R={n:(this.R?.n??Math.floor(Math.random()*8))+1,t0:Date.now()};this.bots=[];await this.ctx.storage.put('R',this.R)}
   clock(){return{t:'rd',n:this.R.n,e:FULL-NIGHT+Date.now()-this.R.t0}}
   async fetch(req){const u=new URL(req.url),q=u.searchParams,[c,s]=Object.values(new WebSocketPair()),now=Date.now(),uid=String(q.get('u')||'').replace(/[^\w-]/g,'').slice(0,24);
@@ -43,11 +44,11 @@ export class Hall{
     const back=seat&&now-seat.t<SEAT&&this.R&&seat.r===this.R.n;
     if(!this.R||now>this.R.t0+NIGHT||!L.length&&!back)await this.night();
     const used=new Set(L.map(([,a])=>a.id));let id=1;if(back&&!used.has(seat.id))id=seat.id;else while(used.has(id))id++;
-    const me={id,u:uid,n:clean(q.get('n'))||'Yodha '+id,k:KEYS.includes(q.get('k'))?q.get('k'):'hero',av:look(q.get('av')),r:this.R.n,rs:back?seat.rs:0,kl:back?seat.kl:0,bk:300,bt:now};
+    const me={id,u:uid,n:clean(q.get('n'))||'Yodha '+id,k:KEYS.includes(q.get('k'))?q.get('k'):'hero',av:look(q.get('av')),r:this.R.n,rs:back?seat.rs:0,kl:back?seat.kl:0,bk:300,bt:now,ja:now,tk:String(q.get('tk')||'').replace(/[^A-Z0-9]/g,'').slice(0,6)};
     s.serializeAttachment(me);this.P.delete(id);if(!L.length)this.h=0;L.push([s,me]);this.pickHost(L);
     const pub=a=>({id:a.id,n:a.n,k:a.k,av:a.av,rs:a.rs});
     s.send(JSON.stringify({t:'hi',id,host:this.h,rs:me.rs,peers:L.filter(([w])=>w!==s).map(([,a])=>pub(a)),rd:this.clock(),B:this.bots}));
-    this.cast({t:'join',p:pub(me),host:this.h},s,L);await this.tell(L,1);return new Response(null,{status:101,webSocket:c})}
+    this.cast({t:'join',p:pub(me),host:this.h},s,L);await this.tell(L);return new Response(null,{status:101,webSocket:c})}
   async webSocketMessage(ws,msg){if(typeof msg!=='string'||msg.length>6000)return;const L=this.all(),a=L.find(([w])=>w===ws)?.[1];if(!a)return;const now=Date.now();
     const f=this.S.get(a.id)||{c:0,t:now,q:0};this.S.set(a.id,f);if(now-f.t>1000){f.t=now;f.c=0}if(++f.c>45)return;
     let o;try{o=JSON.parse(msg)}catch(e){return}if(!o||typeof o!=='object')return;o.i=a.id;
@@ -57,6 +58,10 @@ export class Hall{
     else if(o.t==='sc'){if(a.r!==this.R.n)return;a.bk=Math.min(900,a.bk+(now-a.bt)/1000*14);a.bt=now;const want=num(o.rs,0,1e6),up=Math.min(want-a.rs,a.bk);if(up>0)a.bk-=up;a.rs=Math.round(Math.max(0,a.rs+up));a.kl=num(o.k,0,999)|0;ws.serializeAttachment(a);this.dirty=1}
     else if(o.t==='kl'||o.t==='bt'){if(a.id!==this.h)return;if(o.t==='kl')this.cast(o,ws,L);else if(Array.isArray(o.L)){this.bots=o.L.slice(0,4).map(b=>[clean(b&&b[0]),num(b&&b[1],0,1e6)|0]);this.dirty=1}}
     else if(o.t==='q'||o.t==='up'){if(now-f.q<1200)return;f.q=now;this.cast(o.t==='q'?{t:'q',i:a.id,q:num(o.q,0,9)|0}:{t:'up',i:a.id,to:num(o.to,0,99)|0},ws,L)}
+    /* Bulao once in 40 s, "aa raha hoon", and the crows: caught (s 1, for T seconds) or free again (s 0, by whom) */
+    else if(o.t==='call'){if(now-(f.b||0)<40e3)return;f.b=now;this.cast({t:'call',i:a.id},ws,L)}
+    else if(o.t==='come'){if(now-(f.m||0)<1500)return;f.m=now;this.cast({t:'come',i:a.id},ws,L)}
+    else if(o.t==='kw'){if(now-(f.k||0)<(o.s?2500:0))return;f.k=now;this.cast({t:'kw',i:a.id,s:o.s?1:0,T:num(o.T,0,12),by:num(o.by,0,99)|0},ws,L)}
     else if(o.t==='away'){this.P.delete(a.id);if(a.id===this.h&&this.pickHost(L,a.id))this.cast({t:'host',h:this.h},null,L)}
     else if(o.t==='me'){a.n=clean(o.n)||a.n;if(KEYS.includes(o.k))a.k=o.k;a.av=look(JSON.stringify(o.av))||a.av;ws.serializeAttachment(a);this.cast({t:'me',i:a.id,n:a.n,k:a.k,av:a.av},ws,L)}
     else if(o.t==='again'){if(now>=this.R.t0+NIGHT){await this.night();for(const[w,b]of L){Object.assign(b,{r:this.R.n,rs:0,kl:0,bk:300,bt:now});w.serializeAttachment(b)}this.dirty=1;this.cast(this.clock(),ws,L);await this.tell(L)}ws.send(JSON.stringify(this.clock()))}
