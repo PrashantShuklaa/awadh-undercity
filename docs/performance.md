@@ -36,3 +36,11 @@ With 101,792 outer buildings (#7): long ride at 4× still 0 frames over 40 ms (h
 - Unloading: tiles beyond the ring are freed; region files with nothing loaded nearby are dropped; landmark models over 3 km away are freed from GPU memory and load again within 1 km.
 
 The laptop loads a ring of 3 tiles (phones 2), so phone draw calls are lower.
+
+## Weak phones (#15, 22 Dec)
+Readout from a real Android phone at Narhi: 37 fps with only 54 draws and 155k triangles, so the limit was work per pixel and tiny triangles, not the number of objects.
+- **Light surfaces** (`U.uLt`): the city shader skips its fine extra layers and mirror reflections. One number, no recompiling. On Low from the start; otherwise it comes on by itself.
+- **Order when slow:** picture to 86% → film look off → light surfaces → smaller picture → fewer people. What the phone needed is remembered for a week (`lr-auto`).
+- **Landmarks far away** use a lighter triangle list over the same points (`tools/lm-pack`, two steps). Phones switch at 110 / 380 m, computers at 300 / 850 m. The danav fight always uses the full model.
+- **Rider:** 32k → 8k triangles on phones.
+- Software renderer at the same spot: 1.96 → 1.0 µs per pixel (city shading), triangles at the Rumi start −107k before the lighter rider.
