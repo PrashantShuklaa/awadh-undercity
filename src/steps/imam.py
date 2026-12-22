@@ -1,6 +1,7 @@
 import sys; sys.argv=[sys.argv[0]]
 exec(open('/home/claude/bl/landmarks.py').read().split("if __name__=='__main__':")[0])
 import os, random, inspect
+from dtext import dtext, stand
 # Bara Imambara complex: the hall, the two triple arched gates, forecourt with the round lawn, garden court, cloisters, baoli gate,
 # and (second file) the big road outside with the Naubat Khana, Teele Wali Masjid and the chauraha where Sitapur Road and the city road part.
 # x along the road toward the chauraha, y from the hall (0,0) toward the road (y=263)
@@ -125,7 +126,7 @@ def complex_(m):
 def hall(m):
     """Bara Imambara: three receding tiers on a broad terrace, front toward +y (the garden)"""
     m.box(0,0,0,112,70,1.6,'#e6d2a8',0,PL); m.box(0,0,1.6,112,70,.04,'#c9a78f',0,PV)
-    for k in range(6): m.box(0,35+k*.5+.25,0,64,.5,1.6-.27*(k+1)+.02,'#dcc7a0',0,PL)
+    for k in range(6): m.box(0,35+k*.5+.25,0,112,.5,1.6-.27*(k+1)+.02,'#dcc7a0',0,PL)
     m.push((0,-3,1.6),math.pi)   # -y is now the front
     def tier(w,d,z,rows,bw,p,sp):
         H=z; F=rect(w,d)
@@ -206,7 +207,8 @@ def road(m):
     # ---- Teele Wali Masjid on its mound, open to the chauraha ----
     MX,MY=158,327; wh,wt='#f1eee4','#fbfaf4'
     m.push((MX,MY,0),math.pi/2)      # -y (front) now looks to +x, the chauraha
-    m.box(0,2,0,36,30,2.2,'#dcd3bd',0,PL)
+    m.box(0,2,0,36,30,2.2,'#dcd3bd',0,PL); m.box(0,2,0,36.4,30.4,1.5,'#d08a6c',0,BR)
+    m.push((-15,12,2.2)); m.cyl(0,0,0,2.6,2.6,3.6,'#f1eee4',12,0,PL,False); dome(m,0,0,3.6,2.5,'#d9a12f',WH,.05,24,True,1.0,.7); m.pop()
     for k in range(7): m.box(0,-13-.4-k*.42,0,11,.42,2.2-.3*(k+1)+.02,'#e9e2cf',0,ST)
     for (a,b) in ((-18,-5.8),(5.8,18)): m.box((a+b)/2,-12.9,2.2,b-a,.3,.9,wt,0,PL)
     m.push((0,6,2.2))
@@ -215,21 +217,76 @@ def road(m):
     for i in range(3): wall(m,F[i],F[i+1],0,[(8.2,.3,.6,'round',1.2)],wh,PL,bw=4,trim=wt,back='#4d5a52')
     m.box(0,0,8.1,26.2,12,.12,'#e9e4d6',0,PL); merlons(m,-13.1,-6.1,-5.9,8.2,wt); merlons(m,6.1,13.1,-5.9,8.2,wt); merlons(m,-6.1,6.1,-5.9,9.6,wt)
     for x,r in ((-8.6,2.9),(0,3.9),(8.6,2.9)): m.cyl(x,0,8.2,r*1.02,r*.98,1.6,wh,20,0,PL,False); dome(m,x,0,9.8,r,'#fffdf6',PL,.03,28,True,1.0)
-    for x in (-13.1,13.1): minaret(m,x,-6,-2.2,1.05,24,wt,PL,3)
+    for x in (-13.1,13.1): minaret(m,x,-6,-2.2,1.15,31,wt,PL,3)
     m.pop(); m.pop(); sol(rc(MX-17,MX+13,MY-18,MY+18),12)
-    # ---- the chauraha: round island with flowers, big letters and a lamp mast ----
-    IX,IY,ra,rb=224,341,16.5,20
-    EL=lambda k,q:(IX+(ra-q)*math.cos(k),IY+(rb-q)*math.sin(k)); n=56
-    for i in range(n):
-        a0,a1=2*math.pi*i/n,2*math.pi*(i+1)/n; p,q=EL(a0,0),EL(a1,0); L=math.dist(p,q); m.push((*p,0),math.atan2(q[1]-p[1],q[0]-p[0])); m.box(L/2,0,-.02,L*1.03,.4,.46,'#e8b51d' if i%2 else '#221f1e',.05,ST); m.box(L/2,1.9,.3,L*.95,.8,.55,W_,0,GR); m.pop()
-    m.add([(*EL(a,.2),.4) for a in np.arange(28)*math.pi/14],[tuple(range(28))],W_,0,GR)
-    for k in range(40):
-        a=k*math.pi/20; posy(m,*EL(a,4.2),.35,rn,1.5)
-    m.lathe(IX,IY,.4,[(3.4,0),(3.4,.5),(2.6,.55),(2.6,1.1),(1.6,1.15),(1.6,1.9),(1.1,2.1),(.5,2.4),(.32,9.5),(.45,9.7),(.9,10.4),(.95,10.6),(.4,10.6)],'#f0dcb4',16,0,PL)
-    dome(m,IX,IY,11,1.0,'#d9a441',WH,.03,14,False,1.0,.6)
-    for k in range(4): a=k*math.pi/2+.6; m.tube((IX,IY,9.4),(IX+2.6*math.cos(a),IY+2.6*math.sin(a),10.2),.07,'#2a2b2d',6,.3,WH); m.lathe(IX+2.6*math.cos(a),IY+2.6*math.sin(a),9.5,[(.42,0),(.4,.2),(.12,.6),(.001,.7)],'#3a3d3a',10,.4,WH)
-    m.push((IX-7.5,IY-9,.4),-.66); text(m,'LUCKNOW',0,1.15,2.6,'#e5322d',0,.22); m.box(0,.1,0,13.5,.9,.32,'#f4ecd8',0,ST); m.pop()
-    sol([EL(a,0) for a in np.arange(20)*math.pi/10],.7)
+    # ---- the tiraha: red pyramid island, fenced green with a lamp column, orange boundary wall, Sitapur Road footpath with the pink arch ----
+    from shapely.geometry import Polygon as SP, LineString
+    G=SP([(193,315),(193,354),(203,372),(207,375),(217,377),(247,373),(252,367),(256,353),(254,342),(221,305),(202,306)]).buffer(-6.2,join_style=2)
+    def kerb(m,P,h=.32,w=.45,col='#a8463a'):
+        for a,b in zip(P,P[1:]):
+            L=math.dist(a,b)
+            if L>.05: m.push((*a,0),math.atan2(b[1]-a[1],b[0]-a[0])); m.box(L/2,0,-.02,L+w*.6,w,h,col,0,ST); m.pop()
+    Pg=list(G.exterior.coords); kerb(m,Pg); 
+    low=G.intersection(SP([(150,290),(300,290),(300,331),(150,331)])); up=G.intersection(SP([(150,335),(300,335),(300,420),(150,420)])).buffer(-1.6,join_style=2)
+    ps=lambda g:list(g.exterior.coords)[:-1]
+    m.add([(x,y,.2) for x,y in ps(low)],[tuple(range(len(ps(low))))] if SP(ps(low)).exterior.is_ccw else [tuple(range(len(ps(low))))[::-1]],'#e9c3a8',0,PV)
+    px,py=208.5,321; m.push((px,py,0),.35)
+    for (w,z,h) in ((11,.2,.35),(9.6,.55,.3)): m.box(0,0,z,w,w*.8,h,'#b9523f',0,ST)
+    m.add([(-4.4,-3.5,.85),(4.4,-3.5,.85),(4.4,3.5,.85),(-4.4,3.5,.85),(0,0,2.7)],[(0,1,4),(1,2,4),(2,3,4),(3,0,4)],'#c96450',0,ST); m.pop(); sol([(px+c*5.2,py+s_*4.2) for c,s_ in ((-1,-1),(1,-1),(1,1),(-1,1))],1.2)
+    U=ps(up); ccw_=SP(U).exterior.is_ccw; m.add([(x,y,.16) for x,y in U],[tuple(range(len(U))) if ccw_ else tuple(range(len(U)))[::-1]],W_,0,GR)
+    def fence(m,a,b,col='#6e3a2c',h=1.35):
+        L=math.dist(a,b); m.push((*a,0),math.atan2(b[1]-a[1],b[0]-a[0])); n=max(1,round(L/2.4)); w=L/n
+        m.box(L/2,0,0,L,.3,.35,'#b9523f',0,ST)
+        for z in (.55,h-.08): m.box(L/2,0,z,L,.05,.06,col,.2,WH)
+        for i in range(n+1): m.box(i*w,0,.3,.13,.13,h-.1,col,.2,WH)
+        for i in range(n*6): m.box((i+.5)*w/6,0,.35,.035,.035,h-.38,col,.2,WH)
+        m.pop()
+    for a,b in zip(U,U[1:]+U[:1]): fence(m,a,b)
+    sol(U,1.4)
+    qx,qy=up.centroid.x,up.centroid.y
+    m.box(qx,qy,0,2.6,2.6,3.6,'#8f3b2f',0,PL); m.box(qx,qy,3.6,2.9,2.9,.25,'#b9523f',0,PL)
+    for a,h,r_ in ((.4,12,2.8),(2.6,10,2.4),(4.6,8.4,2.2)):
+        m.lathe(qx,qy,3.8,[(.12,0),(.09,h-6)],'#2b2c2e',8,.3,WH); q0=(qx,qy,h-2.2)
+        for i in range(1,8): t=i/7; q=(qx+r_*t**1.6*math.cos(a),qy+r_*t**1.6*math.sin(a),h-2.2+2.2*math.sin(t*math.pi/2)); m.tube(q0,q,.07,'#2b2c2e',6,.3,WH); q0=q
+        m.lathe(q0[0],q0[1],h-1.35,[(.001,0),(.5,.04),(.55,.14),(.36,.38),(.1,.6),(.03,1.35)],'#6b5c3c',12,.4,WH)
+    for k in range(26):
+        a=rn.random()*6.28; d=rn.random()**.5; x,y=qx+19*d*math.cos(a),qy+13*d*math.sin(a)
+        from shapely.geometry import Point
+        if not up.buffer(-1.5).contains(Point(x,y)) or math.hypot(x-qx,y-qy)<3: continue
+        r=.5+.6*rn.random(); m.lathe(x,y,.1,[(r*.7,0),(r*1.2,r*.6),(r,r*1.3),(.001,r*1.8)],W_,8,0,GR)
+    # orange boundary wall with brown piers, two runs
+    def owall(m,a,b,gate=None):
+        L=math.dist(a,b); n=round(L/4.2); w=L/n; m.push((*a,0),math.atan2(b[1]-a[1],b[0]-a[0])); m.box(L/2,0,0,L,.3,2.35,'#ef9c74',0,PL); m.box(L/2,0,0,L,.42,.4,'#8a5140',0,ST); m.box(L/2,0,2.35,L,.5,.16,'#9b5a46',0,ST)
+        for i in range(n+1): m.box(i*w,0,0,.5,.52,2.7,'#8a5140',0,PL); m.box(i*w,0,2.7,.64,.66,.12,'#b57a62',0,PL)
+        m.pop(); c,s_=(b[0]-a[0])/L,(b[1]-a[1])/L; k=max(1,round(L/20))
+        for i in range(k): u0,u1=i*L/k,(i+1)*L/k; sol([(a[0]+c*u-s_*v,a[1]+s_*u+c*v) for u,v in ((u0,-.3),(u1,-.3),(u1,.3),(u0,.3))],2.7)
+    for a,b in (((205,290),(219,290.5)),((219,290.5),(231,297)),((231,297),(263,334)),((104,246.5),(150,249)),((150,249),(188,254))): owall(m,a,b)
+    # Sitapur Road, left side: white pier wall with iron fence, red kerbed footpath and the pink arch
+    X0=185.2
+    for i in range(14):
+        y=350+i*2.8
+        if 367<y<376: continue
+        m.box(X0,y,0,.5,.5,2.3,'#f3f0e6',0,PL); m.box(X0,y,2.3,.62,.62,.12,'#d9d3c2',0,PL)
+        if 364<y<376 or i==13: continue
+        m.box(X0,y+1.4,0,.3,2.3,.85,'#efe9da',0,PL); m.box(X0+.17,y+1.4,.18,.04,1.7,.45,'#c98f6c',0,PL)
+        for k in range(8): m.box(X0,y+.4+k*.28,.85,.035,.035,1.25,'#7a4a34',.2,WH)
+        m.box(X0,y+1.4,2.0,.05,2.3,.06,'#7a4a34',.2,WH); m.box(X0,y+1.4,1.1,.05,2.3,.06,'#7a4a34',.2,WH)
+    sol(rc(X0-.3,X0+.3,349.7,367),2.3); sol(rc(X0-.3,X0+.3,376,387),2.3)
+    m.push((X0-1,371.5,0),math.pi/2); pc,pt='#eab59c','#f6d9c4'
+    thru(m,0,0,6.6,8.2,4.8,6.6,'round',pc,BK,1.2,-1.2,0,0,PL,WD,pt,9); m.push((0,0,0),math.pi); thru(m,0,0,6.6,8.2,4.8,6.6,'round',pc,BK,1.2,-1.2,0,0,PL,WD,pt,9); m.pop()
+    for s_ in (-1,1): m.box(s_*3.9,0,0,1.3,2.9,8.2,pc,0,PL); m.box(s_*3.9,-1.47,1,.8,.08,2.4,pt,0,PL); m.box(s_*3.9,-1.47,4.2,.8,.08,2.4,pt,0,PL)
+    m.box(0,0,8.2,9.8,3.3,.35,pt,0,PL); m.box(0,0,8.55,9.2,2.7,.7,pc,0,PL); merlons(m,-4.6,4.6,-1.3,9.25,pt,PL,.9,.7,.2); merlons(m,-4.6,4.6,1.1,9.25,pt,PL,.9,.7,.2); m.pop()
+    for s_ in (-1,1): sol(rc(X0-2.5,X0+.5,371.5+s_*3.9-.9,371.5+s_*3.9+.9),8)
+    # potters' yard beside the river road: low wall, rows of cement pots
+    m.push((150,398,0),.12)
+    for (x,y,w,d) in ((0,-7,24,.35),(0,7,24,.35),(-12,0,.35,14)): m.box(x,y,0,w,d,1.1,'#a9998a',0,ST)
+    for k in range(46):
+        x,y=-10.5+rn.random()*20,-5.6+rn.random()*11; r=.3+.35*rn.random(); m.lathe(x,y,0,[(r*.6,0),(r*.95,r*.9),(r*1.12,r*1.1),(r*1.12,r*1.25),(r*.9,r*1.25),(r*.75,r*.8),(.001,r*.75)],['#cfc6b6','#b9ae9c','#d8d0c2'][k%3],9,0,ST)
+        if k%4==0: m.lathe(x,y,r*1.25,[(r*.35,0),(r*.3,r*.5),(r*1.0,r*1.0),(r*1.1,r*1.2),(r*.8,r*1.15),(.001,r*.9)],'#d8d0c2',9,0,ST)
+    m.box(9,2.5,0,4.5,4.5,2.5,'#9c8f80',0,RF); m.box(9,2.5,2.5,5.2,5.2,.12,'#7f8a90',0,WH); m.pop()
+    # traffic police stands
+    for (x,y,a) in ((172,274,.3),(176,268.4,-.2),(201,300,1.0),(189.6,345,1.5),(140,263,math.pi/2),(240,309,.9)):
+        m.push((x,y,0),a); stand(m); m.pop(); c,s_=math.cos(a),math.sin(a); sol([(x+c*u-s_*v,y+s_*u+c*v) for u,v in ((-1.2,-.3),(1.2,-.3),(1.2,.3),(-1.2,.3))],1.3)
     # ---- road signs: a gantry before the chauraha and two boards on it ----
     GN,IR='#0f7a45','#8c9196'
     def panel(m,w,h,rows,x=0,z=0):
@@ -272,6 +329,6 @@ def out(key,fn,extra=None,floor=.42):
     if extra: e.update(extra())
     p='/home/claude/game/data/lm_%s.json'%key; json.dump(e,open(p,'w')); print(key,e['n'],e['t'],os.path.getsize(p)//1024,'KB')
 for k in (sys.argv[1:] or ENV if 0 else os.environ.get('LM_','bara,imam,azad').split(',')):
-    if k=='bara': out('bara',hall)
+    if k=='bara': out('bara',hall,lambda:dict(lg=1,sol=[[[round(c,2) for p in q for c in W(*p)],1.6] for q in (rc(-56.3,-55.3,-35,37.8),rc(55.3,56.3,-35,37.8),rc(-56.3,56.3,-35.3,-34.3))]))
     if k=='imam': out('imam',complex_)
     if k=='azad': out('azad',road,lambda:dict(sol=HU,mat=1))

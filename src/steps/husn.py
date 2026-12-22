@@ -1,4 +1,5 @@
 import sys; sys.argv=[sys.argv[0]]
+sys.path.insert(0,'/home/claude/bl')
 exec(open('/home/claude/bl/landmarks.py').read().split("if __name__=='__main__':")[0])
 # Husainabad Trust Road between Rumi Darwaza and Ghanta Ghar, from the street: striped divider, red sandstone wall, guard
 # chhatri, twin lamps, folding fence, the yellow corner house, blank hoarding, yellow barricades, bollards, balloon seller.
@@ -153,13 +154,9 @@ def husn(m):
     for x in (-3,0,3): m.box(x,-.49,6.65,.04,.02,6.3,'#34383d',.3,WH)
     m.pop(); solid([(u-4.6,v-.4),(u+4.6,v-.4),(u+4.6,v+1.6),(u-4.6,v+1.6)],13)
     # ---- yellow police-style barricades without any name on them ----
+    from dtext import stand
     def barr(u,v,a=0):
-        m.push((-u,v,0),a); c='#f4c21f'
-        for x in (-.95,.95): m.tube((x,0,0),(x,0,1.35),.035,c,6,.2,WH); m.tube((x,-.35,.03),(x,.35,.03),.03,c,5,.2,WH)
-        for z in (.3,1.32): m.tube((-.95,0,z),(.95,0,z),.03,c,6,.2,WH)
-        m.box(0,0,.62,1.8,.03,.58,c,.1,WH)
-        for i in range(6): x=-.75+i*.3; m.add([(x-.07,-.02,.62),(x+.07,-.02,.62),(x+.19,-.02,.8),(x+.05,-.02,.8)],[(0,1,2,3)],'#1f1d1b',.1,WH); m.add([(x-.07,.02,.62),(x+.07,.02,.62),(x+.19,.02,.8),(x+.05,.02,.8)],[(3,2,1,0)],'#1f1d1b',.1,WH)
-        m.pop(); solid([(u-1,v-.25),(u+1,v-.25),(u+1,v+.25),(u-1,v+.25)],1.3)
+        m.push((-u,v,0),a); stand(m); m.pop(); solid([(u-1.15,v-.3),(u+1.15,v-.3),(u+1.15,v+.3),(u-1.15,v+.3)],1.3)
     for (u,dv,a) in ((184,12.4,.1),(187,12.6,-.08),(190,12.3,.05),(143,-12.3,0),(140,-12.2,.1),(508,17,.3),(446,17,-.25)): barr(u,mid(u)+dv,a)
     # ---- Rumi chowk: bollards and cones along the paved edges ----
     for s in (-1,1):

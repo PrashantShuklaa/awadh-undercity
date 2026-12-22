@@ -204,3 +204,66 @@ open('/home/claude/game/game.js','w').write(s)
 s=open('/home/claude/game/game.js').read()
 r("14:'mela',16:'airport'}","14:'mela',16:'airport',18:'rumi'}")
 open('/home/claude/game/game.js','w').write(s)
+# ---------- Gomti side: New Pakka Pul, river road, Kudiya Ghat, tiraha, Sitapur Road; terrace edges of the Imambara solid ----------
+s=open('/home/claude/game/game.js').read()
+r("['azad','',-1574,-1965]]","['azad','',-1574,-1965],['pulb','',-1675,-2282],['nadi','',-1760,-2200]]")
+r("p.ht=h;p.hu=1;if(h<2.6)p.nd=1;C.solid.push(p)}}}else try{","p.ht=h;p.hu=1;if(h<2.6)p.nd=1;if(L[0]==='bara')p.pl=1;C.solid.push(p)}}}if(!e.sol||e.lg)try{")
+r("v.nd&&G.kind==='dev'||PB&&(","v.nd&&G.kind==='dev'||v.pl&&(!PB||P.y>v.pl)||PB&&(")
+r("if(id===152)w=20;","if(id===152)w=20;if(id===318)w=13;")
+r("function iLamps(){","""const RVM=[[-1869,-2190],[-1828,-2176.5],[-1768.5,-2153.5],[-1733.5,-2138],[-1701,-2128.5],[-1647,-2123.5],[-1608,-2127],[-1554,-2134.5],[-1508,-2129.5],[-1480,-2118],[-1456,-2100],[-1419,-2057]],rvD=(x,z)=>{let b=1e9;for(let k=1;k<RVM.length;k++){const a=RVM[k-1],c=RVM[k],dx=c[0]-a[0],dz=c[1]-a[1],t=clamp(((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz),0,1);b=Math.min(b,Math.hypot(a[0]+dx*t-x,a[1]+dz*t-z))}return b};
+const rBox=(x,z)=>x>-2150&&x<-1390&&z>-2460&&z<-1960,rvMed=(x,z)=>rBox(x,z)&&x>-1862&&x<-1424&&rvD(x,z)<6.2;
+const rZone=(x,z)=>{if(!rBox(x,z))return false;if(x<-1755&&z<-2160&&x>-2130&&!(z<-2380&&x<-1960))return true;const d=rvD(x,z);return d<48||x>-1640&&x<-1420&&z>-2130&&z<-1990||Math.abs((x+1760)*.808+(z+2166)*.589)<26&&z<-2150};
+const rBr=(x,z)=>rBox(x,z)&&Math.abs((x+1760)*.808+(z+2166)*.589)<9&&z<-2185;
+function rTrees(){let q=29;const r=()=>(q=(q*16807)%2147483647)/2147483647,put=(x,z,s)=>{if(!clearOf(null,x,z,3.2)||HOLE0r(x,z))return;const k=tij(x,z).join(',');(XT[k]||(XT[k]=[])).push([r()<.4?0:1,x,z,s||1+r()*.7,r()*6.28])},lamp=(x,z,h)=>{const k=tij(x,z).join(',');(XT[k]||(XT[k]=[])).push([3,x,z,1,h])};
+  const HOLE0r=(x,z)=>z<-2189&&x>-1752&&!(x<-1600&&z<-2400)||x>-1800&&x<-1752&&z<-2200||Math.hypot(x+1882,z+2190)<24||Math.hypot(x+1861,z+2217)<14||Math.hypot(x+1795,z+2286)<11||Math.abs((x+1988)*.93+(z+2229)*.36)<13&&Math.hypot(x+1988,z+2229)<48||iFar(x,z)===false&&(([a,b])=>b<301&&a<118||a>136&&a<196&&b>296&&b<412||a>180&&a<262&&b>290&&b<395)(ImU(x,z));
+  for(let k=1;k<RVM.length;k++){const a=RVM[k-1],c=RVM[k],L=Math.hypot(c[0]-a[0],c[1]-a[1]),ux=(c[0]-a[0])/L,uz=(c[1]-a[1])/L;for(let d=0;d<L;d+=8.5)for(const s of[-1,1]){for(let e=0;e<3;e++){const o=s*(17+e*9+r()*5),dd=d+r()*5;put(a[0]+ux*dd-uz*o,a[1]+uz*dd+ux*o)}}
+    for(let d=10;d<L;d+=30)for(const s of[-1,1]){const x=a[0]+ux*d-uz*11.6*s,z=a[1]+uz*d+ux*11.6*s;if(clearOf(null,x,z,.9))lamp(x,z,Math.atan2(uz,-ux)+(s>0?0:Math.PI)+Math.PI)}}
+  for(let i=0;i<150;i++){const x=-1810-r()*300,z=-2205-r()*210;put(x,z,.72+r()*.3)}
+  for(let i=0;i<34;i++){const t=r();put(-1800-r()*14,-2215-t*120,.8+r()*.4)}
+  for(let i=0;i<26;i++)put(-1640+r()*190,-2015-r()*85);
+  {const B=(a,b,s)=>{const[x,z]=ImW(a,b),k=tij(x,z).join(',');(XT[k]||(XT[k]=[])).push([r()<.5?0:1,x,z,s,r()*6])};for(const[a,b,s]of[[212,346,2.0],[234,352,2.2],[241,360,1.8],[214,362,1.9],[206,284,1.9],[216,284,1.7],[226,287,2.1],[238,296,1.8],[247,306,2],[258,318,1.8],[270,330,2],[112,240,1.6],[126,240,1.8],[142,242,1.7],[158,243,1.9],[174,245,1.7],[178,392,1.8],[172,384,1.6],[136,338,1.6],[134,322,1.7],[128,310,1.5],[140,352,1.6]])B(a,b,s);}
+  {const[x,z]=HsW(121,30),k=tij(x,z).join(',');(XT[k]||(XT[k]=[])).push([0,x,z,2.1,1]);const[x2,z2]=HsW(128.5,29),k2=tij(x2,z2).join(',');(XT[k2]||(XT[k2]=[])).push([1,x2,z2,1.8,2])}
+  for(let d=44;d<250;d+=29)for(const s of[-1,1])lamp(-1760+d*.589-s*.808*7,-2166-d*.808-s*.589*7,s>0?Math.PI+.63:.63)}
+function iLamps(){rTrees();""")
+r("||iZone(x,z))continue;if(b[k+12]","||iZone(x,z)||rZone(x,z))continue;if(b[k+12]")
+r("if(a>-20&&a<110&&b>270&&b<299)return false}return true})}","if(a>-20&&a<110&&b>270&&b<299)return false}if(Math.hypot(v[0]+1988,v[1]+2231)<45)return false;return true})}")
+r("q[0]===4&&iZone(q[1],q[2])","q[0]===4&&(iZone(q[1],q[2])||rZone(q[1],q[2]))||q[0]===3&&(rvMed(q[1],q[2])||rBr(q[1],q[2]))||q[0]<2&&rBr(q[1],q[2])")
+r("const wd=(l===23||l===22)&&iWide(x,z);","const wd=(l===23||l===22)&&iWide(x,z)||l===25&&rvMed(x,z);")
+r("wd?21:l,255,255,255,0)}","wd?21:l,255,255,255,0)}")
+r("return!(l===25?hMed:iWide)(","return!(l===25?(x,z)=>hMed(x,z)||rvMed(x,z):iWide)(")
+r("||iWide((ax+bx)/2,(az+bz)/2))continue;","||iWide((ax+bx)/2,(az+bz)/2)||kind===2&&rvMed((ax+bx)/2,(az+bz)/2))continue;")
+r("0,L/4,0,.85,0xb9a98e,.6);if(r){","0,L/4,0,.85,0xb9a98e,.6);if(r&&!rBr((ax+bx)/2,(az+bz)/2)){")
+# setts on the short road from the tiraha to Husainabad Trust Road
+r("else if(abs(L-23.)<.4&&za>424.","else if(abs(L-21.)<.4&&za>118.&&za<214.&&zc>8.&&zc<90.){L=32.;uT*=2.;}else if(abs(L-23.)<.4&&za>424.")
+# start places
+r("['Bara Imambara',-1675.5,-1991,-1639.5,-1956]];const BI=STARTS.length-2;","['Bara Imambara',-1675.5,-1991,-1639.5,-1956],['Naya Pakka Pul',-1800,-2163,-1742,-2190]];const BI=STARTS.length-3;")
+r("(o=>{o.splice(1,0,o.pop());return o.join('')})","(o=>{const b=o.pop(),a=o.pop();o.splice(1,0,a,b);return o.join('')})")
+r("18:'rumi'}","18:'rumi',19:'rumi'}")
+# people, carts, waiting autos in plain world coordinates
+r("F=f=>f?ImW:HsW,","F=f=>f===2?(u,v)=>[u,v]:f?ImW:HsW,")
+r("[176,181,312,340,0,1]],","[176,181,312,340,0,1],[-1812,-1722,-2170,-2118,0,2,.1],[-1908,-1852,-2224,-2160,0,2,.1],[-1798,-1784,-2318,-2262,0,2,.1],[-1470,-1400,-2030,-1925,0,2,.1]],")
+r("(a[5]||hFree(u,v,.7))&&!HL.S.some(s=>!s[3]===!a[5]&&","(a[5]===1||(a[5]===2?clearOf(null,u,v,.9):hFree(u,v,.7)))&&!HL.S.some(s=>(s[3]|0)===(a[5]|0)&&")
+r("p.f=s[3]?1:0;p.y=p.f?.12:.03;","p.f=s[3]|0;p.y=p.f?.12:.03;")
+r("[0,0,0,1,2,2,3,4,5,5,6,7,8,9,9,10,11][i%17];p.f=AR[p.a][5]?1:0;","[0,0,0,1,2,2,3,4,5,5,6,7,8,9,9,10,11,12,12,12,13,13,14,15][i%24];p.f=AR[p.a][5]|0;")
+r("const[pu,pv]=p.f?U1:U0;","const[pu,pv]=p.f===2?[P.x,P.z]:p.f?U1:U0;")
+r("const N=coarse?92:200;for(","const N=coarse?120:270;for(")
+r("Math.hypot(P.x+1680,P.z+1832)),on=","Math.hypot(P.x+1680,P.z+1832),Math.hypot(P.x+1765,P.z+2160),Math.hypot(P.x+1880,P.z+2195),Math.hypot(P.x+1450,P.z+1990)),on=")
+r("const[x,z]=(q[7]?ImW:HsW)(q[0],q[1]);","const[x,z]=q[7]===2?q:(q[7]?ImW:HsW)(q[0],q[1]);")
+r("const c=(f?ImW:HsW)(a,v),","const c=f===2?[a,v]:(f?ImW:HsW)(a,v),")
+r("if(f||hFree(a,v,2)){","if(f===1||(f===2?clearOf(null,a,v,.9):hFree(a,v,2))){")
+r("...row('auto',3,-34,272.4,3.6,J,1)]","...row('auto',3,-34,272.4,3.6,J,1),...row('auto',5,-1800,-2141,3,.5,2),...row('auto',3,-1868,-2168,3.1,.4,2)]")
+r("...row('erick2',3,-33,253.4,3.7,J+Math.PI,1)]","...row('erick2',3,-33,253.4,3.7,J+Math.PI,1),...row('erick2',5,-1735,-2116,2.9,-.4,2),...row('erick2',3,-1908,-2196,2.6,1.2,2)]")
+r("hw:.5,hl:1,ok:true,y:.12})}}\nfunction hPark(){","""hw:.5,hl:1,ok:true,y:.12})}
+  for(const[x,z,h,k]of[[-1783,-2141,-.4,1],[-1777,-2138.5,-.4,5],[-1720,-2113,.35,4],[-1713,-2110.5,.35,0],[-1903,-2181,1.2,4],[-1852,-2202,2.8,2],[-1792,-2272,-1.6,7],[-1452,-2030,1.2,3]]){if(!clearOf(null,x,z,1.2))continue;HL.S.push([x,z,1,2]);ST.push({x,z,h,k,c:CART[k%6],hw:.5,hl:1,ok:true,y:.05})}}
+function hPark(){""")
+r("p.v=s[1]-s[2]*rr(1.2,2.3);","p.v=s[1]-s[2]*rr(1.2,2.3)*(s[3]===2&&rnd()<.5?-1:1);")
+r("Math.hypot(a-224,b-341)<28||a>136","a>192&&a<258&&b>306&&b<378||a>136")
+r("FCLR=[","FCLR=[[-1861,-2217,14],[-1795,-2286,9],")
+r("FCLR.slice(2)","FCLR.slice(4)")
+open('/home/claude/game/game.js','w').write(s)
+s=open('/home/claude/game/game.js').read()
+r("||distance(vec2(ix,iy),vec2(224.,341.))<72.)){L=33.;uT*=3.;}","||distance(vec2(ix,iy),vec2(224.,341.))<72.)){L=33.;uT*=3.;}\n         else if(abs(L-24.)<.4&&(vWP.x>-1830.&&vWP.x<-1420.&&vWP.z>-2215.&&vWP.z<-2075.||vWP.x>-2130.&&vWP.x<-1750.&&vWP.z<-2160.&&vWP.z>-2400.)){L=25.;uT*=1.5;}")
+open('/home/claude/game/game.js','w').write(s)
+s=open('/home/claude/game/game.js').read()
+r("for(const[x,z,h,l,w]of C.arch)for(","for(const[x,z,h,l,w]of C.arch.filter(a=>!(rBox(a[0],a[1])&&Math.abs((a[0]+1760)*.808+(a[1]+2166)*.589)<14)))for(")
+open('/home/claude/game/game.js','w').write(s)
