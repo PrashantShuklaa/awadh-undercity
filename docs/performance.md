@@ -44,3 +44,11 @@ Readout from a real Android phone at Narhi: 37 fps with only 54 draws and 155k t
 - **Landmarks far away** use a lighter triangle list over the same points (`tools/lm-pack`, two steps). Phones switch at 110 / 380 m, computers at 300 / 850 m. The danav fight always uses the full model.
 - **Rider:** 32k → 8k triangles on phones.
 - Software renderer at the same spot: 1.96 → 1.0 µs per pixel (city shading), triangles at the Rumi start −107k before the lighter rider.
+
+## Old city models (22 Dec, night)
+Per frame on a phone view, before → after: Rumi chowk 1,612k → 711k triangles, Burlington 1,511k → 646k, Imambara gate 1,856k → 685k. Same picture.
+- Parked rickshaws, autos and tangas: near model, light copy, nothing beyond 170 m (`parked()`).
+- Models over 20k triangles are drawn in 55 m blocks, each with its own detail by distance (`lmBlocks()`).
+- Ridable ground and walls of a landmark are worked out in a worker (`lgCalc`), kept in cm, and freed with the landmark.
+- Crowd and parked vehicles are set up in the menu (`hSetup()`), not on first approach.
+- `tools/phone-test` checks all this in about a minute.
