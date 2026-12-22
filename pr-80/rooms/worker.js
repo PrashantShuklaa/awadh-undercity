@@ -1,5 +1,7 @@
+import{Hall,Lobby}from'./hall.js';
+export{Hall,Lobby};
 // Awadh Undercity: rooms for 2-4 friends. A room is a code; the Durable Object relays each player's state to the others.
-const OK=/^https:\/\/(sssricky97\.github\.io|[a-z0-9-]+\.claudeusercontent\.com|claude\.ai|localhost(:\d+)?)$/;
+const OK=/^https:\/\/((?:sssricky97|prashantshuklaa)\.github\.io|[a-z0-9-]+\.claudeusercontent\.com|claude\.ai|localhost(:\d+)?)$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 const KEYS=['hero','didi','aunty','uncle','jacket'],MAX=4;
 const clean=s=>String(s||'').replace(/[<>&"'\\]/g,'').slice(0,12).trim();
 export class Room{
@@ -37,4 +39,10 @@ export default{async fetch(req,env){
   const m=u.pathname.match(/^\/r\/([A-Za-z0-9]{4,6})$/);
   if(m){if(req.headers.get('Upgrade')!=='websocket')return new Response('websocket only',{status:426});if(o&&!OK.test(o))return new Response('no',{status:403});
     return env.ROOM.get(env.ROOM.idFromName(m[1].toUpperCase())).fetch(req)}
+  /* public rooms: /q answers which room to join, /h/ID is that room (hall.js) */
+  const q=u.pathname==='/q',h=u.pathname.match(/^\/h\/([A-Z0-9]{6})$/);
+  if(q||h){if(o&&!OK.test(o))return new Response('no',{status:403});
+    if(q){const r=await env.LOBBY.get(env.LOBBY.idFromName('lobby')).fetch('https://l/pick?last='+encodeURIComponent(u.searchParams.get('last')||''));return new Response(r.body,{headers:{'content-type':'application/json','cache-control':'no-store','Access-Control-Allow-Origin':o||'*'}})}
+    if(req.headers.get('Upgrade')!=='websocket')return new Response('websocket only',{status:426});
+    const to=new URL(req.url);to.searchParams.set('h',h[1]);return env.HALL.get(env.HALL.idFromName(h[1])).fetch(new Request(to,req))}
   return new Response('Awadh Undercity rooms: ok',{headers:{'Access-Control-Allow-Origin':'*'}})}};
