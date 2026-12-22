@@ -60,7 +60,7 @@ def cdome(m,x,y,z,r,scales=True):
     m.lathe(x,y,z+r*1.6,[(r*.1,0),(r*.14,r*.1),(r*.05,r*.25),(r*.09,r*.35),(.001,r*.6)],CUD,6,.6,WH)
 @lm('clock',-2184,-2323,60)
 def clock(m):
-    m.pop(); m.push((0,0,0),math.radians(30))
+    m.pop(); m.push((0,0,0),math.radians(-26.87))
     # ---------- the square: herringbone-paved, raised a little, stone kerb ----------
     S=74; m.box(0,0,-.2,S,S,.28,'#b29a86',0,PV); m.box(0,0,-.2,S+.6,S+.6,.24,STN,0,ST)
     for i,(a,h) in enumerate(((13.6,.3),(12.4,.3),(11.2,.3))): m.box(0,0,.08+i*.3,a,a,h,STN,0,ST)
@@ -118,13 +118,15 @@ def clock(m):
     t=np.linspace(0,2*math.pi,17)
     for i in range(16): m.tube((.42*math.cos(t[i]),0,z+1.2+.42*math.sin(t[i])),(.42*math.cos(t[i+1]),0,z+1.2+.42*math.sin(t[i+1])),.035,CUD,4,.6,WH); m.tube((0,.42*math.cos(t[i]),z+1.2+.42*math.sin(t[i])),(0,.42*math.cos(t[i+1]),z+1.2+.42*math.sin(t[i+1])),.035,CUD,4,.6,WH)
     m.add([(-.5,0,z+2.2),(.45,0,z+2.35),(.1,0,z+2.6),(-.2,0,z+2.45)],[(0,1,2,3),(3,2,1,0)],'#3a332c',.3,WH)
-    # ---------- round the square: brick-edged grass terraces on two sides ----------
-    for s in (-1,1):
-        for i in range(4):
-            y0=s*(S/2+1.5+i*3.2); hgt=.45*(i+1)
-            m.box(0,y0+s*1.6,0,S*.86,3.2,hgt,'#8fae5a',0,GR); m.box(0,y0,0,S*.86,.4,hgt+.06,'#c97f62',0,BR); m.box(0,y0,hgt+.06,S*.86+.1,.5,.08,STN,0,ST)
+    # ---------- round the square: paved apron from the road right up to the steps, low kerbed lawns on the other sides ----------
+    m.box(12,-60.5,0,100,47,.1,'#e6cdb9',0,PV)
+    for i in range(5): m.box(12,-80+i*10,.1,100,.35,.012,'#8d6a58',0,ST)
+    for i in range(9): m.box(-32+i*11,-60.5,.1,.35,46,.012,'#8d6a58',0,ST)
+    for (x,y,w,d) in ((0,S/2+9,S*.86,12),(S/2+13,4,9,S*.8)):
+        for (cx_,cy_,w_,d_) in ((x,y-d/2,w+.4,.4),(x,y+d/2,w+.4,.4),(x-w/2,y,.4,d),(x+w/2,y,.4,d)): m.box(cx_,cy_,0,w_,d_,.34,'#c97f62',0,BR)
     # royal palms and tall lamps along the other two sides
     def palm(x,y,h):
+        if x<0: x-=3.5
         m.cyl(x,y,0,.42,.3,h,'#b8b0a2',10,0,ST); m.cyl(x,y,h-2.2,.34,.32,2.2,'#7d9a4c',10,0,GR)
         for k in range(9):
             a=k*2*math.pi/9; d=(math.cos(a),math.sin(a)); P=[(x,y,h)]
@@ -137,34 +139,47 @@ def clock(m):
     for (x,y) in ((S/2-2,S/2-2),(-S/2+2,S/2-2),(S/2-2,-S/2+2),(-S/2+2,-S/2+2),(0,S/2-1.5),(0,-S/2+1.5),(S/2-1.5,0),(-S/2+1.5,0)):
         m.cyl(x,y,0,.22,.12,11,'#2b2b2d',8,.3,WH); m.box(x,y,11,1.4,.25,.12,'#2b2b2d',.3,WH)
         for o in (-.6,.6): m.lathe(x+o,y,10.85,[(.001,-.3),(.28,-.15),(.3,0),(.001,.05)],'#f5edd5',8,.6,WH)
-    # ---------- Husainabad Talab: a stepped tank with ghats, railing, Picture Gallery on its far side, Satkhanda at its corner ----------
-    TX,TY,TW,TD=0,S/2+40,46,40
-    m.push((TX,TY,0))
-    for (cx_,cy_,w_,d_) in ((0,TD/2,TW+1.2,1.2),(0,-TD/2,TW+1.2,1.2),(TW/2,0,1.2,TD),(-TW/2,0,1.2,TD)): m.box(cx_,cy_,0,w_,d_,1.6,'#cdbfa6',0,ST)
-    m.box(0,0,0,TW,TD,.3,'#8a7a62',0,ST)
-    for i in range(5):
-        a,b=TW/2-i*1.3,TD/2-i*1.3; z_=1.6-.26*(i+1)
-        for (cx_,cy_,w_,d_) in ((0,b-.65,2*a,1.3),(0,-b+.65,2*a,1.3),(a-.65,0,1.3,2*b-2.6),(-a+.65,0,1.3,2*b-2.6)): m.box(cx_,cy_,z_,w_,d_,.27,'#d6c8ae',0,ST)
-    m.box(0,0,.3,TW-12,TD-12,.06,'#2f6e78',.9,WH)
-    for (a,b,c,d) in ((-TW/2-.3,-TD/2-.3,TW/2+.3,-TD/2-.3),(TW/2+.3,-TD/2-.3,TW/2+.3,TD/2+.3),(TW/2+.3,TD/2+.3,-TW/2-.3,TD/2+.3),(-TW/2-.3,TD/2+.3,-TW/2-.3,-TD/2-.3)):
-        L=math.dist((a,b),(c,d)); n=int(L/2.2)
-        for i in range(n+1): t=i/n; m.box(a+(c-a)*t,b+(d-b)*t,1.6,.3,.3,1.1,STN,0,ST)
-        m.push((a,b,2.6),math.atan2(d-b,c-a)); m.box(L/2,0,0,L,.18,.12,'#2c2c2c',.3,WH); m.box(L/2,0,-.5,L,.08,.06,'#2c2c2c',.3,WH); m.pop()
+    # ---------- Husainabad Talab: eight sided tank with ghats all round; Picture Gallery on its north, Satkhanda to the west ----------
+    TX,TY,A,B=-84,-35,30,21.5
+    def octo(a,b): c=.42; return [(-a*c,-b),(a*c,-b),(a,-b*c),(a,b*c),(a*c,b),(-a*c,b),(-a,b*c),(-a,-b*c)]
+    def ring(a0,b0,a1,b1,z0,z1,col,lay):
+        P,Q=octo(a0,b0),octo(a1,b1)   # P outer, Q inner: tread and the riser that looks at the water
+        for k in range(8):
+            l=(k+1)%8; m.add([(*P[k],z1),(*P[l],z1),(*Q[l],z1),(*Q[k],z1),(*Q[k],z0),(*Q[l],z0)],[(0,1,2,3),(3,2,5,4)],col,0,lay)
+    m.push((TX,TY,0)); H0=1.5
+    P=octo(A+1.2,B+1.2)
+    for k in range(8):
+        l=(k+1)%8; m.add([(*P[k],0),(*P[l],0),(*P[l],H0),(*P[k],H0)],[(0,1,2,3)],'#c98a6c',0,BR)
+    ring(A+1.2,B+1.2,A,B,H0-.2,H0,'#e2d4ba',ST)
+    for i in range(6): ring(A-i*1.15,B-i*1.15,A-(i+1)*1.15,B-(i+1)*1.15,H0-.2*(i+2),H0-.2*(i+1),'#d9c6a6' if i%2 else '#cbb48f',ST)
+    W=octo(A-5,B-5); m.add([(x,y,.42) for x,y in W],[tuple(range(8))],'#ffffff',0,31)
+    P=octo(A+.9,B+.9)
+    for k in range(8):
+        p,q=P[k],P[(k+1)%8]; L=math.dist(p,q); n=max(2,round(L/2.4))
+        for i in range(n):
+            t=i/n; m.box(p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t,H0,.32,.32,1.05,'#c2694c',0,BR); m.box(p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t,H0+1.05,.42,.42,.1,STN,0,ST)
+        m.push((p[0],p[1],H0),math.atan2(q[1]-p[1],q[0]-p[0]))
+        for zz_ in (.25,.55,.85): m.box(L/2,0,zz_,L,.07,.07,'#2c2c2c',.3,WH)
+        m.pop()
+    for (x,y) in ((A*.86,B*.86),(-A*.86,B*.86)): chhatri(m,x,y,H0,1.5,'#d98f6c',PL)
     m.pop()
-    # Picture Gallery (baradari): two storeys of cusped arches, cream with white trim, parapet
-    m.push((0,TY+TD/2+15,0))
-    m.box(0,0,0,52,20,1.2,STN,0,ST)
-    block(m,rect(48,16),1.2,[(6.2,.72,.84,'cusp',0),(5.4,.64,.82,'cusp',.6)],'#f0d49a',PL,bw=3.2,trim='#fff6e6',back='#3a2c22',par='m')
+    # Picture Gallery (baradari, 1842): red brick, twelve doorways below, arches above, looking over the tank
+    m.push((TX,9.5,0)); PG,PT='#d9805c','#f6e2c4'
+    m.box(0,0,0,52,19,1.2,STN,0,ST)
+    for i in range(4): m.box(0,-9.5-.35*(4-i)+.17,0,12,.36,.3*(i+1)-.02,STN,0,ST)
+    block(m,rect(47,15),1.2,[(6.4,.7,.84,'cusp',0),(5.4,.62,.82,'cusp',.6)],PG,PL,bw=3.9,trim=PT,back='#3a2219',par='m')
+    for x in [(-23.5+3.9167*i) for i in range(13)]:
+        m.cyl(x,-7.6,1.2,.3,.27,11.8,PT,8,0,PL)
+        if i: m.lathe(x,-7.6,13,[(.3,0),(.42,.2),(.3,.5),(.001,.9)],PT,8,.2,PL)
     for sx in (-1,1):
-        for sy in (-1,1): chhatri(m,sx*23,sy*7,12.8,1.6,'#f0d49a',PL)
+        for sy in (-1,1): chhatri(m,sx*22.3,sy*6.4,13,1.6,PG,PL,dc=PT)
     m.pop()
-    # Satkhanda: unfinished octagonal tower of four diminishing storeys
-    m.push((TX-TW/2-14,TY-TD/2+2,0))
-    zz=0
-    for k,(r,h) in enumerate(((8.6,6.2),(7.6,5.6),(6.6,5.2),(5.6,4.8))):
+    # Satkhanda: unfinished watch tower, four diminishing eight-sided storeys
+    m.push((-148,-30,0)); zz=0
+    for k,(r,h) in enumerate(((8.6,6.6),(7.6,6),(6.6,5.4),(5.6,4.8))):
         P=[(r*math.cos(a+math.pi/8),r*math.sin(a+math.pi/8)) for a in np.arange(8)*math.pi/4]
-        block(m,P,zz,[(h,.55,.8,'round',.4)],'#d8c39a',PL,roof=True,bw=r*.76,trim='#f2e6cc',back='#2e2620')
-        zz+=h; m.cyl(0,0,zz-.15,r*1.08,r*1.08,.3,'#e8dcc0',8,0,ST,False,math.pi/8)
+        block(m,P,zz,[(h,.55,.8,'round',.4)],'#cf8a66',PL,roof=True,bw=r*.76,trim='#f0dcbc',back='#2e2620')
+        zz+=h; m.cyl(0,0,zz-.15,r*1.08,r*1.08,.3,'#e6cfae',8,0,ST,False,math.pi/8)
     m.pop()
 
 import os

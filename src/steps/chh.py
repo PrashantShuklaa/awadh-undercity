@@ -76,3 +76,56 @@ s=open('/home/claude/game/game.js').read()
 r("function jumpFar(){const D=j=>Math.hypot(j.x-P.x,j.z-P.z)-(j.k?200:0);JH.L=JR.filter(j=>D(j)<330)","function jumpFar(){const D=j=>Math.hypot(j.x-P.x,j.z-P.z)-(j.k?200:0);JH.L=G.kind!=='race'?[]:JR.filter(j=>D(j)<330)")
 r("for(const v of C.solid){if(PB&&(v.rm&&P.y>.35||","for(const v of C.solid){if(v.rm&&G.kind!=='race'||PB&&(v.rm&&P.y>.35||")
 open('/home/claude/game/game.js','w').write(s)
+# ---------- Husainabad Trust Road, Rumi chowk and the Ghanta Ghar entrance as on the street (Google Street View, Oct 2025) ----------
+s=open('/home/claude/game/game.js').read()
+r("function buildTile(key,t){if(!t.hk){t.hk=1;","""const HsU=(x,z)=>[(x+1771)*-.892+(z+2014)*-.4519,(x+1771)*.4519-(z+2014)*.892],HsW=(u,v)=>[-1771-u*.892+v*.4519,-2014-u*.4519-v*.892],HMU=[[0,4],[83,10.7],[159.5,7.2],[269,7.1],[332,3.2],[452,-.6],[542,.9],[700,1]],hMid=u=>{if(u<=0)return 4;for(let k=1;k<HMU.length;k++)if(u<=HMU[k][0])return lerp(HMU[k-1][1],HMU[k][1],(u-HMU[k-1][0])/(HMU[k][0]-HMU[k-1][0]));return 1},hHw=u=>u<268?9.6:Math.max(3.8,9.6-(u-268)*.35);
+const hZone=(x,z)=>{if(Math.abs(x+2050)>420||Math.abs(z+2170)>330)return false;const[u,v]=HsU(x,z);return u>-70&&u<650&&v>-62&&v<135||Math.hypot(x+1768,z+2013)<118},hMed=(x,z)=>{if(Math.abs(x+2050)>420||Math.abs(z+2170)>330)return false;const[u,v]=HsU(x,z);return u>28&&u<640&&Math.abs(v-hMid(u))<8.5};
+function hTrees(){let q=11;const r=()=>(q=(q*16807)%2147483647)/2147483647;const put=(u,v)=>{const[x,z]=HsW(u,v);if(Math.hypot(x+1768,z+2013)<62||FCLR.some(c=>Math.hypot(x-c[0],z-c[1])<c[2])||!clearOf(null,x,z,3.4))return;const k=tij(x,z).join(',');(XT[k]||(XT[k]=[])).push([r()<.35?0:1,x,z,.95+r()*.55,r()*6.28])};
+  for(let u=78;u<640;u+=9.5)for(const s of[-1,1])for(let e=0;e<4;e++){if(s>0&&u>425)continue;put(u+r()*5,hMid(u)+s*(hHw(u)+10.5+e*11+r()*4))}
+  const lp=(u,s)=>{const[x,z]=HsW(u,hMid(u)+s*(hHw(u)+1.3));if(!clearOf(null,x,z,.6))return;const k=tij(x,z).join(',');(XT[k]||(XT[k]=[])).push([3,x,z,1,s>0?-.44:2.7])};for(let u=40;u<600;u+=30){lp(u,1);lp(u+15,-1)}}
+function buildTile(key,t){if(!t.hk){t.hk=1;t.t=t.t.filter(q=>!(q[0]===3&&hMed(q[1],q[2])||q[0]===4&&hZone(q[1],q[2])));""")
+# median level with the road
+r("B.v(x,y,z,0,1,0,x/s,z/s,l,255,255,255,0)}for(let k=0;k<I.length;k++)B.I[B.k++]=b+I[k];if(l===23||l===31||y>.2)surf.push([l,y,V,I])}",
+  "B.v(x,l===25&&hMed(x,z)?.012:y,z,0,1,0,x/s,z/s,l,255,255,255,0)}for(let k=0;k<I.length;k++)B.I[B.k++]=b+I[k];if(l===23||l===31||y>.2)surf.push([l,y,V,l===25?I.filter((_,k)=>{const a=I[k-k%3];return!hMed(ox+V[a*2]/100,oz+V[a*2+1]/100)}):I])}")
+r("L=Math.hypot(bx-ax,bz-az);B.wall(ax,az,bx,bz,0,y,kind===2?26:22","L=Math.hypot(bx-ax,bz-az);if(kind===2&&hMed((ax+bx)/2,(az+bz)/2))continue;B.wall(ax,az,bx,bz,0,y,kind===2?26:22")
+r("for(const[ax,az,bx,bz]of t.l){const L=","for(const[ax,az,bx,bz]of t.l){if(hMed(ox+ax,oz+az))continue;const L=")
+r("if(HOLE(x,z,Math.max(w,d)/2+.5))continue;if(b[k+12]","if(HOLE(x,z,Math.max(w,d)/2+.5)||hZone(x,z))continue;if(b[k+12]")
+# ground: setts across the whole road, worn slabs beside it and in the chowk, park grass behind the walls
+r("L=34.;uT.y*=4.9;}}}","""L=34.;uT.y*=4.9;}}
+       float zc=dot(zq,vec2(.4519,-.892)),rr=distance(vWP.xz,vec2(-1768.,-2013.));bool up_=abs(vWN.y)>.5;
+       if(up_&&za>-70.&&za<650.&&zc>-62.&&zc<135.||up_&&rr<78.){bool chk=rr<78.;
+         if(abs(L-25.)<.4&&zb<19.&&vWP.y<.1&&za>22.){L=32.;uT*=2.667;}
+         else if(abs(L-24.)<.4){if(chk||zb<27.){L=33.;uT*=3.;}else{L=25.;uT*=1.5;}}
+         else if(abs(L-23.)<.4&&za>424.&&za<548.&&zc>0.&&zc<53.)L=33.;else if(chk&&abs(L-21.)<.4){L=32.;uT*=2.;}else if(chk&&abs(L-23.)<.4)L=33.;}}""")
+r("['airport2','',-1399,2434]]){if(NEWL","['airport2','',-1399,2434],['husn','',-2050,-2170]]){if(NEWL")
+r("LMK[L[0]].m=m;try{lmMap(L[0],m)}catch(x){}","LMK[L[0]].m=m;if(e.sol){if(!C.hs){C.hs=1;for(const[p,h]of e.sol){p.ht=h;p.hu=1;if(h<2.6)p.nd=1;C.solid.push(p)}}}else try{lmMap(L[0],m)}catch(x){}")
+r("if(v.rm&&G.kind!=='race'||PB&&(","if(v.rm&&G.kind!=='race'||v.nd&&G.kind==='dev'||PB&&(")
+r("for(const v of C.solid)if(v.bb&&v.length>8)","for(const v of C.solid)if(v.bb&&v.length>8&&!v.hu)")
+r("FCLR=[[-2184,-2323,64],[-2222.5,-2389.7,36],[-2238.5,-2417.4,26],[-2245.5,-2355.6,14]]","FCLR=[[-2184,-2323,60],[-2200,-2264,50],[-2275,-2330,34],[-2254.5,-2370,29],[-2329.6,-2363,12],[-1931,-2133,14],[-1907,-2126,8]]")
+r("function newStreets(){","function newStreets(){hTrees();")
+# no golden railing between the road and the chowk
+r("if(Math.hypot(x-GATE.x,z-GATE.z)<15)continue;let ok=true;","if(Math.hypot(x-GATE.x,z-GATE.z)<15)continue;{const[hu,hv]=HsU(x,z);if(hu>-20&&hu<76&&Math.abs(hv)<40||hu>425&&hu<540&&hv>0&&hv<30)continue}let ok=true;")
+# life of the chowk: food carts, waiting autos and tangas, and the crowd
+r("function mlCrowd(al,dt){","""const HL={P:null,on:0,S:[]};
+const hFree=(u,v,m)=>{const[x,z]=HsW(u,v);return clearOf(null,x,z,m)};
+function hStalls(){const H=Math.atan2(-.892,-.4519);for(const[u,o,k]of[[24,-17,4],[30,-17.4,1],[36,-17,5],[41.5,-17.4,2],[58,-17,0],[64,-17.4,7],[25,17.5,3],[46,16,6],[446,24,4],[497,23,6],[506,24,1]]){const v=hMid(u)+o;if(!hFree(u,v,1.6))continue;const[x,z]=HsW(u,v);HL.S.push([u,v,o<0?-1:1]);ST.push({x,z,h:o<0?H+Math.PI:H,k,c:CART[k%6],hw:.5,hl:1,ok:true,y:.02})}}
+function hPark(){const mk=(k,g,L)=>{const m=PO[k]=pool(g,L.length,true);L.forEach((q,i)=>{const[x,z]=HsW(q[0],q[1]);O.position.set(x+(q[3]||0),q[4]||.02,z+(q[5]||0));O.rotation.set(0,q[2],0);O.scale.setScalar(1);O.updateMatrix();m.setMatrixAt(i,O.matrix);if(q[6])m.setColorAt(i,_c.set(q[6]))});m.count=L.length;m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;HL.M.push(m);return m};HL.M=[];
+  const H=Math.atan2(-.892,-.4519),out=H+Math.PI/2,g=(k,c)=>lodGeo(MD[k],c),row=(k,n,u,v,du,h)=>{const L=[];for(let i=0;i<n;i++){const a=u+i*du;if(hFree(a,v,2)){L.push([a,v,h+Math.sin(i*7.1)*.09]);if(!C.hp){const c=HsW(a,v),s=Math.sin(h),q=Math.cos(h),w=.75,l=1.4,p=[c[0]+q*w+s*l,c[1]-s*w+q*l,c[0]-q*w+s*l,c[1]+s*w+q*l,c[0]-q*w-s*l,c[1]+s*w-q*l,c[0]+q*w-s*l,c[1]-s*w-q*l];p.nd=1;p.hu=1;p.ht=1.7;C.solid.push(p)}}}return L};
+  const A=[...row('auto',4,28,hMid(35)-25,2.7,out),...row('auto',2,455,31,2.8,out)],E1=[...row('erick',5,42,hMid(45)-25,2.5,out)],E2=[...row('erick2',2,515,30,2.6,out)];if(A.length)mk('hauto',g('auto',.035),A);if(E1.length+E2.length)mk('hrick',g('erick',.035),[...E1,...E2]);
+  const T_=[...row('tanga',2,24,hMid(24)-31,4.4,H),...row('tanga',1,520,24,1,H+Math.PI)];if(T_.length){mk('htan',MD.tanga,T_);const w=[],h=[];for(const[u,v,a]of T_){const s=Math.sin(a),c=Math.cos(a);for(const q of[-1,1])w.push([u,v,a,-s+c*.72*q,.626,-c-s*.72*q]);h.push([u,v,a,s*2.32,.02,c*2.32])}mk('htw',MD.twheel,w);mk('hhz',MD.horse0,h)}C.hp=1}
+function hCrowd(al,dt){const d=Math.min(Math.hypot(P.x+1800,P.z+2030),Math.hypot(P.x+2195,P.z+2262)),on=d<230&&G.kind!=='dev';if(HL.M)for(const m of HL.M)m.visible=on;if(!on||!PO.q0)return;if(!HL.M){try{hPark()}catch(e){HL.M=[];console.warn(e)}}
+  if(!PO.hq0)for(let i=0;i<16;i++){MD['hq'+i]=MD['q'+i].clone();PO['hq'+i]=wpool('hq'+i,coarse?4:8,true,MATWP)}
+  const AR=[[16,70,-36,-13.2,1],[18,48,13.5,24,1],[438,532,10,50,0],[74,140,-14.6,-11.2,1],[74,140,11.2,14.6,1]],go=p=>{const a=AR[p.a];for(let t=0;t<9;t++){const u=rr(a[0],a[1]),v=rr(a[2],a[3])+(a[4]?hMid(u):0);if(hFree(u,v,.7)&&!HL.S.some(s=>Math.hypot(s[0]-u,s[1]-v)<1.5)){p.tu=u;p.tv=v;return true}}return false};
+  if(!HL.P){HL.P=[];const N=coarse?54:120;for(let i=0;i<N;i++){const p={q:'hq'+(i%16),ph:rnd()*9,ox:0,oz:0,h:rnd()*6,sp:rr(.7,1.3)};if(i%3===0&&HL.S.length){const s=HL.S[(i/3|0)%HL.S.length];p.id=1;p.u=s[0]+rr(-1.7,1.7);p.v=s[1]-s[2]*rr(1.2,2.3);const f=HsW(s[0],s[1]),e=HsW(p.u,p.v);p.h=Math.atan2(f[0]-e[0],f[1]-e[1])+rr(-.5,.5)}else{p.a=[0,0,0,1,2,2,3,4][i%8];if(!go(p))continue;p.u=p.tu;p.v=p.tv;go(p)}HL.P.push(p)}}
+  const[pu,pv]=HsU(P.x,P.z),bs=Math.abs(P.v);
+  for(const p of HL.P){if(dt>0){if(!p.id){if(p.w>0){p.w-=dt}else{const dx=p.tu-p.u,dz=p.tv-p.v,e=Math.hypot(dx,dz);if(e<.6){go(p);p.w=rnd()<.4?rr(2,7):0}else{p.u+=dx/e*p.sp*dt;p.v+=dz/e*p.sp*dt;const a=HsW(p.u,p.v),b=HsW(p.u+dx/e,p.v+dz/e);p.h+=wrap(Math.atan2(b[0]-a[0],b[1]-a[1])-p.h)*Math.min(1,dt*5);p.ph+=dt*p.sp*5.4}}}
+      const ex=p.u+p.ox-pu,ez=p.v+p.oz-pv,e=Math.hypot(ex,ez)||1,R=bs>3?3.2:1.4;if(e<R){const k=(R-e)/e;p.ox+=ex*k*.6;p.oz+=ez*k*.6;if(bs>6&&e<1.1&&!(p.sh>clock)){p.sh=clock+3;at3(rnd()<.5&&VAR.aahf?'aahf':'aah',P.x,P.z,.55,{ref:12})}}p.ox*=1-dt*.7;p.oz*=1-dt*.7}
+    const[x,z]=HsW(p.u+p.ox,p.v+p.oz);if(unseen(x,z,4)||Math.abs(x-cam.position.x)+Math.abs(z-cam.position.z)>(coarse?110:170))continue;const st=p.id||p.w>0;wput(PO[p.q],x,p.a>2?.14:.03,z,p.h,1,st?clock*.9+p.ph:p.ph,st?.07:1)}}
+function mlCrowd(al,dt){hCrowd(al,dt);""")
+r("}}ST=J}","}}ST=J;hStalls()}")
+r("setTimeout(()=>{if(window.LR)Object.assign(window.LR,{brkBlast,","setTimeout(()=>{if(window.LR)Object.assign(window.LR,{HL,HsU,HsW,brkBlast,")
+open('/home/claude/game/game.js','w').write(s)
+# no digging machine in the Rumi chowk
+s=open('/home/claude/game/game.js').read()
+r("const SITES=[[-1837.9,-2043.4,-1.654],","const SITES=[")
+open('/home/claude/game/game.js','w').write(s)
