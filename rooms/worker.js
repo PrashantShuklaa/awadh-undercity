@@ -1,5 +1,6 @@
 import{Hall,Lobby}from'./hall.js';
-export{Hall,Lobby};
+import{Player,Board,yodha}from'./yodha.js';
+export{Hall,Lobby,Player,Board};
 // Awadh Undercity: rooms for 2-4 friends. A room is a code; the Durable Object relays each player's state to the others.
 const OK=/^https:\/\/((?:sssricky97|prashantshuklaa)\.github\.io|[a-z0-9-]+\.claudeusercontent\.com|claude\.ai|localhost(:\d+)?)$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 const KEYS=['hero','didi','aunty','uncle','jacket'],MAX=4;
@@ -45,4 +46,8 @@ export default{async fetch(req,env){
     if(q){const r=await env.LOBBY.get(env.LOBBY.idFromName('lobby')).fetch('https://l/pick?last='+encodeURIComponent(u.searchParams.get('last')||''));return new Response(r.body,{headers:{'content-type':'application/json','cache-control':'no-store','Access-Control-Allow-Origin':o||'*'}})}
     if(req.headers.get('Upgrade')!=='websocket')return new Response('websocket only',{status:426});
     const to=new URL(req.url);to.searchParams.set('h',h[1]);return env.HALL.get(env.HALL.idFromName(h[1])).fetch(new Request(to,req))}
+  /* profiles, boards, league, races, reminder (yodha.js) */
+  const y=u.pathname.match(/^\/y\/([a-z]+)$/);
+  if(y){if(o&&!OK.test(o))return new Response('no',{status:403});const H={'content-type':'application/json','cache-control':'no-store','Access-Control-Allow-Origin':o||'*'};
+    try{return new Response(JSON.stringify(await yodha(req,env,y[1])),{headers:H})}catch(e){return new Response('{"err":"server"}',{status:500,headers:H})}}
   return new Response('Awadh Undercity rooms: ok',{headers:{'Access-Control-Allow-Origin':'*'}})}};
