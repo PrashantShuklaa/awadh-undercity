@@ -1,40 +1,40 @@
 {
-  "rule": "Real names for heritage monuments, government buildings, roads and areas. Invented names for shops, malls, restaurants, political memorials and game-only attractions, GTA-style: clearly different from any real business, not a near-copy. Invented names record only area and kind, never the real place they stand for. Every invented name is checked against all OSM names in the map box with names_check.py.",
+  "rule": "Real names for heritage monuments, government buildings, roads and areas. Local nicknames and plain descriptive names that people use are fine when they are not a business's brand (Hathi Park, Fun Mall, Dino Park); they keep the game relatable. Never a brand name or a near-copy (Fun Republic, Lulu, Phoenix, Tunday...). Shops and restaurants get invented names. Names marked 'allow' are deliberate and skipped by names_check.py; every other name is checked against all OSM names in the map box.",
   "landmarks": {
     "fun": {
-      "old": "Fun Mall",
-      "n": "Gulmohar Mall",
-      "hi": "गुलमोहर मॉल",
+      "n": "Fun Mall",
+      "hi": "फ़न मॉल",
       "kind": "mall",
-      "area": "Gomti Nagar"
+      "area": "Gomti Nagar",
+      "allow": "how people in Lucknow refer to the mall; not the brand name"
     },
     "mega": {
-      "old": "Awadh Mega Mall",
-      "n": "Kesar Mall",
-      "hi": "केसर मॉल",
+      "n": "Awadh Mega Mall",
+      "hi": "अवध मेगा मॉल",
       "kind": "mall",
-      "area": "Shaheed Path"
+      "area": "Shaheed Path",
+      "allow": "Ricky's invented name; Awadh is the region's name"
     },
     "hathi": {
-      "old": "Hathi Park",
-      "n": "Gajraj Bagh",
-      "hi": "गजराज बाग",
+      "n": "Hathi Park",
+      "hi": "हाथी पार्क",
       "kind": "memorial park with stone elephants",
-      "area": "Gomti Nagar"
+      "area": "Gomti Nagar",
+      "allow": "local nickname, not an official or brand name"
     },
     "prerna": {
-      "old": "Prerna Sthal",
-      "n": "Kaansya Udyan",
-      "hi": "कांस्य उद्यान",
+      "n": "Prerna Sthal",
+      "hi": "प्रेरणा स्थल",
       "kind": "memorial garden with bronze statues",
-      "area": "Hardoi Road"
+      "area": "Hardoi Road",
+      "allow": "government memorial; public places keep real names. Statues must not look like real leaders"
     },
     "dino": {
-      "old": "Dino Park",
-      "n": "Dino Duniya",
-      "hi": "डिनो दुनिया",
-      "kind": "game-only dinosaur park",
-      "area": "Janeshwar Mishra Park (Gomti Nagar Extension), where Lucknow has a real dinosaur park"
+      "n": "Dino Park",
+      "hi": "डिनो पार्क",
+      "kind": "dinosaur park",
+      "area": "Janeshwar Mishra Park, Gomti Nagar Extension",
+      "allow": "plain description of what it is"
     }
   },
   "shops": [

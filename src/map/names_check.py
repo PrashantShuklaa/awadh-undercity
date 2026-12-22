@@ -4,6 +4,8 @@
 # ///
 """Check that no invented name in names.json is used by a real place in the map box.
 
+Names marked "allow" (local nicknames, descriptive names, public places) are listed but not checked.
+
     uv run src/map/names_check.py
 
 Reads every name in the OSM extract inside the box (name, name:en, name:hi, alt_name,
@@ -30,7 +32,10 @@ def words(s):
 
 def main():
     spec = json.load(open(os.path.join(HERE, 'names.json')))
-    ours = [(v['n'], v['hi']) for v in spec['landmarks'].values()] + [(s['n'], s['hi']) for s in spec['shops']]
+    ours = [(v['n'], v['hi']) for v in list(spec['landmarks'].values()) + spec['shops'] if 'allow' not in v]
+    for v in spec['landmarks'].values():
+        if 'allow' in v:
+            print(f"  allowed {v['n']}: {v['allow']}")
     s, w, n, e = box_ll()
     real = {}
     fp = osmium.FileProcessor(PBF).with_locations().with_filter(osmium.filter.KeyFilter(*KEYS))
