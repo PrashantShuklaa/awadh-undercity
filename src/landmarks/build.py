@@ -38,7 +38,12 @@ SITES = [
     ('funmall', 'Fun Mall', M.funmall, *M.FUN, 'Shopping, cinema aur momo', 48),
     ('ekana', 'Ekana Stadium', M.ekana, 8622, 4616.8, -.85, 'International cricket stadium, Shaheed Path ke paas', 60),
     ('highcourt', 'Lucknow High Court', M.highcourt, *M.COURT, 'Allahabad High Court ki Lucknow bench, bada gumbad', 60),
+    ('resmain', 'Residency', H.resmain, -341, -899, 1.186, '1857 ki ladaai ke nishaan aaj bhi deewaron par', 20),
 ]
+PART = {'resmain'}          # belongs to a place that already has a name in the game
+# shops kept away from older landmarks that could not be seen from the road: x, z, direction, half length, half width
+VIEW = [[735, -1084, 0, 1, 36, 66], [829, -1140, .97, -.24, 40, 52],      # Lucknow University: lawn in front, side to the road
+        [654, -238, 1, 0, 28, 62], [758, -160, 0, 1, 26, 52]]             # KD Singh Babu Stadium
 DROP = ['fun', 'mega']      # old boxes these replace
 # Teele Wali Masjid, the Picture Gallery and Satkhanda stand in Ricky's own old-city models (azad, husn, clock)
 
@@ -82,8 +87,8 @@ def main():
             ux, uz = dx / far, dz / far; off = R[near][1] / 2 + 2.5
             clear.append([rp.x + ux * (far + off) / 2, rp.y + uz * (far + off) / 2, ux, uz, (far - off) / 2, min(26 if far < 190 else 60, (x1 - x0) * .45)])
         L.append(dict(id=id_, n=name, x=round(x, 1), z=round(z, 1), road=[round(rp.x, 1), round(rp.y, 1)], f=fact,
-                      clear=[[round(v, 4) for v in q] for q in clear], solid=[[round(v, 1) for p in q for v in p] for q in solid]))
-    json.dump(dict(v=1, about='Landmarks built from code (src/landmarks). clear = rectangles [x, z, ux, uz, half length along u, half width] kept free of ordinary houses and trees.', drop=DROP, L=L),
+                      clear=[[round(v, 4) for v in q] for q in clear], solid=[[round(v, 1) for p in q for v in p] for q in solid], **(dict(part=1) if id_ in PART else {})))
+    json.dump(dict(v=1, about='Landmarks built from code (src/landmarks). clear = rectangles [x, z, ux, uz, half length along u, half width] kept free of ordinary houses and trees.', drop=DROP, view=VIEW, L=L),
               open(os.path.join(DATA, 'places3d.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print(len(L), 'landmarks;', 'no road blocked' if not bad else f'{bad} road conflicts')
 

@@ -346,8 +346,10 @@ def main():
     # Seeds: each area's centre plus the OSM things that name it (evidence.py), so a line falls
     # between "Hazratganj Police Station" and "Narhi ..." rather than midway between two centres.
     ev = evidence(A)
+    side = lambda g: min(range(len(banks)), key=lambda i: banks[i].distance(g.representative_point()))
     for a in A:
         a['shape'] = None
+        a['side'] = side(Point(a['c']))   # leftovers are never given to an area across the river
     for bank in banks:
         members = [a for a in A if bank.buffer(1).contains(Point(a['c']))]
         if not members:
@@ -397,7 +399,7 @@ def main():
         for piece in (rest.geoms if hasattr(rest, 'geoms') else [rest]):
             if piece.is_empty:
                 continue
-            best = max((q for q in A if q is not a and q['shape'] is not None),
+            best = max((q for q in A if q is not a and q['shape'] is not None and q['side'] == side(piece)),
                        key=lambda q: piece.buffer(2).intersection(q['shape'].boundary).length)
             best['shape'] = best['shape'].union(piece)
 
@@ -419,7 +421,7 @@ def main():
         for piece in (lo.geoms if hasattr(lo, 'geoms') else [lo]):
             best, touch = None, 0
             for b in A:
-                if b['src'] != 'approx':
+                if b['src'] != 'approx' or b['side'] != side(piece):
                     continue
                 t = piece.buffer(2).intersection(b['shape'].boundary).length
                 if t > touch:
@@ -499,6 +501,10 @@ def main():
         json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
 
     km2 = lambda g: g.area / 1e6
+    for a in A:
+        over = a['shape'].difference(banks[a['side']].buffer(60)).area / 1e6
+        if a['src'] == 'approx' and over > .02:
+            print(f'  WARNING {a["id"]} reaches {over:.2f} km2 across the river')
     print(f'{len(out)} major areas ({sum(a["src"] == "osm" for a in out)} with real OSM outlines), '
           f'{len(small)} small OSM outlines, {len(points)} level-2 points')
     print(f'{len(sub_out)} sub-areas ({sum(1 for q in sub_out if not q["hi"])} without Hindi: '
