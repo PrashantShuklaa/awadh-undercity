@@ -71,3 +71,8 @@ s=open('/home/claude/game/game.js').read()
 r("for(const L of far)for(let i=L.length-1;i>=0;i--){const q=L[i][1];","for(const L of far)for(let i=L.length-1;i>=0;i--){const q=L[i][1];if(FCLR.some(c=>Math.hypot(q[1]-c[0],q[2]-c[1])<c[2])){L.splice(i,1);continue}")
 r("const LMG=[];","const LMG=[],FCLR=[[-2184,-2323,64],[-2222.5,-2389.7,36],[-2238.5,-2417.4,26],[-2245.5,-2355.6,14]];")
 open('/home/claude/game/game.js','w').write(s)
+# ramps (road mounds and the big Rumi ramp) only in race mode
+s=open('/home/claude/game/game.js').read()
+r("function jumpFar(){const D=j=>Math.hypot(j.x-P.x,j.z-P.z)-(j.k?200:0);JH.L=JR.filter(j=>D(j)<330)","function jumpFar(){const D=j=>Math.hypot(j.x-P.x,j.z-P.z)-(j.k?200:0);JH.L=G.kind!=='race'?[]:JR.filter(j=>D(j)<330)")
+r("for(const v of C.solid){if(PB&&(v.rm&&P.y>.35||","for(const v of C.solid){if(v.rm&&G.kind!=='race'||PB&&(v.rm&&P.y>.35||")
+open('/home/claude/game/game.js','w').write(s)
