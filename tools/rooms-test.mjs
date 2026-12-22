@@ -26,6 +26,7 @@ b.w.close();await wait(300);const b2=await join(await pick(h),'Rubina',b.u);ok(b
 a.send({t:'away'});for(let i=0;i<4;i++){pose(b2,1,1);pose(far,2000,0);await wait(150)}ok(b2.host===b2.id||far.host===far.id,'host away: another phone takes the danavs');
 const nh=[b2,far].find(c=>c.host===c.id),ot=nh===b2?far:b2;for(let i=0;i<24;i++){pose(ot,1,1);await wait(130)}ok(ot.host===ot.id,'silent host is replaced after 3 s');
 ot.send({t:'q',q:2});await wait(100);ok(nh.of('q').some(o=>o.q===2),'quick phrase arrives');
+ot.send({t:'call'});ot.send({t:'call'});ot.send({t:'kw',s:1,T:99});await wait(120);ok(nh.of('call').length===1&&nh.of('kw').at(-1)?.T===12,'Bulao once, caught by the crows');
 /* a full room, and one more */
 const L=[a,b2,far];while(L.length<20){const k=await Promise.all(Array.from({length:Math.min(6,20-L.length)},async()=>join(await pick(),'P'+L.length,uid())));L.push(...k)}
 ok(L.every(c=>c.h===h)&&new Set(L.map(c=>c.id)).size===20,'20 players in one room');const ex=await join(h,'Ekkees',uid());ok(ex.close===4001||ex.of('full').length>0,'number 21 is told the room is full');
