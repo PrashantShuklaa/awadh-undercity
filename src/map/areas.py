@@ -101,6 +101,107 @@ def geom_out(g):
     return out
 
 
+EV_R = 3000       # metres: evidence further than this from its area's centre is a namesake elsewhere
+
+
+def evidence(A):
+    """OSM points that name their area (cache/area_evidence.json), cleaned. With AREAS_HOLDOUT=1
+    every other point is kept back for the score only."""
+    path = os.path.join(CACHE, 'area_evidence.json')
+    if not os.path.exists(path):
+        print('no cache/area_evidence.json (run evidence.py): lines from centres only')
+        return dict(train=[], test=[])
+    C = {a['id']: a['c'] for a in A}
+    ev = [e for e in json.load(open(path)) if e['a'] in C and math.dist(C[e['a']], (e['x'], e['z'])) <= EV_R]
+    # drop a lone point that sits nearer three other centres than its own (a branch office named
+    # after its head office...) unless another point naming the same area is close by
+    keep = []
+    for e in ev:
+        p = (e['x'], e['z'])
+        own = math.dist(C[e['a']], p)
+        closer = sum(1 for k, c in C.items() if k != e['a'] and math.dist(c, p) < own)
+        mates = sum(1 for f in ev if f is not e and f['a'] == e['a'] and math.dist(p, (f['x'], f['z'])) < 600)
+        if closer < 3 or mates:
+            keep.append(e)
+    hold = os.environ.get('AREAS_HOLDOUT') == '1'
+    test = [e for i, e in enumerate(keep) if hold and i % 2]
+    train = [e for i, e in enumerate(keep) if not (hold and i % 2)]
+    if os.environ.get('AREAS_NOEV') == '1':      # compare: lines from centres only
+        train = []
+    return dict(train=train, test=test or keep, all=ev)
+
+
+def score(A, ev):
+    """Share of evidence points (EV_R of their centre) that fall inside the area they name."""
+    pts = ev.get('test') or []
+    if not pts:
+        return
+    ok, miss = 0, {}
+    for e in pts:
+        p = Point(e['x'], e['z'])
+        got = next((a['id'] for a in A if a['shape'].contains(p)), None)
+        if got == e['a']:
+            ok += 1
+        else:
+            miss[e['a']] = miss.get(e['a'], 0) + 1
+    print(f'evidence inside the area it names: {ok}/{len(pts)} = {ok / len(pts):.0%}'
+          + (' (held-out half)' if os.environ.get('AREAS_HOLDOUT') == '1' else '')
+          + f'; misses by area: {dict(sorted(miss.items(), key=lambda kv: -kv[1]))}')
+
+
+SNAP_MAX = 5e6    # m2: blocks bigger than this (outskirts) keep their nearest-centre split
+
+
+def snap_to_roads(A, banks, frame, ev=()):
+    """Cut the box into blocks along main roads, railways and the river; a block mostly in one
+    area goes to it whole, so borders run along real roads rather than straight Voronoi lines."""
+    lines = [b.boundary for b in banks]
+    for f in load('roads')['features']:
+        if f['kind'] == 'line' and re.match(r'(trunk|primary|secondary)$', f['tags'].get('highway', '')):
+            lines.append(LineString([to_game(lat, lon) for lon, lat in f['geom']]))
+    for f in load('rail')['features']:
+        t = f['tags']
+        if f['kind'] == 'line' and t.get('railway') == 'rail' and t.get('service') is None:
+            lines.append(LineString([to_game(lat, lon) for lon, lat in f['geom']]))
+    every = [b for b in shapely.polygonize(list(shapely.get_parts(unary_union(lines)))).geoms
+             if frame.contains(b.representative_point())]
+    blocks = [b for b in every if b.area < SNAP_MAX]
+    moved = 0
+    for b in blocks:
+        cs = [a for a in A if b.contains(Point(a['c']))]
+        if len(cs) > 1:
+            continue
+        share = sorted(((a['shape'].intersection(b).area, a) for a in A if a['shape'] is not None), key=lambda t: -t[0])
+        if not share or share[0][0] <= 0:
+            continue
+        votes = {}   # places in the block that name their area vote first
+        for e in ev:
+            if b.contains(Point(e['x'], e['z'])):
+                votes[e['a']] = votes.get(e['a'], 0) + 1
+        top = max(votes, key=votes.get) if votes else None
+        byid = {a['id']: a for a in A}
+        if cs and top and top != cs[0]['id']:
+            continue          # the places say otherwise: keep the finer split
+        if cs:
+            win = cs[0]
+        elif top and byid[top]['shape'] is not None and byid[top]['shape'].distance(b) < 1:
+            win = byid[top]
+        elif share[0][0] >= 0.5 * b.area:
+            win = share[0][1]
+        else:
+            continue
+        for _, a in share:
+            if a is win:
+                a['shape'] = a['shape'].union(b)
+            elif a['shape'].intersects(b):
+                a['shape'] = a['shape'].difference(b)
+        moved += 1
+    for a in A:
+        a['shape'] = a['shape'].buffer(0)
+    print(f'{len(blocks)} road blocks, {moved} given whole to one area')
+    return every
+
+
 def sub_name(n):
     n = SUB_FIX.get(n.strip(), n.strip())
     if not n:
@@ -212,12 +313,17 @@ def main():
     # 1. centres and real outlines
     A = []
     for s in spec:
-        a = dict(id=s['id'], n=s['n'], hi=s.get('hi', ''), note=s.get('note', ''), real=None)
+        a = dict(id=s['id'], n=s['n'], hi=s.get('hi', ''), note=s.get('note', ''), real=None, r=s.get('r', MAX_R))
         fs = by_name.get(s.get('osm', '').lower(), [])
         outline = next((f for f in fs if f['kind'] == 'area'), None)
         point = next((f for f in fs if f['kind'] == 'point'), None)
         if outline:
             a['real'] = poly_of(outline).intersection(frame)
+        if s.get('land'):          # a named land-use outline (the Cantonment's military land)
+            lu = [Polygon(l['p']).buffer(0) for l in load('landuse') if l['n'] == s['land']]
+            if not lu:
+                raise SystemExit(f'{s["id"]}: no land use named "{s["land"]}"')
+            a['real'] = unary_union(lu).intersection(frame)
         if 'at' in s:
             a['c'] = tuple(s['at'])
         elif point:
@@ -237,22 +343,63 @@ def main():
     banks = [g for g in split(frame, river).geoms] if river.intersects(frame) else [frame]
     real_all = unary_union([a['real'] for a in A if a['real'] is not None])
 
+    # Seeds: each area's centre plus the OSM things that name it (evidence.py), so a line falls
+    # between "Hazratganj Police Station" and "Narhi ..." rather than midway between two centres.
+    ev = evidence(A)
     for a in A:
         a['shape'] = None
     for bank in banks:
         members = [a for a in A if bank.buffer(1).contains(Point(a['c']))]
         if not members:
             continue
+        mid = {a['id'] for a in members}
+        seeds = [(Point(a['c']), a['id']) for a in members]
+        seeds += [(Point(e['x'], e['z']), e['a']) for e in ev['train'] if e['a'] in mid and bank.contains(Point(e['x'], e['z']))]
         if len(members) == 1:
-            cells = [bank]
+            cells = {members[0]['id']: bank}
         else:
-            vor = shapely.voronoi_polygons(MultiPoint([a['c'] for a in members]), extend_to=bank)
-            cells = list(vor.geoms)
+            pts = [p for p, _ in seeds]
+            vor = shapely.voronoi_polygons(MultiPoint(pts), extend_to=bank)
+            tree, groups = shapely.STRtree(pts), {}
+            for cell in vor.geoms:
+                hit = tree.query(cell, predicate='intersects')
+                hit = [h for h in hit if cell.buffer(0.5).contains(pts[h])]
+                if hit:
+                    groups.setdefault(seeds[hit[0]][1], []).append(cell)
+            cells = {k: unary_union(v) for k, v in groups.items()}
         for a in members:
             c = Point(a['c'])
-            cell = next(g for g in cells if g.buffer(0.5).contains(c))
-            shape = cell.intersection(bank).intersection(c.buffer(MAX_R, 64))
+            shape = cells[a['id']].intersection(bank).intersection(c.buffer(a['r'], 64))
+            # keep only the pieces joined to the centre or holding real evidence (no stray islands)
+            parts = shape.geoms if hasattr(shape, 'geoms') else [shape]
+            keep = [g for g in parts if g.distance(c) < 1 or g.area > 250_000]
+            shape = unary_union(keep) if keep else shape
             a['shape'] = shape if a['shape'] is None else a['shape'].union(shape)
+
+    # 2b. borders follow the main roads, railways and the river instead of straight lines
+    every = snap_to_roads(A, banks, frame, ev['train'])
+    # an area with a short reach ('r') ends at the road blocks around it, not in a circle
+    for a in A:
+        if a['r'] < MAX_R and a['real'] is None:
+            disk = Point(a['c']).buffer(a['r'], 64)
+            near = [b for b in every if b.intersection(disk).area >= 0.4 * b.area]
+            keep = unary_union(near + [Point(a['c']).buffer(a['r'] * 0.6, 64)])
+            a['shape'] = a['shape'].intersection(keep).buffer(0)
+
+    # 2c. a small locality ('small': metres) keeps only that much; the rest goes to the neighbour it touches most
+    for s_ in spec:
+        if not s_.get('small'):
+            continue
+        a = next(q for q in A if q['id'] == s_['id'])
+        keep = a['shape'].intersection(Point(a['c']).buffer(s_['small'], 64)).difference(unary_union(
+            [Point(e['x'], e['z']).buffer(150) for e in ev['train'] if e['a'] != a['id']] or [Point(0, 0).buffer(0)]))
+        rest, a['shape'] = a['shape'].difference(keep), keep
+        for piece in (rest.geoms if hasattr(rest, 'geoms') else [rest]):
+            if piece.is_empty:
+                continue
+            best = max((q for q in A if q is not a and q['shape'] is not None),
+                       key=lambda q: piece.buffer(2).intersection(q['shape'].boundary).length)
+            best['shape'] = best['shape'].union(piece)
 
     # 3. real outlines win: cut them out of everyone else
     for a in A:
@@ -283,21 +430,24 @@ def main():
     # 3b. sub-areas (#9): gather them, then let an area claim the ones its spec names (an
     # approximate line that put Gomti Nagar's khands in Chinhat is moved to take them in)
     taken = {s.get('osm', '').lower() for s in spec} | {a['n'].lower() for a in A}
-    subs = sub_cores(places, taken, frame)
+    subs = sub_cores(places, taken, frame) + [dict(n=x['n'], hi=x.get('hi', ''), src='point', g=Point(x['at']).buffer(SUB_POINT - SUB_PAD))
+                                             for x in json.load(open(os.path.join(HERE, 'areas_list.json'))).get('subs', [])]
     by_id = {a['id']: a for a in A}
     claims = [(re.compile(s['claims']), s['id']) for s in spec if s.get('claims')]
+    theirs = lambda pid: unary_union([Point(e['x'], e['z']).buffer(250) for e in ev['train'] if e['a'] != pid] or [Point(0, 0).buffer(0)])
     bank_of = lambda g: next((b for b in banks if b.contains(g.representative_point())), frame)
     for sb in subs:
         sb['in'] = next((i for rx, i in claims if rx.search(sb['n'])), None)
         if sb['in']:
             reach = sb['g'].buffer(SUB_PAD).intersection(bank_of(sb['g']))
+            reach = reach.difference(theirs(sb['in']))
             for a in A:
                 a['shape'] = a['shape'].union(reach) if a['id'] == sb['in'] else a['shape'].difference(reach)
     # close the gaps between a claiming area and the khands it took, on its own bank only
     for pid in {i for _, i in claims}:
         a0 = by_id[pid]
         sh = a0['shape']
-        add = sh.buffer(300).buffer(-300).difference(sh).intersection(bank_of(Point(a0['c']).buffer(1)))
+        add = sh.buffer(300).buffer(-300).difference(sh).intersection(bank_of(Point(a0['c']).buffer(1))).difference(theirs(pid))
         for a in A:
             a['shape'] = a['shape'].union(add) if a is a0 else a['shape'].difference(add)
     for sb in subs:
@@ -306,6 +456,7 @@ def main():
             sb['in'] = next((a['id'] for a in A if a['shape'].contains(c)), None)
     subs = [sb for sb in subs if sb['in']]
     sub_out = sub_shapes(subs, by_id)
+    score(A, ev)
 
     # 4. level-2 points and small real outlines
     level1 = unary_union([a['shape'] for a in A])

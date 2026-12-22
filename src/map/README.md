@@ -7,6 +7,7 @@ Scripts that turn OpenStreetMap data into the game's map. Plan: `docs/lucknow-ma
 | `proj.py` | Game x/z ↔ latitude/longitude, the map box and a landmark check. Run it to see the box. |
 | `find.py` | Searches the extract by name (stations, junctions, markets...) to place areas OSM has no point for. |
 | `areas.py` | Builds `data/areas.json` from `areas_list.json` (the major areas, editable) and the OSM places, plus the sub-areas (khands, sectors, blocks, colonies) from OSM's named residential outlines and place points. An area can `claims` sub-areas by name: Gomti Nagar takes every "V... Khand". |
+| `evidence.py` | OSM things that name their area ("Hazratganj Police Station", an address saying "Mahanagar"), into `cache/area_evidence.json`. `areas.py` draws the approximate lines through them and prints how many land in the area they name (`AREAS_HOLDOUT=1` keeps half back for a fair score). |
 | `roads.py` | Builds `data/roads.json`: the main roads outside the core as one network, joined to the core's roads. |
 | `water.py` | Builds `data/water.json`: the Gomti's water area, lakes, canals and the riverfront park. |
 | `landmarks.py` | Builds `data/landmarks.json`: each game landmark (LMN in `src/game.js`) next to its real OSM position (`landmarks_real.json`). |
