@@ -144,3 +144,63 @@ r("function blocked(x,z,r,out){","function solPush(v,x,z,r,out){"+body.replace("
 r("g=h2>.12&&grows(X,Z)?","g=h2>.12&&!hPave(X,Z)&&grows(X,Z)?")
 r("function hTrees(){","const hPave=(x,z)=>{if(!hZone(x,z))return false;const[u,v]=HsU(x,z);return u>420&&u<548&&v>-2&&v<130||Math.abs(v-hMid(u))<hHw(u)+8.5||Math.hypot(x+1768,z+2013)<80||FCLR.slice(2).some(c=>Math.hypot(x-c[0],z-c[1])<c[2])};\nfunction hTrees(){")
 open('/home/claude/game/game.js','w').write(s)
+# ---------- Bara Imambara: hall, two gates, garden, the big road outside and the chauraha (Sitapur Road / city) ----------
+s=open('/home/claude/game/game.js').read()
+r("const hPave=(x,z)=>{if(!hZone(x,z))return false;","""const ImU=(x,z)=>[(x+1714)*.951+(z+1727)*.309,(x+1714)*.309-(z+1727)*.951],ImW=(a,b)=>[-1714+a*.951+b*.309,-1727+a*.309-b*.951],iFar=(x,z)=>Math.abs(x+1580)>330||Math.abs(z+1900)>300;
+const iZone=(x,z)=>{if(iFar(x,z))return false;const[a,b]=ImU(x,z);return b>-48&&b<300&&a>-118&&a<98||Math.abs(b-263)<24&&a>-120&&a<200||b>238&&b<405&&a>90&&a<200||Math.hypot(a-224,b-341)<72},iWide=(x,z)=>{if(iFar(x,z))return false;const[a,b]=ImU(x,z);return Math.abs(b-263)<15&&a>-76&&a<156};
+const iClr=(x,z)=>{if(iFar(x,z))return false;const[a,b]=ImU(x,z);return a>-90&&a<90&&b>-45&&b<250&&!(Math.abs(a)>23&&a<50&&b>40&&b<138&&Math.sin(a*7.3+b*3.1)>.1)||Math.hypot(a-224,b-341)<28||a>136&&a<186&&b>300&&b<352||Math.abs(a)<24&&b>270&&b<300||Math.abs(b-263)<17&&a>-62&&a<150};
+const hPave=(x,z)=>{if(iClr(x,z)){const[a,b]=ImU(x,z);if(b>146||Math.abs(a)<6||b<38)return true}if(!hZone(x,z))return false;""")
+r("t.t=t.t.filter(q=>!(q[0]===3&&hMed(","t.t=t.t.filter(q=>!(q[0]<2&&iClr(q[1],q[2])||q[0]>2&&iWide(q[1],q[2])||q[0]===4&&iZone(q[1],q[2])||q[0]===3&&hMed(")
+r("B.v(x,l===25&&hMed(x,z)?.012:y,z,0,1,0,x/s,z/s,l,","const wd=(l===23||l===22)&&iWide(x,z);B.v(x,l===25&&hMed(x,z)||wd?.012:y,z,0,1,0,x/s,z/s,wd?21:l,")
+r("l===25?I.filter((_,k)=>{const a=I[k-k%3];return!hMed(","l===25||l===23?I.filter((_,k)=>{const a=I[k-k%3];return!(l===25?hMed:iWide)(")
+r("if(kind===2&&hMed((ax+bx)/2,(az+bz)/2))continue;","if(kind===2&&hMed((ax+bx)/2,(az+bz)/2)||iWide((ax+bx)/2,(az+bz)/2))continue;")
+r("||hZone(x,z))continue;if(b[k+12]","||hZone(x,z)||iZone(x,z))continue;if(b[k+12]")
+r("else if(chk&&abs(L-23.)<.4)L=33.;}}","""else if(chk&&abs(L-23.)<.4)L=33.;}
+       if(up_){vec2 iq=vWP.xz-vec2(-1714.,-1727.);float ix=dot(iq,vec2(.951,.309)),iy=dot(iq,vec2(.309,-.951));
+         if(abs(iy-263.)<11.5&&ix>-60.&&ix<146.&&abs(L-24.)<.4){L=21.;uT*=2.;}
+         else if(abs(iy-263.)<11.&&ix>-60.&&ix<146.&&abs(L-22.6)<.9&&vWP.y<.3){L=21.;uT*=.667;}
+         else if(abs(L-25.)<.4&&iy>156.&&iy<238.&&abs(ix)<80.&&distance(vec2(ix,iy),vec2(0.,205.8))>25.){L=33.;uT*=2.;}
+         else if(abs(L-24.)<.4&&(distance(vec2(ix,iy),vec2(0.,205.8))<25.||abs(ix)<42.&&iy>37.&&iy<143.)){L=25.;uT*=1.5;}
+         else if(abs(L-24.)<.4&&(ix>-118.&&ix<98.&&iy>-48.&&iy<300.||ix>90.&&ix<200.&&iy>238.&&iy<405.||distance(vec2(ix,iy),vec2(224.,341.))<72.)){L=33.;uT*=3.;}}}""")
+r("['husn','',-2050,-2170]]","['husn','',-2050,-2170],['imam','',-1653,-1913],['azad','',-1574,-1965]]")
+r("L[0]!=='airport'?MATL:MAT);","L[0]!=='airport'&&!e.mat?MATL:MAT);")
+r("if(!C.hs){C.hs=1;for(","if(!(C.hs=C.hs||{})[L[0]]){C.hs[L[0]]=1;for(")
+r("const e={id,c,o,w,n,a,b,p,s,L:","if(id===152)w=20;const e={id,c,o,w,n,a,b,p,s,L:")
+# place menu and the tour stop
+r("['Baraat (raat)',1050,180,1300,420]];const BI=STARTS.length-1;","['Baraat (raat)',1050,180,1300,420],['Bara Imambara',-1675.5,-1991,-1639.5,-1956]];const BI=STARTS.length-2;")
+r("STARTS.map((s,i)=>`<option value=\"${i}\">${s[0]}</option>`).join('')","(o=>{o.splice(1,0,o.pop());return o.join('')})(STARTS.map((s,i)=>`<option value=\"${i}\">${s[0]}</option>`))")
+r("STARTS.slice(1,-1)","STARTS.slice(1,BI)")
+r("['bara','Bara Imambara',-1714,-1727,[-1640,-1900],","['bara','Bara Imambara',-1714,-1727,[-1634.6,-1971.4],")
+# lamps along the big road
+r("function hTrees(){","function iLamps(){for(let a=-52;a<140;a+=27)for(const s of[-1,1]){const[x,z]=ImW(a+(s>0?0:13),263+s*12.6);if(s<0&&Math.abs(a+13)<20)continue;const k=tij(x,z).join(',');(XT[k]||(XT[k]=[])).push([3,x,z,1,s>0?-.314:2.828])}}\nfunction hTrees(){iLamps();")
+# people, carts and waiting autos here too
+r("ok:true,y:.02})}}\nfunction hPark(){","""ok:true,y:.02})}
+  const J=Math.atan2(.951,.309);for(const[a,b,k]of[[-47,250.3,5],[-41,250.3,1],[-35,250.3,4],[-29,250.3,0],[22,250.3,6],[28,250.3,2],[34,250.3,7],[-44,275.8,3],[-37,275.8,4],[22,275.8,1]]){const[x,z]=ImW(a,b);HL.S.push([a,b,b<263?-1:1,1]);ST.push({x,z,h:b<263?J:J+Math.PI,k,c:CART[k%6],hw:.5,hl:1,ok:true,y:.12})}}
+function hPark(){""")
+r("L.forEach((q,i)=>{const[x,z]=HsW(q[0],q[1]);","L.forEach((q,i)=>{const[x,z]=(q[7]?ImW:HsW)(q[0],q[1]);")
+r("row=(k,n,u,v,du,h)=>{const L=[];for(let i=0;i<n;i++){const a=u+i*du;if(hFree(a,v,2)){L.push([a,v,h+Math.sin(i*7.1)*.09]);if(!C.hp){const c=HsW(a,v),","row=(k,n,u,v,du,h,f)=>{const L=[];for(let i=0;i<n;i++){const a=u+i*du;if(f||hFree(a,v,2)){L.push([a,v,h+Math.sin(i*7.1)*(f?.03:.09),0,0,0,0,f]);if(!C.hp){const c=(f?ImW:HsW)(a,v),")
+r("...row('auto',2,455,31,2.8,out)]","...row('auto',2,455,31,2.8,out),...row('auto',3,-34,272.4,3.6,J,1)]")
+r("E2=[...row('erick2',2,515,30,2.6,out)]","E2=[...row('erick2',2,515,30,2.6,out),...row('erick2',4,24,272.4,3.6,J,1),...row('erick2',3,-33,253.4,3.7,J+Math.PI,1)]")
+r("...row('tanga',1,520,24,1,H+Math.PI)]","...row('tanga',1,520,24,1,H+Math.PI),...row('tanga',2,34,253.6,6.4,J+Math.PI,1)]")
+r("  const H=Math.atan2(-.892,-.4519),out=","  const J=Math.atan2(.951,.309),H=Math.atan2(-.892,-.4519),out=")
+r("for(const[u,v,a]of T_){const s=Math.sin(a),c=Math.cos(a);for(const q of[-1,1])w.push([u,v,a,-s+c*.72*q,.626,-c-s*.72*q]);h.push([u,v,a,s*2.32,.02,c*2.32])}","for(const[u,v,a,,,,,f]of T_){const s=Math.sin(a),c=Math.cos(a);for(const q of[-1,1])w.push([u,v,a,-s+c*.72*q,.626,-c-s*.72*q,0,f]);h.push([u,v,a,s*2.32,.02,c*2.32,0,f])}")
+r("Math.hypot(P.x+2195,P.z+2262)),on=","Math.hypot(P.x+2195,P.z+2262),Math.hypot(P.x+1626,P.z+1943)-20,Math.hypot(P.x+1680,P.z+1832)),on=")
+r("[74,140,11.2,14.6,1]],go=","[74,140,11.2,14.6,1],[-56,62,249,251.6,0,1,.12],[-56,40,275.4,277.4,0,1,.12],[-60,-29,160,232,0,1],[29,73,160,232,0,1],[-2.6,2.6,42,142,0,1,.05],[-60,60,28,37,0,1],[176,181,312,340,0,1]],F=f=>f?ImW:HsW,go=")
+r("if(hFree(u,v,.7)&&!HL.S.some(s=>Math.hypot(s[0]-u,s[1]-v)<1.5)){","if((a[5]||hFree(u,v,.7))&&!HL.S.some(s=>!s[3]===!a[5]&&Math.hypot(s[0]-u,s[1]-v)<1.5)){")
+r("const N=coarse?54:120;for(","const N=coarse?92:200;for(")
+r("const f=HsW(s[0],s[1]),e=HsW(p.u,p.v);","p.f=s[3]?1:0;p.y=p.f?.12:.03;const f=F(p.f)(s[0],s[1]),e=F(p.f)(p.u,p.v);")
+r("p.a=[0,0,0,1,2,2,3,4][i%8];","p.a=[0,0,0,1,2,2,3,4,5,5,6,7,8,9,9,10,11][i%17];p.f=AR[p.a][5]?1:0;p.y=p.f?AR[p.a][6]||.03:p.a>2?.14:.03;")
+r("const a=HsW(p.u,p.v),b=HsW(p.u+dx/e,p.v+dz/e);","const a=F(p.f)(p.u,p.v),b=F(p.f)(p.u+dx/e,p.v+dz/e);")
+r("const[pu,pv]=HsU(P.x,P.z),bs=Math.abs(P.v);\n  for(const p of HL.P){","const U0=HsU(P.x,P.z),U1=ImU(P.x,P.z),bs=Math.abs(P.v);\n  for(const p of HL.P){const[pu,pv]=p.f?U1:U0;")
+r("const[x,z]=HsW(p.u+p.ox,p.v+p.oz);","const[x,z]=F(p.f)(p.u+p.ox,p.v+p.oz);")
+r("wput(PO[p.q],x,p.a>2?.14:.03,z,","wput(PO[p.q],x,p.y,z,")
+r("Object.assign(window.LR,{HL,","Object.assign(window.LR,{ImW,ImU,HL,")
+open('/home/claude/game/game.js','w').write(s)
+# the long building opposite the Imambara is the Naubat Khana, now modelled
+s=open('/home/claude/game/game.js').read()
+r("for(let i=0;i<v.length;i+=2)if(HOLE(v[i],v[i+1],1))return false;return true})}","for(let i=0;i<v.length;i+=2)if(HOLE(v[i],v[i+1],1))return false;if(!iFar(v[0],v[1])){const[a,b]=ImU(v[0],v[1]);if(a>-20&&a<110&&b>270&&b<299)return false}return true})}")
+open('/home/claude/game/game.js','w').write(s)
+# a fight started at the Bara Imambara plays its film on Rumi Darwaza next door, never on a mosque roof
+s=open('/home/claude/game/game.js').read()
+r("14:'mela',16:'airport'}","14:'mela',16:'airport',18:'rumi'}")
+open('/home/claude/game/game.js','w').write(s)
