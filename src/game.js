@@ -84,8 +84,7 @@ diffuseColor.rgb=tx*vC.rgb;
        vec3 w=normalize(vWN);if(dot(w,cameraPosition-vWP)<0.&&abs(L-120.)>.4)w=-w;vec3 tt,bb;if(abs(w.y)<.75){tt=normalize(cross(vec3(0.,1.,0.),w));bb=cross(w,tt);}else{tt=vec3(1.,0.,0.);bb=vec3(0.,0.,1.);}
        vec2 nm=(tm.rg*2.-1.)*1.15;if(isA>.5)nm*=0.;else if(L>30.5&&L<31.5)nm*=.5;else if(L>20.5&&L<25.5)nm*=.62;nm+=bN;gN=normalize(tt*nm.x+bb*nm.y+w*sqrt(max(.05,1.-dot(nm,nm))));
        if(isA>.5&&abs(L-113.)>.4&&abs(L-120.)>.4&&abs(L-123.)>.4&&abs(L-110.)>.4&&abs(L-115.)>.4){float bk=L>123.5?(L<124.5?.085:L<125.5?.03:L<126.5?.075:L<127.5?.03:.008):L>120.5&&L<121.5?.02:.009,di=distance(vWP,cameraPosition);bk*=smoothstep(70.,14.,di);if(bk>.0004){vec3 px=dFdx(vWP),py=dFdy(vWP);float hh=dot(pA.rgb,vec3(.33)),hx=dFdx(hh),hy=dFdy(hh);vec3 r1=cross(py,w),r2=cross(w,px);float dt=dot(px,r1);gN=normalize(abs(dt)*w-sign(dt)*bk*clamp(1.,0.,1.)*(clamp(hx,-.25,.25)*r1+clamp(hy,-.25,.25)*r2));}}`)
-     .replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(.93,.13,gG);')
-     .replace('#include <normal_fragment_begin>','float faceDirection=1.;vec3 normal=normalize((viewMatrix*vec4(gN,0.)).xyz);vec3 geometryNormal=normal;')
+     .replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(.93,.13,gG);').replace('#include <lights_physical_fragment>','#include <lights_physical_fragment>\nif(abs(L-120.)<.4){material.specularColor=vec3(0.);material.specularF90=0.;}').replace('#include <normal_fragment_begin>','float faceDirection=1.;vec3 normal=normalize((viewMatrix*vec4(gN,0.)).xyz);vec3 geometryNormal=normal;')
      .replace('#include <emissivemap_fragment>',`#ifdef SKIN
        {float sd=dot(gN,uS);totalEmissiveRadiance+=sk*tx*vC.rgb*uFs*vec3(1.,.42,.24)*(smoothstep(-.45,.15,sd)*(1.-smoothstep(.15,.6,sd))*.75+pow(1.-abs(dot(gN,normalize(cameraPosition-vWP))),3.)*.35);} // light carried under the skin at the edge of the shade
 #endif
@@ -3139,7 +3138,7 @@ function brkDraw(dt){if(!BRK.m)return;for(const f of BRK.F){if(f.t>.7){f.s.visib
     brkP.set(p.x,p.y-Math.max(0,p.t-7)*.25,p.z);brkE.set(p.rest?Math.round(p.rx/1.5708)*1.5708:p.rx,p.ry,0);brkQ.setFromEuler(brkE);brkS.setScalar(p.s);brkM.compose(brkP,brkQ,brkS);BRK.m.setMatrixAt(n++,brkM)}
   BRK.L=BRK.L.filter(p=>p.t<9);BRK.m.count=n;BRK.m.instanceMatrix.needsUpdate=true}
 setTimeout(()=>{if(window.LR)Object.assign(window.LR,{HL,HsU,HsW,brkBlast,rdAround,rdAt,LMG,lmGround,lmWall,blk:(x,z,y)=>{const o=P.y;P.y=y;PB=1;const r=blocked(x,z,.5,[]);PB=0;P.y=o;return r}})},0);
-const LMG=[],FCLR=[[-2184,-2323,60],[-2200,-2264,50],[-2275,-2330,34],[-2254.5,-2370,29],[-2329.6,-2363,12],[-1931,-2133,14],[-1907,-2126,8]];
+const LMG=[],FCLR=[[-2184,-2323,60],[-2200,-2264,50],[-2275,-2330,34],[-2254.5,-2370,29],[-2329.6,-2363,12],[-1931,-2133,14],[-1890,-2111,9]];
 /* each landmark read once into a grid: floors (up to 3 heights a cell) and wall spans (up to 3 a cell) */
 function lmMap(k,m){if(m.userData.lg)return;m.userData.lg=1;const g=m.geometry,p=g.attributes.position,I=g.index?g.index.array:null,n=I?I.length:p.count,W=m.matrix.elements,S=.5;let a=1e9,b=1e9,c=-1e9,d=-1e9;const V=new Float32Array(p.count*3);for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),X=W[0]*x+W[4]*y+W[8]*z+W[12],Y=W[1]*x+W[5]*y+W[9]*z+W[13],Z=W[2]*x+W[6]*y+W[10]*z+W[14];V[i*3]=X;V[i*3+1]=Y;V[i*3+2]=Z;if(Y<14){a=Math.min(a,X);b=Math.min(b,Z);c=Math.max(c,X);d=Math.max(d,Z)}}
   a-=12;b-=12;c+=12;d+=12;const w=Math.ceil((c-a)/S)+1,h=Math.ceil((d-b)/S)+1;if(w*h>3e6||w<1||h<1)return;const F=new Float32Array(w*h*3).fill(-99),Wl=new Float32Array(w*h*6).fill(-99),cell=(x,z)=>{const i=Math.floor((x-a)/S),j=Math.floor((z-b)/S);return i<0||j<0||i>=w||j>=h?-1:j*w+i};

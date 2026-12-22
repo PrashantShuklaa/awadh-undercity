@@ -47,7 +47,7 @@ def bx4(m,x,y,z,w,d,h,col,lay,top=True,gl=0):
 def husn(m):
     m.pop(); m.push((0,0,0),0)
     # ---- black and white concrete divider ----
-    for (a,b) in ((66,146),(177,264)):
+    for (a,b) in ((82,146),(177,264)):
         n=round((b-a)/1.5); 
         for i in range(n):
             u0,u1=a+(b-a)*i/n,a+(b-a)*(i+1)/n; c='#efece4' if i%2 else '#1d1d1f'; V=[]
@@ -143,7 +143,7 @@ def husn(m):
     m.pop(); m.pop()
     solid([(hu-8.5,hv-7.2),(hu+12.2,hv-8.2),(hu+12.2,hv+5.5),(hu-8.5,hv+5.5)],10)
     # ---- blank dark hoarding on two legs ----
-    u,v=172,mid(172)+31
+    u,v=150,mid(150)+25
     m.push((-u,v,0),-.12)
     for x in (-4,4):
         m.tube((x,0,0),(x,0,13),.17,'#5b5f63',8,.3,WH); m.tube((x,1.6,0),(x,0,9),.09,'#5b5f63',6,.3,WH)
@@ -165,7 +165,7 @@ def husn(m):
         for i in range(13):
             u=22+i*3.2; v=mid(u)+s*(hw(u)+.9)
             if free(u,v,.5): m.cyl(-u,v,0,.17,.15,.8,'#3b3a38',10,.2,WH); m.lathe(-u,v,.8,[(.19,0),(.2,.08),(.12,.2),(.001,.26)],'#c9b27a',10,.4,WH)
-    for (u,dv) in ((20,8),(18,5.5),(23,-8.2),(21,-5.8),(60,11.2),(63,11.4),(176,1.2),(148,1.2),(265.5,0),(64.5,0)):
+    for (u,dv) in ((20,8),(18,5.5),(23,-8.2),(21,-5.8),(60,11.2),(63,11.4),(176,1.2),(148,1.2),(265.5,0),(80.5,0)):
         v=mid(u)+dv
         m.box(-u,v,0,.42,.42,.05,'#20201f',.1,WH); m.lathe(-u,v,.05,[(.16,0),(.115,.24)],'#f0601c',10,.2,WH); m.lathe(-u,v,.29,[(.115,0),(.075,.2)],'#f4f1ea',10,.2,WH); m.lathe(-u,v,.49,[(.075,0),(.03,.22),(.001,.23)],'#f0601c',10,.2,WH)
     # ---- balloon and toy sellers ----
@@ -176,7 +176,7 @@ def husn(m):
             a=rn.random()*6.28; b=rn.random(); r=.2+.55*rn.random(); z=2.1+1.5*b; x,y=r*math.cos(a),r*math.sin(a); c=['#e8342e','#f6c51d','#2f8fe0','#38b257','#ee5fa8','#ff8a1f','#8a55d6'][i%7]
             m.lathe(x,y,z,[(.001,0),(.15,.14),(.18,.3),(.001,.48)],c,6,.6,WH)
         m.pop()
-    for (u,v) in ((33,mid(33)+18),(52,mid(52)-14.5),(470,mid(470)+22)): balloons(u,v)
+    for (u,v) in ((26,mid(26)+20),(52,mid(52)-14.5),(470,mid(470)+22)): balloons(u,v)
     def toys(u,v,a):
         m.push((-u,v,0),a); m.box(0,0,.75,2,.9,.06,'#7b4a2a',0,WD)
         for x in (-.9,.9):
@@ -187,8 +187,11 @@ def husn(m):
             if i%3: m.lathe(x,y,.81,[(.08,0),(.1,.1),(.001,.3)],c,5,.5,WH)
             else: m.box(x,y,.81,.16,.12,.12,c,.4,WH)
         m.pop(); solid([(u-1.1,v-.6),(u+1.1,v-.6),(u+1.1,v+.6),(u-1.1,v+.6)],2)
-    toys(40,mid(40)+17.5,0); toys(46,mid(46)-16.5,math.pi)
+    toys(30,mid(30)+15.5,0); toys(46,mid(46)-16.5,math.pi)
 import os
 reset(); x,z_,fn=LM['husn']; mm=fn(); o=mm.obj('husn'); e=export(o); e['x'],e['z'],e['h']=x,z_,-math.atan2(.4519,.892); e['sol']=SOL
+for p,h in SOL:   # nothing solid may stand on a road
+    P=[UV(p[i],p[i+1]) for i in range(0,len(p),2)]; c=[(P[i-1][0]*(1-t)+P[i][0]*t,P[i-1][1]*(1-t)+P[i][1]*t) for i in range(len(P)) for t in np.arange(0,1,.05)]
+    if not all(free(u,v,.25) for u,v in c): print('ON ROAD',h,[(round(a),round(b)) for a,b in P[:4]])
 import collections
 json.dump(e,open('/home/claude/game/data/lm_husn.json','w')); print('husn',e['n'],e['t'],len(SOL),os.path.getsize('/home/claude/game/data/lm_husn.json')//1024,'KB')

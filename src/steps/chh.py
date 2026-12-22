@@ -101,7 +101,7 @@ r("['airport2','',-1399,2434]]){if(NEWL","['airport2','',-1399,2434],['husn','',
 r("LMK[L[0]].m=m;try{lmMap(L[0],m)}catch(x){}","LMK[L[0]].m=m;if(e.sol){if(!C.hs){C.hs=1;for(const[p,h]of e.sol){p.ht=h;p.hu=1;if(h<2.6)p.nd=1;C.solid.push(p)}}}else try{lmMap(L[0],m)}catch(x){}")
 r("if(v.rm&&G.kind!=='race'||PB&&(","if(v.rm&&G.kind!=='race'||v.nd&&G.kind==='dev'||PB&&(")
 r("for(const v of C.solid)if(v.bb&&v.length>8)","for(const v of C.solid)if(v.bb&&v.length>8&&!v.hu)")
-r("FCLR=[[-2184,-2323,64],[-2222.5,-2389.7,36],[-2238.5,-2417.4,26],[-2245.5,-2355.6,14]]","FCLR=[[-2184,-2323,60],[-2200,-2264,50],[-2275,-2330,34],[-2254.5,-2370,29],[-2329.6,-2363,12],[-1931,-2133,14],[-1907,-2126,8]]")
+r("FCLR=[[-2184,-2323,64],[-2222.5,-2389.7,36],[-2238.5,-2417.4,26],[-2245.5,-2355.6,14]]","FCLR=[[-2184,-2323,60],[-2200,-2264,50],[-2275,-2330,34],[-2254.5,-2370,29],[-2329.6,-2363,12],[-1931,-2133,14],[-1890,-2111,9]]")
 r("function newStreets(){","function newStreets(){hTrees();")
 # no golden railing between the road and the chowk
 r("if(Math.hypot(x-GATE.x,z-GATE.z)<15)continue;let ok=true;","if(Math.hypot(x-GATE.x,z-GATE.z)<15)continue;{const[hu,hv]=HsU(x,z);if(hu>-20&&hu<76&&Math.abs(hv)<40||hu>425&&hu<540&&hv>0&&hv<30)continue}let ok=true;")
@@ -128,4 +128,8 @@ open('/home/claude/game/game.js','w').write(s)
 # no digging machine in the Rumi chowk
 s=open('/home/claude/game/game.js').read()
 r("const SITES=[[-1837.9,-2043.4,-1.654],","const SITES=[")
+open('/home/claude/game/game.js','w').write(s)
+# leaves against the sun: no glassy cream glare at the edge of the crown
+s=open('/home/claude/game/game.js').read()
+r("roughnessFactor=mix(.93,.13,gG);')\n     .replace(","roughnessFactor=mix(.93,.13,gG);').replace('#include <lights_physical_fragment>','#include <lights_physical_fragment>\\nif(abs(L-120.)<.4){material.specularColor=vec3(0.);material.specularF90=0.;}').replace(")
 open('/home/claude/game/game.js','w').write(s)
