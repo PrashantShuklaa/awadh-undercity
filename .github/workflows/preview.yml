@@ -19,6 +19,8 @@ concurrency:
 
 jobs:
   site:
+    # Previews are for this fork only; anywhere else (Ricky's repo, other forks) the job is skipped.
+    if: github.repository == 'PrashantShuklaa/awadh-undercity'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
