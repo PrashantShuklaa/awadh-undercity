@@ -15,6 +15,7 @@ Scripts that turn OpenStreetMap data into the game's map. Plan: `docs/lucknow-ma
 | `sites.py`, `relocate.py` | Real outlines of the sites (cache) and where each venue attraction lands (`data/relocate.json`): best spot inside the site, clear of roads; the venue's other plots and streets are dropped. |
 | `bfetch.py`, `buildings.py` | Building outlines and land use from OSM (cache), then ~102k buildings for the outer tiles in Ricky's format: real outlines as boxes, the rest along roads in built-up land (`cache/outer_buildings.json`, written into tiles by `tiles.py`). |
 | `names_hi.py`, `hindi_words.json` | Hindi road names for the street signs (`data/road_names.json`), word by word; OSM Hindi only as a fallback; adverts get no sign. |
+| `poi.py` | Real places (heritage, parks, markets, bus addas, colleges) from OSM with a short fact each, plus the invented food shops, into `data/poi.json`. The game shows them on the big map, as signboards and as Delivery pickups / Darshan stops. |
 | `fetch.py` | Downloads Geofabrik's India central-zone extract (contains Lucknow, ~350 MB) and cuts the layers for the box: places, ward and admin lines, main roads, water, railways. Output in `cache/` (not in git). |
 
 ## Facts
