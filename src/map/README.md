@@ -11,6 +11,7 @@ Scripts that turn OpenStreetMap data into the game's map. Plan: `docs/lucknow-ma
 | `water.py` | Builds `data/water.json`: the Gomti's water area, lakes, canals and the riverfront park. |
 | `landmarks.py` | Builds `data/landmarks.json`: each game landmark (LMN in `src/game.js`) next to its real OSM position (`landmarks_real.json`). |
 | `names.json`, `names_check.py` | Invented names for shops, malls, memorials and game-only places, and a check that no real place in the box uses them. |
+| `tiles.py` | Builds the tiles outside Ricky's core (`data/o_*.json`, same format as `r_*.json`), the land with river holes (`data/land.json`) and `data/world.json` (grid, box, region list). Roads use the core's look: asphalt, footpaths with kerbs, lane dashes, dusty verges, roadside trees, the Gomti with walls; water is cut out under bridges. |
 | `fetch.py` | Downloads Geofabrik's India central-zone extract (contains Lucknow, ~350 MB) and cuts the layers for the box: places, ward and admin lines, main roads, water, railways. Output in `cache/` (not in git). |
 
 ## Facts
@@ -27,6 +28,7 @@ uv run src/map/areas.py        # areas -> data/areas.json
 uv run src/map/roads.py        # main roads -> data/roads.json
 uv run src/map/water.py        # river, lakes, canals -> data/water.json
 python3 src/map/landmarks.py   # game landmarks vs real -> data/landmarks.json
+uv run src/map/tiles.py        # outer tiles, land, world.json (after roads.py and water.py)
 uv run src/map/find.py Daliganj   # where is it?
 ```
 Needs Python 3.10+ and [uv](https://docs.astral.sh/uv/). uv installs each script's packages (listed at the top of the script) by itself.
