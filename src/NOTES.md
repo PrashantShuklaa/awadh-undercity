@@ -247,3 +247,9 @@ Draw with LR.show() (film look = CIN, switch in Feel panel, turns itself off on 
 - Rumi rebuilt in 3D (imp2/rumi3d.py + rumi_parts.py): depth-mapped front from the photo, real cut windows in wings, back gate with three arches, arcade and half-octagon pavilion, momo balustrades, 3D minarets, 3D chhatri, buds instead of flat photo spikes.
 - Film: music starts 11.5 s in (QYSK); perch raycasts hit a small top-only copy (qyTop) — no 7 s freeze; wait for tiles max 2.5 s; camera kept out of the chhatri.
 - Breaking buildings / Rumi: flying bricks (instanced), fireball flash, smoke (brkBlast/brkDraw in chh.py).
+
+## Map transform (game x/z ↔ lat/lon)
+- 1 game unit = 1 metre. x = east, z = south. Game (0, 0) = 26.85301 N, 80.92999 E (near Kaiserbagh); best fit over nine landmarks: scale 1.002, rotation −0.2°.
+- x = (lon − 80.92999) × 111320 × cos(26.855°); z = −(lat − 26.85301) × 110574.
+- Tiles 200 m. Core (Ricky's hand-made tiles): x0 −2640, z0 −2500, 26 × 25 tiles. Full box: x −9040..12760, z −11100..12100 (109 × 116 tiles).
+- One place for it in code: `src/map/proj.py` (`to_game`, `to_ll`).
