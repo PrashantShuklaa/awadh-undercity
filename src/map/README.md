@@ -8,6 +8,7 @@ Scripts that turn OpenStreetMap data into the game's map. Plan: `docs/lucknow-ma
 | `find.py` | Searches the extract by name (stations, junctions, markets...) to place areas OSM has no point for. |
 | `areas.py` | Builds `data/areas.json` from `areas_list.json` (the major areas, editable) and the OSM places. |
 | `roads.py` | Builds `data/roads.json`: the main roads outside the core as one network, joined to the core's roads. |
+| `water.py` | Builds `data/water.json`: the Gomti's water area, lakes, canals and the riverfront park. |
 | `fetch.py` | Downloads Geofabrik's India central-zone extract (contains Lucknow, ~350 MB) and cuts the layers for the box: places, ward and admin lines, main roads, water, railways. Output in `cache/` (not in git). |
 
 ## Facts
@@ -22,6 +23,7 @@ uv run src/map/fetch.py        # download the extract once, then cut the layers 
 uv run src/map/fetch.py --update   # get a fresh extract first
 uv run src/map/areas.py        # areas -> data/areas.json
 uv run src/map/roads.py        # main roads -> data/roads.json
+uv run src/map/water.py        # river, lakes, canals -> data/water.json
 uv run src/map/find.py Daliganj   # where is it?
 ```
 Needs Python 3.10+ and [uv](https://docs.astral.sh/uv/). uv installs each script's packages (listed at the top of the script) by itself.
