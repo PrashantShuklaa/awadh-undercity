@@ -27,6 +27,13 @@ SITES = [
     ('jama', 'Jama Masjid, Husainabad', H.jama, -2871, -2199.7, E, 'Nawab Muhammad Ali Shah ne banwana shuru kiya', 30),
     ('teele', 'Teele Wali Masjid', H.teele, -1512, -2034, E - .1, 'Mughal daur ki masjid, Gomti kinare ek teele par', 14),
     ('akbari', 'Akbari Darwaza', H.akbari, -2254, -1012, 'road', 'Chowk ka purana darwaza', 3),
+    ('saadat', 'Saadat Ali Khan ka Maqbara', H.saadat, 384, -132, .75, 'Nawab Saadat Ali Khan ka maqbara, Kaiserbagh ke paas', 6),
+    ('baradari', 'Safed Baradari', H.baradari, 244, 198, -1.95, 'Nawab Wajid Ali Shah ke Kaiserbagh ka safed mandap', 22),
+    ('lakhi', 'Lakhi Darwaza, Kaiserbagh', H.lakhi, 199, 180, 'road', 'Kaiserbagh ke mahalon ka darwaza, kehte hain ek lakh mein bana', 3),
+    ('sikandarbagh', 'Sikandar Bagh', H.sikandar, 2236, -338, -2.2, 'Nawab Wajid Ali Shah ka bagh, 1857 ki ladaai ka gawah', 10),
+    ('martiniere', 'La Martiniere College', H.martiniere, 2925, 1325, -.55, '1845 mein bana, Claude Martin ki vasiyat se', 40),
+    ('dilkusha', 'Dilkusha Kothi', H.dilkusha, 3610, 2085, .6, 'Nawabon ki shikargah, 1857 mein khandahar bani', 20),
+    ('kgmu', 'King George Medical University', H.kgmu, -1392, -1452, .385, '1911 mein bana, Lucknow ka mashhoor medical college', 22),
 ]
 DROP = []
 
