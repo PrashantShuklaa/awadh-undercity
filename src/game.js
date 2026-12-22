@@ -3658,11 +3658,11 @@ function hlClock(o){HAL.n=o.n;HAL.t0=performance.now()-o.e;HAL.tt=o.e/1000;HAL.p
 async function hlJoin(){HAL.on=1;HAL.rs=0;const fresh=()=>{HAL.n=(HAL.n||Math.random()*8|0)+1;HAL.tt=0;HAL.pl=HLA[HAL.n%HLA.length]};
   if(MP.on&&MP.hall){const w=new Promise(r=>{HAL.rd=r;setTimeout(()=>r(null),2500)});mpSend({t:'again'});const o=await w;HAL.rd=null;if(o){if(o.e>5e3)HAL.rs=YB.me&&HAL.ln===o.n?YB.me.rs:0;hlClock(o);return}}
   mpLeave(1);
-  try{for(let k=0;k<2;k++){const c=new AbortController(),t=setTimeout(()=>c.abort(),3500),last=!k&&HAL.id&&Date.now()-HAL.at<55e3?HAL.id:'';let h;try{const r=await fetch(hlUrl()+'/q?last='+last,{signal:c.signal});if(!r.ok)throw 0;h=(await r.json()).h}finally{clearTimeout(t)}
-    if(await hlOpen(h))return}}catch(e){}
+  try{for(let k=0;k<2;k++){const c=new AbortController(),t=setTimeout(()=>c.abort(),3500),last=!k&&HAL.id&&Date.now()-HAL.at<55e3?HAL.id:'';let h,tk;try{const r=await fetch(hlUrl()+'/q?last='+last,{signal:c.signal});if(!r.ok)throw 0;({h,k:tk}=await r.json())}finally{clearTimeout(t)}
+    if(await hlOpen(h,tk))return}}catch(e){}
   mpLeave(1);fresh();setTimeout(()=>HAL.on&&TN.on&&toast('Net nahi mila: computer yodha saath hain',false,2400),3200)}
-function hlOpen(h){return new Promise(res=>{let ws,done=0;const end=v=>{if(!done){done=1;clearTimeout(t);res(v)}},t=setTimeout(()=>{end(0);try{ws&&!MP.on&&ws.close()}catch(e){}},4000);
-  try{ws=new WebSocket(MP.URL.replace(/^http/,'ws')+'/h/'+h+'?u='+hlUid()+'&n='+encodeURIComponent(AV.n||'')+'&k='+RD+'&av='+encodeURIComponent(JSON.stringify(mpAv())))}catch(e){end(0);return}
+function hlOpen(h,tk){return new Promise(res=>{let ws,done=0;const end=v=>{if(!done){done=1;clearTimeout(t);res(v)}},t=setTimeout(()=>{end(0);try{ws&&!MP.on&&ws.close()}catch(e){}},4000);
+  try{ws=new WebSocket(MP.URL.replace(/^http/,'ws')+'/h/'+h+'?tk='+(tk||'')+'&u='+hlUid()+'&n='+encodeURIComponent(AV.n||'')+'&k='+RD+'&av='+encodeURIComponent(JSON.stringify(mpAv())))}catch(e){end(0);return}
   MP.ws=ws;MP.hall=1;ws.onmessage=e=>{if(MP.ws!==ws)return;let o;try{o=JSON.parse(e.data)}catch(_){return}if(o.t==='full'){end(0);return}hlMsg(o);if(o.t==='hi'){HAL.id=h;HAL.at=Date.now();trk('hall');end(1)}};
   ws.onerror=()=>{};ws.onclose=()=>{end(0);if(MP.ws!==ws)return;const tt=hlT(),was=MP.on;MP.ws=null;MP.on=0;mpDrop();HAL.tt=tt;if(was&&HAL.on&&TN.on&&G.mode==='play'){hlSay('Net gaya, ladai jaari hai');hlAgain(1)}}})}
 /* the line dropped in the middle: the fight goes on here, and the same seat is asked for again */
