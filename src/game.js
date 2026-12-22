@@ -2802,8 +2802,8 @@ setTimeout(()=>{avBtn();$('avb').addEventListener('click',()=>{audioOn();sfx('me
 
 /* ---- Doston ke saath: rooms of 2-4 riders. A room is a 4-letter code on our Cloudflare worker; each rider sends where he is and what he is doing, the others draw him */
 const HAL={on:0,want:0,tt:0,t0:0,n:0,pl:0,ex:[],fd:[]}; /* the public night, see "Sabke saath" */
-const MP={on:0,hall:0,ws:null,id:0,host:0,code:'',peers:new Map(),st:'',tx:0,go:null,want:null,URL:window.MP_URL||'wss://awadh-rooms.rickycreation97.workers.dev'};
-const MPA='ABCDEFGHJKMNPQRSTUVWXYZ23456789',MPLINK='https://sssricky97.github.io/awadh-undercity/';
+const MP={on:0,hall:0,ws:null,id:0,host:0,code:'',peers:new Map(),st:'',tx:0,go:null,want:null,URL:window.MP_URL||(location.hostname==='prashantshuklaa.github.io'?'wss://awadh-rooms.awadh-yodhas.workers.dev':'wss://awadh-rooms.rickycreation97.workers.dev')};
+const MPA='ABCDEFGHJKMNPQRSTUVWXYZ23456789',MPLINK=/\.github\.io$/.test(location.hostname)?location.origin+location.pathname.replace(/index\.html$/,''):'https://sssricky97.github.io/awadh-undercity/';
 function mpCode(){let s='';for(let i=0;i<4;i++)s+=MPA[Math.random()*MPA.length|0];return s}
 function mpAv(){return{tp:AV.tp,pt:AV.pt,ht:AV.ht,gl:AV.gl,gm:AV.gm}}
 function mpSay(t){const e=$('mpst');if(e)e.textContent=t}
