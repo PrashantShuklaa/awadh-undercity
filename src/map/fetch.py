@@ -46,8 +46,12 @@ def layer_of(tags, kind):
         out.append('roads')
     if kind == 'line' and tags.get('waterway') in ('river', 'canal'):
         out.append('water')
-    if kind == 'area' and tags.get('natural') == 'water' and 'name' in tags:
+    if kind == 'area' and tags.get('natural') == 'water' and ('name' in tags or tags.get('water') == 'river'):
+        out.append('water')   # named lakes and ponds, and the river's water area (usually unnamed)
+    if kind == 'area' and tags.get('waterway') == 'riverbank':
         out.append('water')
+    if 'riverfront' in tags.get('name', '').lower() and kind in ('area', 'line'):
+        out.append('water')   # Gomti RiverFront Park and riverfront roads
     if kind == 'line' and tags.get('railway') == 'rail':
         out.append('rail')
     return out
@@ -71,7 +75,7 @@ def main():
     s, w, n, e = box_ll()
     inside = lambda lon, lat: w <= lon <= e and s <= lat <= n
     layers = {k: [] for k in ('places', 'bounds', 'roads', 'water', 'rail')}
-    keys = osmium.filter.KeyFilter('place', 'boundary', 'highway', 'waterway', 'natural', 'railway', 'name')
+    keys = osmium.filter.KeyFilter('place', 'boundary', 'highway', 'waterway', 'natural', 'railway', 'name', 'water')
     t0 = time.time()
     fp = osmium.FileProcessor(PBF).with_locations().with_areas().with_filter(keys)
     for o in fp:
