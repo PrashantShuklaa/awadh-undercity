@@ -267,3 +267,44 @@ open('/home/claude/game/game.js','w').write(s)
 s=open('/home/claude/game/game.js').read()
 r("for(const[x,z,h,l,w]of C.arch)for(","for(const[x,z,h,l,w]of C.arch.filter(a=>!(rBox(a[0],a[1])&&Math.abs((a[0]+1760)*.808+(a[1]+2166)*.589)<14)))for(")
 open('/home/claude/game/game.js','w').write(s)
+# ---------- landmark floors: several models can share a spot (gates, hall, mosque), so all their maps are read, not only the first one loaded
+s=open('/home/claude/game/game.js').read()
+i=s.index("function lmHas(x,z){"); j=s.index("const qyChB=")
+s=s[:i]+"""const lmIx=(G_,x,z)=>{const i=Math.floor((x-G_.a)/G_.S),j=Math.floor((z-G_.b)/G_.S);return i>=0&&j>=0&&i<G_.w&&j<G_.h?j*G_.w+i:-1};
+function lmHas(x,z){for(const G_ of LMG){const q=lmIx(G_,x,z);if(q>=0&&G_.NR[q]===1)return true}return false}
+function lmGround(x,z,y){let best=0;for(const G_ of LMG){const q=lmIx(G_,x,z);if(q<0)continue;for(let e=0;e<3;e++){const f=G_.F[q*3+e];if(f>-90&&f<=y+1.65&&f>best)best=f}}return best}
+function lmWall(x,z,y){for(const G_ of LMG){const q=lmIx(G_,x,z);if(q<0)continue;for(let e=0;e<3;e++){const l=G_.Wl[q*6+e*2],u=G_.Wl[q*6+e*2+1];if(l>-90&&l<y+1.5&&u>y+1.65)return true}}return false}
+"""+s[j:]
+# the narrow sett road in front of Kudiya Ghat
+r("function iLamps(){rTrees();","""const KCL=[[-1887,-2181],[-1902.5,-2138],[-1916.5,-2100]],KL1=Math.hypot(15.5,43),KW=(t,o)=>{const k=t<KL1?0:1,a=KCL[k],b=KCL[k+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/L,uz=(b[1]-a[1])/L,d=t-(k?KL1:0);return[a[0]+ux*d+uz*o,a[1]+uz*d-ux*o]},kUV=(x,z)=>{let R=[0,99];for(let k=0;k<2;k++){const a=KCL[k],b=KCL[k+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/L,uz=(b[1]-a[1])/L,d=(x-a[0])*ux+(z-a[1])*uz,e=clamp(d,k?0:-9,k?L+9:L),px=a[0]+ux*e,pz=a[1]+uz*e,D=Math.hypot(x-px,z-pz);if(D<Math.abs(R[1]))R=[e+(k?KL1:0),((x-px)*uz-(z-pz)*ux<0?-1:1)*D]}return R};
+const kIn=(x,z,w)=>{if(x<-1945||x>-1865||z<-2195||z>-2085)return false;const[t,o]=kUV(x,z);return Math.abs(o)<w&&t>4&&t<79};
+function kLamps(){for(const[t,s]of[[10,1],[24,-1],[31,1],[44,-1],[48,1],[64,-1],[68,1]]){const[x,z]=KW(t,s*5.3),k=tij(x,z).join(',');(XT[k]||(XT[k]=[])).push([3,x,z,1,s>0?2.79:-.35])}}
+function iLamps(){rTrees();kLamps();""")
+r("||l===25&&rvMed(x,z);","||l===25&&rvMed(x,z)||(l===23||l===22||l===25)&&kIn(x,z,12);")
+r("return!(l===25?(x,z)=>hMed(x,z)||rvMed(x,z):iWide)(","return!(l===25?(x,z)=>hMed(x,z)||rvMed(x,z)||kIn(x,z,12):(x,z)=>iWide(x,z)||kIn(x,z,12))(")
+r("||iWide((ax+bx)/2,(az+bz)/2)||kind===2&&","||iWide((ax+bx)/2,(az+bz)/2)||kIn((ax+bx)/2,(az+bz)/2,12)||kind===2&&")
+r("t.t=t.t.filter(q=>!(q[0]<2&&iClr(q[1],q[2])||","t.t=t.t.filter(q=>!(kIn(q[1],q[2],q[0]<2?14.5:9)||q[0]<2&&iClr(q[1],q[2])||")
+r("const put=(u,v)=>{const[x,z]=HsW(u,v);if(","const put=(u,v)=>{const[x,z]=HsW(u,v);if(kIn(x,z,15)||")
+r("if(!clearOf(null,x,z,3.2)||HOLE0r(x,z))return;","if(!clearOf(null,x,z,3.2)||HOLE0r(x,z)||kIn(x,z,15))return;")
+r("if(id===318)w=13;","if(id===318)w=13;if(id===398||id===399)w=4;")
+r("function graph(){C.E=C.edges.map(([c,o,w,n,a,b,p,x],id)=>{const s=[0];","function graph(){C.E=C.edges.map(([c,o,w,n,a,b,p,x],id)=>{if(id===398||id===399)p=id===398?[-1902,-2139,-1900.6,-2135.5,-1911.6,-2106,-1914,-2100]:[-1920,-2103,-1916.6,-2106.5,-1905.3,-2136.6,-1902,-2139];const s=[0];")
+r("function ground(x,z,yb){","function ground(x,z,yb){if(x>-1945&&x<-1865&&z>-2195&&z<-2085){const[t,o]=kUV(x,z);if(t>6.5&&t<76.5&&Math.abs(o)>4.5&&Math.abs(o)<8.6)return .16}")
+r("&&zc>8.&&zc<90.){L=32.","&&zc>8.&&zc<95.){L=32.")
+r("F=f=>f===2?(u,v)=>[u,v]:f?ImW:HsW,","F=f=>f===3?KW:f===2?(u,v)=>[u,v]:f?ImW:HsW,")
+r("[-1470,-1400,-2030,-1925,0,2,.1]],","[-1470,-1400,-2030,-1925,0,2,.1],[9,75,5,8.3,0,3,.16],[9,75,-8.3,-5,0,3,.16]],")
+r("12,12,12,13,13,14,15][i%24]","12,12,12,13,13,14,15,16,16,16,17][i%28]")
+r("(a[5]===1||(a[5]===2?","(a[5]===1||a[5]===3||(a[5]===2?")
+r("const[pu,pv]=p.f===2?[P.x,P.z]:","const[pu,pv]=p.f===3?U3:p.f===2?[P.x,P.z]:")
+r("U1=ImU(P.x,P.z),bs=","U1=ImU(P.x,P.z),U3=kUV(P.x,P.z),bs=")
+r("const N=coarse?120:270;for(","const N=coarse?132:300;for(")
+# snack carts at the corner and on the way
+r("for(const[x,z,h,k]of[[-1783,-2141,-.4,1],","{const K=(t,o,k)=>{const[x,z]=KW(t,o),[a,b]=KW(t,0),h=Math.atan2(a-x,b-z)-Math.PI/2;ST.push({x,z,h:h+HL.kr,k,c:CART[k%6],hw:.5,hl:1,ok:true,y:.16});HL.S.push([t,o,o>0?1:-1,3])};K(69,7.6,1);K(44.5,7.5,5);K(30,-7.5,1);K(48,-7.5,4);K(72,-7.4,7)}\n  for(const[x,z,h,k]of[[-1783,-2141,-.4,1],")
+r("const HL={P:null,","const HL={kr:Math.PI,P:null,")
+r("p.f=s[3]|0;p.y=p.f?.12:.03;","p.f=s[3]|0;p.y=p.f===3?.16:p.f?.12:.03;")
+r("Object.assign(window.LR,{ImW,","Object.assign(window.LR,{KW,kUV,ImW,")
+open('/home/claude/game/game.js','w').write(s)
+# on stairs of the landmarks the bike follows the slope with both wheels instead of sinking into the treads
+s=open('/home/claude/game/game.js').read()
+r("if(!jumpStep(dt,gy,sp)){trickSettle(dt);gy-=gaddha(dt,sp);const dy=gy-P.y;","if(!jumpStep(dt,gy,sp)){trickSettle(dt);gy-=gaddha(dt,sp);let lp=0,lz=0;if(LMG.length&&!P.fl&&lmHas(P.x,P.z)){const s=Math.sin(P.h)*.62,c=Math.cos(P.h)*.62,a=ground(P.x+s,P.z+c,P.y),b=ground(P.x-s,P.z-c,P.y);if(Math.abs(a-gy)<.85&&Math.abs(b-gy)<.85&&a>-1&&b>-1){lp=Math.atan2(a-b,1.24);if(Math.abs(a-b)>.1){gy=Math.max(gy-.05,(a+b)/2+.03);lz=1}}}P.lp=damp(P.lp||0,lp,13,dt);if(lz&&P.y<gy-.1&&gy-P.y<1.7)P.y=Math.max(P.y,Math.min(gy-.1,P.y+5*dt));const dy=gy-P.y;")
+r("P.vy=0}}}P.ap=J.ap;","P.vy=0}}}else P.lp=0;P.ap=J.ap+(P.lp||0);")
+open('/home/claude/game/game.js','w').write(s)

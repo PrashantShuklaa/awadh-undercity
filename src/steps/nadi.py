@@ -224,19 +224,71 @@ def nadi(m):
     for x in range(-18,24,6): m.box(x,0,4.2,.5,12,.4,cc,0,ST)
     m.box(34,0,0,16,14,7.2,'#c77a5c',0,BR); m.box(34,0,7.2,16.6,14.6,.4,cc,0,ST); m.pop()
     c,s=18/49.4,-46/49.4; q=[(-1988+u*c-v*s,-2229+u*s+v*c) for u,v in ((-28,-7),(43,-7),(43,7),(-28,7))]; sol(q,12)
-    # ---- road from the tiraha to Rumi: tin kiosks with hanging packets, green sheet fence, parked push carts ----
-    a0,b0=(-1887,-2181),(-1902,-2139); u=((b0[0]-a0[0])/44.6,(b0[1]-a0[1])/44.6); nn=(.942,.336); ang=math.atan2(-u[1],u[0])
-    for i,(t,w) in enumerate(((13,3.4),(18.5,3.8),(24.5,3.2),(30,3.6))):
-        x,z=a0[0]+u[0]*t+nn[0]*8.6,a0[1]+u[1]*t+nn[1]*8.6; PW(x,z,math.atan2(-u[1],u[0])+math.pi)   # -y must face the road (west)
-        k=m.X@np.array([0,-1,0,0]); f=1 if (k[0]*nn[0]-k[1]*nn[1])<0 else -1
-        m.push((0,0,0),0 if f>0 else math.pi); m.box(0,.3,.35,w,2.2,2.2,['#3f7f8a','#8d9a9c','#a34a34','#5b7f4a'][i],0,RF); m.box(0,-.82,1.15,w*.86,.06,1.2,'#2b2622',0,WD); m.box(0,-1.05,1.05,w*.95,.5,.08,'#7a5a3a',0,WD); m.box(0,-1.2,2.6,w+.5,1.7,.07,['#e6dccb','#d2452f','#2f77b5','#e0ad2c'][i],0,WH); m.box(0,.3,0,w-.3,1.9,.35,'#6b6257',0,ST)
-        for j in range(9):
-            for e in range(5): m.box(-w*.42+j*w*.105,-1.12,2.32-e*.23,.17,.05,.2,['#e23b30','#f6c51d','#2f8fe0','#38b257','#ee7a1f','#8a55d6'][(j*2+e)%6],.4,WH)
-        for j in range(8): m.lathe(-w*.4+j*w*.115,-1.05,1.13,[(.07,0),(.09,.16),(.05,.22),(.001,.24)],['#e23b30','#f6c51d','#38b257'][j%3],6,.4,WH)
-        solm(m,-w/2,w/2,-1.2,1.4,2.4); m.pop(); m.pop()
-    for t in range(4,42,3):
-        x,z=a0[0]+u[0]*(t+1.5)+nn[0]*11.4,a0[1]+u[1]*(t+1.5)+nn[1]*11.4; PW(x,z,ang); m.box(0,0,0,3.02,.08,2.3,'#3c8f74',0,RF); m.box(-1.5,0,0,.1,.14,2.5,'#2f6f5b',0,WD); m.pop()
-    sol([(a0[0]+u[0]*t+nn[0]*o,a0[1]+u[1]*t+nn[1]*o) for t,o in ((4,11.1),(43,11.1),(43,11.7),(4,11.7))],2.3)
+    # ---- narrow sett road in front of Kudiya Ghat: footpaths with red kerbs, a row of small shops, paan shop on the corner ----
+    KC=[(-1887,-2181),(-1902.5,-2138),(-1916.5,-2100)]; L1=math.dist(KC[0],KC[1])
+    def KW(t,o):   # t along from the tiraha toward Husainabad road, o to the east
+        a,b,t0=(KC[0],KC[1],0) if t<L1 else (KC[1],KC[2],L1); L=math.dist(a,b); ux,uz=(b[0]-a[0])/L,(b[1]-a[1])/L; return a[0]+ux*(t-t0)-uz*o*-1,a[1]+uz*(t-t0)+ux*o*-1
+    def kang(t): a,b=(KC[0],KC[1]) if t<L1 else (KC[1],KC[2]); return math.atan2(-(b[1]-a[1]),b[0]-a[0])
+    # sheet of setts over the old wider surface, then the raised footpaths
+    T0,T1=6.5,76.5; ts=[T0+i*(T1-T0)/28 for i in range(29)]
+    def strip(o0,o1,z,col,lay,t0=0,t1=28):
+        for i in range(t0,t1):
+            q=[P(*KW(ts[i],o0)),P(*KW(ts[i+1],o0)),P(*KW(ts[i+1],o1)),P(*KW(ts[i],o1))]; A=sum(q[k][0]*q[(k+1)%4][1]-q[(k+1)%4][0]*q[k][1] for k in range(4)); m.add([(x,y,z) for x,y in q],[(0,1,2,3) if A>0 else (3,2,1,0)],col,0,lay)
+    strip(-4.7,4.7,.024,'#ffffff',21)
+    for s in (-1,1):
+        strip(s*4.6,s*8.6,.15,'#e6c4ac',PV)
+        for i in range(56):
+            t=T0+(i+.5)*(T1-T0)/56
+            for o,h in ((4.55,.2),(8.6,.17)): PW(*KW(t,s*o),kang(t)); m.box(0,0,-.05,(T1-T0)/56+.03,.3,h+.03,'#a8463a' if i%2 or o>5 else '#c9604c',0,ST); m.pop()
+        for t in (T0,T1): PW(*KW(t,s*6.6),kang(t)); m.box(0,0,-.05,.3,4.2,.22,'#a8463a',0,ST); m.pop()
+    def shop(t,s,w,col,awn,name,kind,d=2.4,h=2.5):
+        o=s*(8.9+d/2); PW(*KW(t,o),kang(t)+(0 if s>0 else math.pi))   # model -y is the west side when walking south... settle by test below
+        v=m.X@np.array([0,-1,0,0]); c,p=KW(t,o),KW(t,0); 
+        if v[0]*(p[0]-c[0])-v[1]*(p[1]-c[1])<0: m.push((0,0,0),math.pi)
+        else: m.push((0,0,0),0)
+        m.box(0,.05,0,w,d,.3,'#7a7168',0,ST); m.box(0,d/2-.06,.3,w,.12,h-.3,col,0,RF)
+        for x in (-w/2+.05,w/2-.05): m.box(x,.1,.3,.1,d-.2,h-.3,col,0,RF)
+        m.box(0,0,h,w+.25,d+.2,.1,'#8b9196',0,RF); m.box(0,-d/2+.12,.3,w-.1,.35,.75,col,0,RF); m.box(0,-d/2+.05,1.05,w,.6,.07,'#8a5e35',0,WD)
+        m.add([(-w/2-.1,-d/2,h-.02),(w/2+.1,-d/2,h-.02),(w/2+.1,-d/2-1.15,h-.42),(-w/2-.1,-d/2-1.15,h-.42)],[(0,1,2,3),(3,2,1,0)],awn,0,WH)
+        n=round(w/.3)
+        for i in range(n): m.box(-w/2-.1+(i+.5)*(w+.2)/n,-d/2-1.15,h-.62,(w+.2)/n,.02,.2,awn if i%2 else '#f6efe0',0,WH)
+        for x in (-w/2,w/2): m.tube((x,-d/2-1.1,0),(x,-d/2-1.1,h-.42),.03,'#6b6f73',5,.2,WH)
+        m.box(0,-d/2-.02,h+.1,w+.1,.1,.72,{'pan':'#0f7a45','chai':'#b3201d','gen':'#1f4f8f','juice':'#d9731c','ph':'#7a2f6b'}.get(kind,'#1f4f8f'),.1,WH); dtext(m,name,0,h+.45,min(.46,w*.17),'#fff3cf',-d/2-.09)
+        C5=['#e23b30','#f6c51d','#2f8fe0','#38b257','#ee7a1f','#8a55d6']
+        if kind in('pan','gen'):
+            for x in [(-w/2+.18+i*(w-.36)/(11 if kind=='pan' else 7)) for i in range(12 if kind=='pan' else 8)]:
+                for e in range(7): m.box(x,-d/2-.12,h-.2-e*.135,.1,.03,.12,C5[(int(x*7)+(e//7)*2)%6],.45,WH)
+            for i in range(9): m.lathe(-w*.42+i*w*.105,-d/2+.22,1.12,[(.07,0),(.08,.17),(.06,.2),(.065,.25),(.001,.26)],C5[(i*2)%6],7,.5,WH)
+        if kind=='pan':   # red cloth, brass pots, a tray of green leaves
+            m.box(0,-d/2-.02,1.12,1.3,.42,.03,'#c4221c',0,PL); 
+            for i in range(10): a=i*.63; m.lathe(-.2+.16*math.cos(a),-d/2-.02+.1*math.sin(a),1.15+.008*i,[(.001,0),(.1,.01),(.001,.02)],'#3f9a35',6,.2,GR)
+            for x in (.2,.36,.52): m.lathe(x,-d/2-.02,1.15,[(.06,0),(.08,.07),(.05,.12),(.06,.14),(.001,.14)],'#d9a441',8,.6,WH)
+            m.box(w*.3,d*.1,1.6,.7,.5,.9,'#d8dee2',.3,WH)
+        if kind=='chai': m.lathe(-.4,-d/2+.05,1.12,[(.2,0),(.26,.1),(.24,.26),(.1,.32),(.03,.36),(.001,.4)],'#c9ccd0',12,.6,WH); m.box(.4,-d/2+.05,1.12,.6,.4,.3,'#e9e2d0',.3,WH)
+        if kind=='juice':
+            for i in range(14): m.lathe(-w*.4+(i%7)*w*.13,-d/2-.1+(i//7)*.2,1.12,[(.001,0),(.08,.04),(.09,.09),(.001,.17)],['#ee7a1f','#e23b30','#f6c51d'][i%3],7,.3,WH)
+        if kind=='ph':
+            for i in range(16): x=-w*.42+(i%8)*w*.12; m.tube((x,-d/2-.1,h-.3),(x,-d/2-.1,h-1.0-.1*(i%2)),.05,['#f08a1c','#f6c51d','#ffffff','#d9402c'][i%4],6,.1,WH)
+        solm(m,-w/2,w/2,-d/2-.15,d/2,2.6); m.pop(); m.pop()
+    E1=[(12,3.2,'#3f7f8a','#d2452f','चाय नाश्ता','chai'),(17,3.6,'#8d9a9c','#2f77b5','जनरल स्टोर','gen'),(22,3.0,'#a34a34','#e0ad2c','जूस कॉर्नर','juice'),(27.5,3.8,'#5b7f4a','#d2452f','समोसा चाट','chai'),(33,3.2,'#7d6a52','#2f8f5b','फूल माला','ph'),(38.5,3.4,'#4c6f8f','#d9731c','किराना','gen'),(51,3.4,'#8a5a3c','#2f77b5','चश्मा घर','gen'),(56.5,3.2,'#6a8a7a','#d2452f','चाय नाश्ता','chai'),(62,3.4,'#a07a3a','#2f8f5b','बिरयानी','chai')]
+    for t,w,c,a,n_,k in E1: shop(t,1,w,c,a,n_,k)
+    shop(73,1,4.2,'#2f6f5b','#c4221c','पान भंडार','pan',2.8,2.7)          # the corner shop
+    for t,w,c,a,n_,k in ((14,3.2,'#8d9a9c','#e0ad2c','फूल माला','ph'),(19.5,3.4,'#a34a34','#2f77b5','किराना','gen'),(60,3.4,'#4c6f8f','#d2452f','जूस कॉर्नर','juice'),(66,3.2,'#7d6a52','#2f8f5b','चाय नाश्ता','chai')): shop(t,-1,w,c,a,n_,k)
+    # green sheet fence behind the shops, iron railing on the tree side
+    for i in range(18):
+        t=8+i*3.05
+        if 42<t<47: continue
+        PW(*KW(t+1.5,12.4),kang(t+1.5)); m.box(0,0,0,3.07,.08,2.4,'#3c8f74',0,RF); m.box(-1.5,0,0,.1,.14,2.6,'#2f6f5b',0,WD); solm(m,-1.5,1.5,-.2,.2,2.4); m.pop()
+    for i in range(14):
+        t=23.5+i*2.4
+        if not free(*KW(t+1.2,-9.0),1.5): continue
+        PW(*KW(t+1.2,-9.0),kang(t+1.2)); m.box(-1.2,0,.1,.09,.09,1.35,IRN,.3,WH)
+        for z in (.45,1.25): m.box(0,0,z,2.4,.05,.05,IRN,.3,WH)
+        for k in range(8): m.box(-1.05+k*.3,0,.2,.03,.03,1.1,IRN,.3,WH)
+        solm(m,-1.2,1.2,-.12,.12,1.4); m.pop()
+    # two light barriers in the middle, lamps on both kerbs come from the game
+    PW(*KW(36,0),kang(36)); zigzag(m,3.0); solm(m,0,3,-.15,.15,1.3); m.pop()
+    PW(*KW(58,0),kang(58)); stand(m); solm(m,-1.2,1.2,-.3,.3,1.3); m.pop()
     # ---- small orange temple under the tree on the way to Rumi ----
     HU=lambda u_,v_:(-1771-u_*.892+v_*.4519,-2014-u_*.4519-v_*.892); hd=math.atan2(.4519*-1,.892)   # model angle of the road toward Rumi
     PW(*HU(124,24.4),hd); og,oy='#f0761c','#f8b24a'     # x toward Rumi, -y to the road
