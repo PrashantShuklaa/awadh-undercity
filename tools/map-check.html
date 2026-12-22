@@ -96,7 +96,7 @@ Promise.all(['../data/areas.json','../data/roads.json','../data/city.json','../d
     L.marker(pk.getBounds().getCenter(),{icon:L.divIcon({className:'lbl',html:esc(k.n),iconSize:null}),interactive:false}).addTo(layers.water);index.push({n:k.n,go:()=>{map.fitBounds(pk.getBounds());pk.openPopup()}})}
   for(const r of C.river)L.polygon(ring(r),{color:'#0b1020',weight:2,dashArray:'5 4',fill:false}).bindPopup('<b>River in the game now</b> (Ricky\'s city.json). Compare with the blue real water.').addTo(layers.gameriver);
   const gf=C.names.indexOf('Gomti Riverfront');
-  for(const e of C.edges)if(e[3]===gf&&gf>0)L.polyline(ring(e[6]),{color:'#b01468',weight:4}).bindPopup('<b>"Gomti Riverfront" road in the game</b><br>Not the real riverfront: the real Gomti RiverFront Park is about 2.5 km east (green). To fix in #13.').addTo(layers.gameriver);
+  for(const e of C.edges)if(e[3]===gf&&gf>0)L.polyline(ring(e[6]),{color:'#b01468',weight:4}).bindPopup('<b>"Gomti Riverfront" road in the game</b><br>Part of the real riverfront: the Gomti riverfront runs about 8 km along both banks. The green park is one piece of it.').addTo(layers.gameriver);
   // frame
   const [x0,z0,x1,z1]=A.box,[c0,d0,c1,d1]=R.core;
   L.rectangle([ll(x0,z1),ll(x1,z0)],{color:'#1c1418',weight:2,fill:false,dashArray:'8 6',interactive:false}).addTo(layers.frame);
