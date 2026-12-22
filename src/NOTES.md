@@ -242,3 +242,8 @@ Draw with LR.show() (film look = CIN, switch in Feel panel, turns itself off on 
 - Dec 22: no police radio voice/text in the chase; battle shows only "Round N" banners (HUD says Round x/6); win banner "Fateh mubarak! / Qayamat tal gayi" (step quiet.py). Stats dashboard got a Multiplayer card (src/stats/worker.js).
 
 - Dec 22 (later): Paul race 3 fairer + ladder counted (ak_s1-3/ak_w1-3); races cut to ~1.3 km ("ki taraf" in names); Sikke (coins.js): kills 10/40, win 100, Apna Rider items locked with prices; end card: like button and "Doston ke saath khelo".
+
+## 22 Dec 2026 — Rumi Darwaza 3D, film fixes, brick blasts
+- Rumi rebuilt in 3D (imp2/rumi3d.py + rumi_parts.py): depth-mapped front from the photo, real cut windows in wings, back gate with three arches, arcade and half-octagon pavilion, momo balustrades, 3D minarets, 3D chhatri, buds instead of flat photo spikes.
+- Film: music starts 11.5 s in (QYSK); perch raycasts hit a small top-only copy (qyTop) — no 7 s freeze; wait for tiles max 2.5 s; camera kept out of the chhatri.
+- Breaking buildings / Rumi: flying bricks (instanced), fireball flash, smoke (brkBlast/brkDraw in chh.py).
