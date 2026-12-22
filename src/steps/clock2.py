@@ -2,7 +2,7 @@ import sys; sys.argv=[sys.argv[0]]
 exec(open('/home/claude/bl/landmarks.py').read().split("if __name__=='__main__':")[0])
 # Husainabad Ghanta Ghar (1881, 67 m) and the ground round it: paved square, brick-edged grass terraces, palms, lamps,
 # Husainabad Talab with its ghats, the Picture Gallery (baradari) and Satkhanda
-BRK='#ffd2b8'; BRD='#ffc8aa'; WS='#f1e9da'; DK='#231b18'; CU='#c07a42'; CUD='#a8652f'; STN='#d9cdb6'
+BRK='#ffdcc4'; BRD='#ffd2b6'; WS='#f1e9da'; DK='#231b18'; CU='#c07a42'; CUD='#a8652f'; STN='#d9cdb6'
 def faces(m,fn):
     for k in range(4): m.push((0,0,0),k*math.pi/2); fn(m); m.pop()
 def prism(m,z0,z1,w0,w1,col,lay,top=False):
@@ -140,21 +140,23 @@ def clock(m):
     # ---------- Husainabad Talab: a stepped tank with ghats, railing, Picture Gallery on its far side, Satkhanda at its corner ----------
     TX,TY,TW,TD=0,S/2+40,46,40
     m.push((TX,TY,0))
-    m.box(0,0,0,TW+1.2,TD+1.2,1.6,'#cdbfa6',0,ST)
+    for (cx_,cy_,w_,d_) in ((0,TD/2,TW+1.2,1.2),(0,-TD/2,TW+1.2,1.2),(TW/2,0,1.2,TD),(-TW/2,0,1.2,TD)): m.box(cx_,cy_,0,w_,d_,1.6,'#cdbfa6',0,ST)
+    m.box(0,0,0,TW,TD,.3,'#8a7a62',0,ST)
     for i in range(5):
-        a,b=TW/2-i*1.3,TD/2-i*1.3; m.box(0,0,1.6-.26*(i+1),2*a,2*b,.27,'#d6c8ae',0,ST)
-    m.box(0,0,.28,TW-12,TD-12,.08,'#3f6f73',.85,31)
+        a,b=TW/2-i*1.3,TD/2-i*1.3; z_=1.6-.26*(i+1)
+        for (cx_,cy_,w_,d_) in ((0,b-.65,2*a,1.3),(0,-b+.65,2*a,1.3),(a-.65,0,1.3,2*b-2.6),(-a+.65,0,1.3,2*b-2.6)): m.box(cx_,cy_,z_,w_,d_,.27,'#d6c8ae',0,ST)
+    m.box(0,0,.3,TW-12,TD-12,.06,'#2f6e78',.9,WH)
     for (a,b,c,d) in ((-TW/2-.3,-TD/2-.3,TW/2+.3,-TD/2-.3),(TW/2+.3,-TD/2-.3,TW/2+.3,TD/2+.3),(TW/2+.3,TD/2+.3,-TW/2-.3,TD/2+.3),(-TW/2-.3,TD/2+.3,-TW/2-.3,-TD/2-.3)):
         L=math.dist((a,b),(c,d)); n=int(L/2.2)
         for i in range(n+1): t=i/n; m.box(a+(c-a)*t,b+(d-b)*t,1.6,.3,.3,1.1,STN,0,ST)
         m.push((a,b,2.6),math.atan2(d-b,c-a)); m.box(L/2,0,0,L,.18,.12,'#2c2c2c',.3,WH); m.box(L/2,0,-.5,L,.08,.06,'#2c2c2c',.3,WH); m.pop()
     m.pop()
     # Picture Gallery (baradari): two storeys of cusped arches, cream with white trim, parapet
-    m.push((0,TY+TD/2+12,0))
-    m.box(0,0,0,40,16,1.2,STN,0,ST)
-    block(m,rect(36,12),1.2,[(5.2,.7,.82,'cusp',0),(4.6,.62,.8,'cusp',.6)],'#efdcb2',PL,bw=3.0,trim='#fff6e6',back='#3a2c22',par='m')
+    m.push((0,TY+TD/2+15,0))
+    m.box(0,0,0,52,20,1.2,STN,0,ST)
+    block(m,rect(48,16),1.2,[(6.2,.72,.84,'cusp',0),(5.4,.64,.82,'cusp',.6)],'#f0d49a',PL,bw=3.2,trim='#fff6e6',back='#3a2c22',par='m')
     for sx in (-1,1):
-        for sy in (-1,1): chhatri(m,sx*17,sy*5,11.0,1.3,'#efdcb2',PL)
+        for sy in (-1,1): chhatri(m,sx*23,sy*7,12.8,1.6,'#f0d49a',PL)
     m.pop()
     # Satkhanda: unfinished octagonal tower of four diminishing storeys
     m.push((TX-TW/2-14,TY-TD/2+2,0))
