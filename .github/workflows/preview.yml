@@ -30,14 +30,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          git fetch -q origin '+refs/pull/*/head:refs/remotes/pull/*'
           site=$(mktemp -d)
           touch "$site/.nojekyll"
           printf 'User-agent: *\nDisallow: /\n' > "$site/robots.txt"
           list=""
           for row in $(gh pr list --state open --limit 50 --json number,headRefOid --jq '.[]|"\(.number):\(.headRefOid)"'); do
             n=${row%%:*}; sha=${row#*:}
-            git fetch -q origin "$sha" || true
+            git fetch -q --depth=1 origin "$sha"
             mkdir -p "$site/pr-$n"
             git archive "$sha" | tar -x -C "$site/pr-$n"
             # test copies only: no source, no tooling, no analytics, not indexed
