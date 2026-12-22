@@ -22,6 +22,11 @@ S, E, N, W = 0, math.pi / 2, math.pi, -math.pi / 2     # headings: the side the 
 # id, name, recipe, x, z, heading ('road' = a gate standing across the nearest road), fact, metres kept clear in front
 SITES = [
     ('shahnajaf', 'Shah Najaf Imambara', H.shahnajaf, 1599, -590, S, 'Nawab Ghazi-ud-din Haidar ka maqbara, 1816–17 mein bana', 34),
+    ('satkhanda', 'Satkhanda', H.satkhanda, -2384, -2402, .35, 'Saat manzil ki meenar banni thi, sirf chaar manzil bani', 40),
+    ('gallery', 'Husainabad Picture Gallery', H.gallery, -2228.8, -2431.6, -.444, 'Awadh ke Nawabon ki purani tasveerein', 14),
+    ('jama', 'Jama Masjid, Husainabad', H.jama, -2871, -2199.7, E, 'Nawab Muhammad Ali Shah ne banwana shuru kiya', 30),
+    ('teele', 'Teele Wali Masjid', H.teele, -1512, -2034, E - .1, 'Mughal daur ki masjid, Gomti kinare ek teele par', 14),
+    ('akbari', 'Akbari Darwaza', H.akbari, -2254, -1012, 'road', 'Chowk ka purana darwaza', 3),
 ]
 DROP = []
 
