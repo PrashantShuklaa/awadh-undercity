@@ -12,6 +12,7 @@ Scripts that turn OpenStreetMap data into the game's map. Plan: `docs/lucknow-ma
 | `landmarks.py` | Builds `data/landmarks.json`: each game landmark (LMN in `src/game.js`) next to its real OSM position (`landmarks_real.json`). |
 | `names.json`, `names_check.py` | Invented names for shops, malls, memorials and game-only places, and a check that no real place in the box uses them. |
 | `tiles.py` | Builds the tiles outside Ricky's core (`data/o_*.json`, same format as `r_*.json`), the land with river holes (`data/land.json`) and `data/world.json` (grid, box, region list). Roads use the core's look: asphalt, footpaths with kerbs, lane dashes, dusty verges, roadside trees, the Gomti with walls; water is cut out under bridges. |
+| `sites.py`, `relocate.py` | Real outlines of the sites (cache) and where each venue attraction lands (`data/relocate.json`): best spot inside the site, clear of roads; the venue's other plots and streets are dropped. |
 | `fetch.py` | Downloads Geofabrik's India central-zone extract (contains Lucknow, ~350 MB) and cuts the layers for the box: places, ward and admin lines, main roads, water, railways. Output in `cache/` (not in git). |
 
 ## Facts
