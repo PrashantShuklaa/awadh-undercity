@@ -298,7 +298,7 @@ class Model:
         uq = float(min(4096, math.floor(32000 / max(1, np.abs(U).max()))))
         b = lambda a, t: base64.b64encode(np.asarray(a).astype(t).tobytes()).decode()
         n = len(P)
-        e = dict(n=n, t=len(I) // 3, q=q, uq=uq, x=round(x, 2), z=round(z, 2), h=round(h, 5), p=b(np.round(P * q), '<i2'), N=b(np.round(N * 127), 'i1'),
+        e = dict(n=n, t=len(I) // 3, q=q, uq=uq, x=round(x, 2), z=round(z, 2), h=round(h, 5), sol=[], p=b(np.round(P * q), '<i2'), N=b(np.round(N * 127), 'i1'),
                  u=b(np.round(U * uq), '<i2'), c=b(C, 'u1'), l=b(L, 'u1'), i=b(I, '<u4' if n > 65535 else '<u2'))
         with open(path, 'w') as f:
             json.dump(e, f, separators=(',', ':'))

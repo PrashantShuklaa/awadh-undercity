@@ -247,3 +247,7 @@ Draw with LR.show() (film look = CIN, switch in Feel panel, turns itself off on 
 - Rumi rebuilt in 3D (imp2/rumi3d.py + rumi_parts.py): depth-mapped front from the photo, real cut windows in wings, back gate with three arches, arcade and half-octagon pavilion, momo balustrades, 3D minarets, 3D chhatri, buds instead of flat photo spikes.
 - Film: music starts 11.5 s in (QYSK); perch raycasts hit a small top-only copy (qyTop) — no 7 s freeze; wait for tiles max 2.5 s; camera kept out of the chhatri.
 - Breaking buildings / Rumi: flying bricks (instanced), fireball flash, smoke (brkBlast/brkDraw in chh.py).
+
+## 22 Dec 2026 (develop) — landmark ground, Ghanta Ghar
+- Landmarks become ground and walls for the bike (lmMap/lmGround/lmWall in chh.py): steps and plinths up to 1.65 m can be ridden up, taller walls stop the bike.
+- Ghanta Ghar rebuilt (bl/clock2.py): tower from photos (balcony, lattice band, scalloped dials, belfry, gallery, copper domes), paved square, brick-edged grass terraces, palms, lamps, Husainabad Talab, Picture Gallery, Satkhanda; park trees cleared there (FCLR).
