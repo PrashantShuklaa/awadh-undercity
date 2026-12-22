@@ -12,7 +12,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   const b = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--no-sandbox'] }), p = await b.newPage(), errs = [];
   p.on('pageerror', e => errs.push(e.message));
   await p.setViewport({ width: 800, height: 360, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
-  await p.goto(URL_); await p.waitForFunction('window.LR && LR.ready === true', { timeout: 120000, polling: 500 });
+  await p.goto(URL_); await p.waitForFunction('window.LR && LR.ready === true && (!window.LDC || LDC.ms)', { timeout: 120000, polling: 500 });      // ready, and the loading card is gone
   await p.evaluate(() => LR.setTod('din')); await p.evaluate(() => LR.begin('free'));
   const cdp = await p.target().createCDPSession(); let bad = 0;
   for (const [name, x, z, h] of SPOTS) {
