@@ -104,5 +104,5 @@ Push the box east to Gomti Nagar (Ambedkar Park, the real Fun Mall, the riverfro
 - **Language:** stay with JavaScript + Three.js for the game and Python for the tools. Look at Rust/WebAssembly only if measurement says so (#20).
 - **Workflow:** work on the fork, one PR per step linked to its issue; a PR to Ricky's repo when things work.
 
-**Still open**
-- **Real shop names (#17):** Ricky's notes say never to use real station or shop names. His call.
+- **Names (#17):** real names for heritage monuments, government buildings, roads and areas. Invented names for shops, malls, restaurants, political memorials and game-only attractions, GTA-style, never near-copies (e.g. the Tunday name is court-protected). The list is `src/map/names.json`; every name is checked against all OSM names in the box with `src/map/names_check.py`. Invented names record only area and kind, never the real business they stand for.
+- **Not open source:** Ricky's game is "All rights reserved". Only the map data is open (OSM, ODbL): credit OSM in the game, and share the map data we derive from it under ODbL.

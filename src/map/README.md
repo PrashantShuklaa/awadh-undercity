@@ -10,6 +10,7 @@ Scripts that turn OpenStreetMap data into the game's map. Plan: `docs/lucknow-ma
 | `roads.py` | Builds `data/roads.json`: the main roads outside the core as one network, joined to the core's roads. |
 | `water.py` | Builds `data/water.json`: the Gomti's water area, lakes, canals and the riverfront park. |
 | `landmarks.py` | Builds `data/landmarks.json`: each game landmark (LMN in `src/game.js`) next to its real OSM position (`landmarks_real.json`). |
+| `names.json`, `names_check.py` | Invented names for shops, malls, memorials and game-only places, and a check that no real place in the box uses them. |
 | `fetch.py` | Downloads Geofabrik's India central-zone extract (contains Lucknow, ~350 MB) and cuts the layers for the box: places, ward and admin lines, main roads, water, railways. Output in `cache/` (not in git). |
 
 ## Facts

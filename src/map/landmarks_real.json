@@ -109,10 +109,13 @@
       "note": "the game's 'Hathi Park' (stone elephants, pillars, two domes) is Ambedkar Memorial Park"
     },
     "dino": {
-      "n": "Dino Park",
-      "osm": null,
-      "ll": null,
-      "note": "no dinosaur park found in OSM in the box; may be invented"
+      "n": "Janeshwar Mishra Park (dinosaur park)",
+      "osm": "w508418521",
+      "ll": [
+        26.83634,
+        80.99041
+      ],
+      "note": "Lucknow's real dinosaur park is inside Janeshwar Mishra Park; the game calls it Dino Duniya"
     },
     "prerna": {
       "n": "Rashtra Prerna Sthal",
