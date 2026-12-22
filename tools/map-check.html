@@ -43,6 +43,7 @@
   <label><input type="checkbox" data-l="joins"> Joins to the core <span class="box" style="border-radius:50%;background:#2f9e44"></span></label>
   <label><input type="checkbox" data-l="water" checked> Gomti, lakes, canals (real) <span class="box" style="background:#4aa3df;border-color:#1f6fa8"></span></label>
   <label><input type="checkbox" data-l="gameriver" checked> River in the game now <span class="box" style="border-color:#0b1020;border-style:dashed"></span></label>
+  <label><input type="checkbox" data-l="marks" checked> Landmarks: game <span class="box" style="border-radius:50%;background:#c9203a"></span> vs real <span class="box" style="border-radius:50%;background:#2f9e44"></span></label>
   <label><input type="checkbox" data-l="frame" checked> Map box and core box</label>
   <label>Area colour <input id="op" type="range" min="0" max="0.6" step="0.05" value="0.25" aria-label="Area colour strength"></label>
   <div id="stats">Loading…</div>
@@ -63,10 +64,21 @@ const map=L.map('map',{preferCanvas:true,zoomControl:false});
 map.on('moveend',()=>{const c=map.getCenter();history.replaceState(null,'',`#${map.getZoom()}/${c.lat.toFixed(5)}/${c.lng.toFixed(5)}`)});
 L.control.zoom({position:'bottomright'}).addTo(map);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
-const layers={areas:L.layerGroup(),labels:L.layerGroup(),small:L.layerGroup(),roads:L.layerGroup(),core:L.layerGroup(),joins:L.layerGroup(),frame:L.layerGroup(),water:L.layerGroup(),gameriver:L.layerGroup()};
+const layers={areas:L.layerGroup(),labels:L.layerGroup(),small:L.layerGroup(),roads:L.layerGroup(),core:L.layerGroup(),joins:L.layerGroup(),frame:L.layerGroup(),water:L.layerGroup(),gameriver:L.layerGroup(),marks:L.layerGroup()};
 const index=[];let op=.25;const areaPolys=[];
 
-Promise.all(['../data/areas.json','../data/roads.json','../data/city.json','../data/water.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()}))).then(([A,R,C,W])=>{
+Promise.all(['../data/areas.json','../data/roads.json','../data/city.json','../data/water.json','../data/landmarks.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()}))).then(([A,R,C,W,M])=>{
+  // landmarks: where the game puts them (red) and where they really are (green)
+  let wrong=0;
+  for(const m of M.landmarks){
+    const g=ll(...m.game),txt=`<b>${esc(m.n)}</b> (game)<br>${m.real?`Real: ${esc(m.real_n)}<br><b>${m.ok?'In the right place':'Off by '+(m.off/1000).toFixed(m.off<1000?2:1)+' km'}</b>`:'No real match found'}${m.note?`<br><i>${esc(m.note)}</i>`:''}`;
+    const gm=L.circleMarker(g,{radius:7,color:'#fff',weight:2,fillColor:'#c9203a',fillOpacity:1}).bindPopup(txt).addTo(layers.marks);
+    index.push({n:m.n+' '+(m.real_n||''),go:()=>{map.setView(g,15);gm.openPopup()}});
+    if(!m.real)continue;
+    const r=ll(...m.real);
+    L.circleMarker(r,{radius:7,color:'#fff',weight:2,fillColor:'#2f9e44',fillOpacity:1}).bindPopup(`<b>${esc(m.real_n)}</b> (real, OSM)<br>Game calls it: ${esc(m.n)}`).addTo(layers.marks);
+    if(!m.ok){wrong++;L.polyline([g,r],{color:'#c9203a',weight:2,dashArray:'6 5'}).bindPopup(txt).addTo(layers.marks)}
+  }
   // water: the real Gomti (OSM), lakes, canals, riverfront park; and the river the game has today (city.json)
   for(const p of W.river)L.polygon(p.map(ring),{color:'#1f6fa8',weight:1,fillColor:'#4aa3df',fillOpacity:.75}).bindPopup('<b>Gomti</b> (real, OSM water area)').addTo(layers.water);
   for(const l of W.lakes)L.polygon(l.parts.map(p=>p.map(ring)),{color:'#1f6fa8',weight:1,fillColor:'#4aa3df',fillOpacity:.75}).bindPopup(`<b>${esc(l.n)}</b>`).addTo(layers.water);
@@ -103,8 +115,8 @@ Promise.all(['../data/areas.json','../data/roads.json','../data/city.json','../d
   for(const e of C.edges){L.polyline(ring(e[6]),{color:'#555',weight:e[0]<2?2:1,opacity:.7,interactive:false}).addTo(layers.core)}
   for(const[k,ei,s,d]of R.joins){L.circleMarker(ll(...R.nodes[k]),{radius:4,color:'#2f9e44',weight:2,fillOpacity:.9}).bindPopup(`Join to core road #${ei}<br>${s} m along it, gap ${d} m`).addTo(layers.joins)}
   const osm=A.areas.filter(a=>a.lv===1&&a.src==='osm').length,big=A.areas.filter(a=>a.lv===1).length;
-  document.getElementById('stats').innerHTML=`${big} major areas (${osm} real OSM lines, ${big-osm} approximate)<br>${A.areas.length-big} small outlines, ${A.points.length} small places<br>New roads: ${Math.round(km[0])} / ${Math.round(km[1])} / ${Math.round(km[2])} km by class<br>OSM data from ${esc(A.fetched)}`;
-  for(const k of['water','areas','labels','roads','gameriver','frame'])layers[k].addTo(map);
+  document.getElementById('stats').innerHTML=`${big} major areas (${osm} real OSM lines, ${big-osm} approximate)<br>${A.areas.length-big} small outlines, ${A.points.length} small places<br>New roads: ${Math.round(km[0])} / ${Math.round(km[1])} / ${Math.round(km[2])} km by class<br>Landmarks in the wrong place: ${wrong} of ${M.landmarks.length} (red dashed lines)<br>OSM data from ${esc(A.fetched)}`;
+  for(const k of['water','areas','labels','roads','gameriver','marks','frame'])layers[k].addTo(map);
 }).catch(err=>{document.getElementById('stats').textContent='Could not load the map data: '+err.message+'. Serve the repo over http (python3 -m http.server) and open /tools/map-check.html.'});
 
 for(const cb of document.querySelectorAll('[data-l]'))cb.addEventListener('change',()=>{const k=cb.dataset.l,on=cb.checked;const g=[layers[k]];if(k==='areas')g.push(layers.labels);for(const l of g)on?l.addTo(map):map.removeLayer(l)});
