@@ -14,6 +14,7 @@ from shapely.geometry import LineString, Point, Polygon
 from shapely.strtree import STRtree
 
 import heritage as H
+import modern as M
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, '..', '..', 'data')
@@ -34,8 +35,14 @@ SITES = [
     ('martiniere', 'La Martiniere College', H.martiniere, 2925, 1325, -.55, '1845 mein bana, Claude Martin ki vasiyat se', 40),
     ('dilkusha', 'Dilkusha Kothi', H.dilkusha, 3610, 2085, .6, 'Nawabon ki shikargah, 1857 mein khandahar bani', 20),
     ('kgmu', 'King George Medical University', H.kgmu, -1392, -1452, .385, '1911 mein bana, Lucknow ka mashhoor medical college', 22),
+    ('palace', 'Nawab Palace Mall', M.palace, 8209.1, 4893.2, -2.278, 'Shaheed Path ka shahi mall, game mein', 95),
+    ('lala', 'Awadh Lala Mall', M.lala, *M.LALA, 'Shehar ka sabse lamba mall, game mein', 130),
+    ('ganjmall', 'Ganj Mall', M.ganjmall, *M.GANJ, 'Hazratganj ke paas sheeshe wala mall, game mein', 20),
+    ('funmall', 'Fun Mall', M.funmall, *M.FUN, 'Shopping, cinema aur momo', 48),
+    ('ekana', 'Ekana Stadium', M.ekana, 8622, 4616.8, -.85, 'International cricket stadium, Shaheed Path ke paas', 60),
+    ('highcourt', 'Lucknow High Court', M.highcourt, *M.COURT, 'Allahabad High Court ki Lucknow bench, bada gumbad', 60),
 ]
-DROP = []
+DROP = ['fun', 'mega']      # old boxes these replace
 
 
 def roads():
