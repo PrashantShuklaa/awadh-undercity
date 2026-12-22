@@ -8,6 +8,9 @@
 - Open `index.html?perf=ride` (optional `&speed=<m/s>`, default 25 = 90 km/h).
 - Rides the GPS route Hazratganj → Gomti Nagar (4.85 km, crosses the Gomti) and prints a summary on screen and in the console (`PERF_RESULT {...}`, also `window.PERF_RESULT`).
 
+## Long ride (memory)
+- `index.html?perf=long` rides Rumi Darwaza → Fun Mall → Awadh Mega Mall → Airport (34 km) and also samples memory every 5 s: `[km, heap MB, region files held, landmark models loaded, geometries]`.
+
 ## Targets (#15)
 - Laptop: 60 fps
 - Mid-range Android: steady 30+ fps
@@ -17,6 +20,16 @@
 | Device | FPS | 1% low | Worst frame | Draws avg / max | Triangles max | Tiles max |
 |---|---|---|---|---|---|---|
 | MacBook (Chrome, Metal) | 60 | 59.5 | 16.8 ms | 118 / 181 | 801k | 49 |
-| Mid-range Android | to measure on a real phone | | | | | |
+| Simulated mid-range phone (Pixel 5 screen, CPU 4× slower) | 59.9 | 59.5 | 33 ms | 95 / 156 | 634k | 28 |
+| Simulated low-end phone (CPU 6× slower) | 60 | 59.5 | 33 ms (0 frames over 40 ms) | – | – | – |
+| Real mid-range Android | to measure on a real phone | | | | | |
+
+Long ride, simulated phone (4×): 34 km, 0 frames over 40 ms; heap 113–211 MB (highest in the old city with its landmarks, then flat 113–140 MB for 30 km); at most 4 region files and 8 landmark models held; geometries steady at 226–269.
+
+## What keeps it smooth
+- Landmark models load in a Web Worker (fetch, JSON parse, base64 decode off the main thread; arrays are transferred, not copied). Before: 50–67 ms stalls when Fun Mall and Hathi Park loaded on a slow phone; after: none.
+- Every city material is compiled at start-up, so a landmark coming into view doesn't stall on shader compilation (before: occasional ~300 ms frames).
+- Tiles build at most one per frame (Ricky's design; worst 8 ms on a 6× slower CPU), so tile building can stay on the main thread.
+- Unloading: tiles beyond the ring are freed; region files with nothing loaded nearby are dropped; landmark models over 3 km away are freed from GPU memory and load again within 1 km.
 
 The laptop loads a ring of 3 tiles (phones 2), so phone draw calls are lower.
