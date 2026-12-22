@@ -57,6 +57,10 @@ export class Hall{
     else if(o.t==='sc'){if(a.r!==this.R.n)return;a.bk=Math.min(900,a.bk+(now-a.bt)/1000*14);a.bt=now;const want=num(o.rs,0,1e6),up=Math.min(want-a.rs,a.bk);if(up>0)a.bk-=up;a.rs=Math.round(Math.max(0,a.rs+up));a.kl=num(o.k,0,999)|0;ws.serializeAttachment(a);this.dirty=1}
     else if(o.t==='kl'||o.t==='bt'){if(a.id!==this.h)return;if(o.t==='kl')this.cast(o,ws,L);else if(Array.isArray(o.L)){this.bots=o.L.slice(0,4).map(b=>[clean(b&&b[0]),num(b&&b[1],0,1e6)|0]);this.dirty=1}}
     else if(o.t==='q'||o.t==='up'){if(now-f.q<1200)return;f.q=now;this.cast(o.t==='q'?{t:'q',i:a.id,q:num(o.q,0,9)|0}:{t:'up',i:a.id,to:num(o.to,0,99)|0},ws,L)}
+    /* Bulao once in 40 s, "aa raha hoon", and the crows: caught (s 1, for T seconds) or free again (s 0, by whom) */
+    else if(o.t==='call'){if(now-(f.b||0)<40e3)return;f.b=now;this.cast({t:'call',i:a.id},ws,L)}
+    else if(o.t==='come'){if(now-(f.m||0)<1500)return;f.m=now;this.cast({t:'come',i:a.id},ws,L)}
+    else if(o.t==='kw'){if(now-(f.k||0)<(o.s?2500:0))return;f.k=now;this.cast({t:'kw',i:a.id,s:o.s?1:0,T:num(o.T,0,12),by:num(o.by,0,99)|0},ws,L)}
     else if(o.t==='away'){this.P.delete(a.id);if(a.id===this.h&&this.pickHost(L,a.id))this.cast({t:'host',h:this.h},null,L)}
     else if(o.t==='me'){a.n=clean(o.n)||a.n;if(KEYS.includes(o.k))a.k=o.k;a.av=look(JSON.stringify(o.av))||a.av;ws.serializeAttachment(a);this.cast({t:'me',i:a.id,n:a.n,k:a.k,av:a.av},ws,L)}
     else if(o.t==='again'){if(now>=this.R.t0+NIGHT){await this.night();for(const[w,b]of L){Object.assign(b,{r:this.R.n,rs:0,kl:0,bk:300,bt:now});w.serializeAttachment(b)}this.dirty=1;this.cast(this.clock(),ws,L);await this.tell(L)}ws.send(JSON.stringify(this.clock()))}
