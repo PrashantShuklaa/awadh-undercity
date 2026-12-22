@@ -234,7 +234,8 @@
     5600,
     -300
    ],
-   "note": "OSM's Gomti Nagar point lies far east; centre set among Vipin, Vipul and Vibhuti Khand so the west part (Fun Republic) is Gomti Nagar"
+   "note": "OSM's Gomti Nagar point lies far east; centre set among Vipin, Vipul and Vibhuti Khand so the west part (Fun Republic) is Gomti Nagar. Takes every \"V... Khand\" (Vipul, Virat, Vibhav...) even where the nearest-centre line gave it to Chinhat or Indira Nagar",
+   "claims": "^V[a-z]+ Khand\\b"
   },
   {
    "id": "gomti-nagar-extension",

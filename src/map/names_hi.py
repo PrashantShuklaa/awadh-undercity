@@ -12,6 +12,27 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, '..', '..', 'data')
 
 
+def hindi_of(n, W=None):
+    """English name -> Hindi, word by word from hindi_words.json; '' if a word is missing."""
+    if W is None:
+        W = json.load(open(os.path.join(HERE, 'hindi_words.json')))['words']
+    words = n.replace(';', ' / ').replace('(', ' ( ').replace(')', ' ) ').replace(',', ' , ').split()
+    hi = []
+    for w in words:
+        m = re.fullmatch(r"([A-Za-z][A-Za-z.'-]*?)(-?)(\d*)([A-Z]?)", w)
+        if w in ('-', '/', '(', ')', ','):
+            hi.append(w)
+        elif w in W:
+            hi.append(W[w])
+        elif m and m.group(1) in W:
+            hi.append(W[m.group(1)] + m.group(2) + m.group(3) + (W.get(m.group(4), '') if m.group(4) else ''))
+        elif w.isdigit():
+            hi.append(w)
+        else:
+            return ''
+    return ' '.join(hi).replace('( ', '(').replace(' )', ')').replace(' ,', ',')
+
+
 def main():
     D = json.load(open(os.path.join(HERE, 'hindi_words.json')))
     W, skip = D['words'], {w.lower() for w in D['skip_names_with']}
@@ -29,22 +50,10 @@ def main():
             out[n] = {'sign': 0}
             no_sign.append(n)
             continue
-        hi, ok = [], True
-        for w in words:
-            m = re.fullmatch(r"([A-Za-z][A-Za-z.'-]*?)(-?)(\d*)([A-Z]?)", w)
-            if w in ('-', '/', '(', ')'):
-                hi.append(w)
-            elif w in W:
-                hi.append(W[w])
-            elif m and m.group(1) in W:
-                hi.append(W[m.group(1)] + m.group(2) + m.group(3) + (W.get(m.group(4), '') if m.group(4) else ''))
-            elif w.isdigit():
-                hi.append(w)
-            else:
-                ok = False
-                break
+        hi = hindi_of(n, W)
+        ok = bool(hi)
         if ok:
-            out[n] = {'hi': ' '.join(hi).replace('( ', '(').replace(' )', ')')}
+            out[n] = {'hi': hi}
         elif n in osm_hi:
             out[n] = {'hi': osm_hi[n]}
         else:
