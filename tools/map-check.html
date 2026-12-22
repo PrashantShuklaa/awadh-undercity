@@ -23,6 +23,10 @@
   .lbl{background:none;border:0;box-shadow:none;font-weight:700;color:var(--ink);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;text-align:center;line-height:1.15;white-space:nowrap}
   .lbl small{display:block;font-weight:600;font-size:12px}
   .lbl.approx{font-style:italic}
+  .mk{font-weight:700;font-size:12px;padding:1px 6px;border-radius:5px;box-shadow:none}
+  .mk.game{background:#c9203a;color:#fff;border-color:#c9203a}.mk.real{background:#2f9e44;color:#fff;border-color:#2f9e44}
+  .mk small{font-weight:500;opacity:.85}
+  .mk::before{display:none}
   .leaflet-popup-content{font-size:13px;line-height:1.45}
   .leaflet-popup-content b{font-size:15px}
   .tag{display:inline-block;border-radius:4px;padding:0 6px;font-size:12px;font-weight:700}
@@ -72,11 +76,16 @@ Promise.all(['../data/areas.json','../data/roads.json','../data/city.json','../d
   let wrong=0;
   for(const m of M.landmarks){
     const g=ll(...m.game),txt=`<b>${esc(m.n)}</b> (game)<br>${m.real?`Real: ${esc(m.real_n)}<br><b>${m.ok?'In the right place':'Off by '+(m.off/1000).toFixed(m.off<1000?2:1)+' km'}</b>`:'No real match found'}${m.note?`<br><i>${esc(m.note)}</i>`:''}`;
-    const gm=L.circleMarker(g,{radius:7,color:'#fff',weight:2,fillColor:'#c9203a',fillOpacity:1}).bindPopup(txt).addTo(layers.marks);
-    index.push({n:m.n+' '+(m.real_n||''),go:()=>{map.setView(g,15);gm.openPopup()}});
+    const show=!m.ok;  // label the ones in the wrong place; the rest show their name on hover
+    const gm=L.circleMarker(g,{radius:7,color:'#fff',weight:2,fillColor:'#c9203a',fillOpacity:1}).bindPopup(txt)
+      .bindTooltip(`${esc(m.n)} <small>(game)</small>`,{permanent:show,direction:'left',className:'mk game'}).addTo(layers.marks);
+    let rm=null;
+    if(m.real){const r=ll(...m.real);
+      rm=L.circleMarker(r,{radius:7,color:'#fff',weight:2,fillColor:'#2f9e44',fillOpacity:1}).bindPopup(`<b>${esc(m.real_n)}</b> (real, OSM)<br>Game calls it: ${esc(m.n)}${m.ok?'':'<br>Game puts it '+(m.off/1000).toFixed(1)+' km away'}`)
+        .bindTooltip(`${esc(m.real_n)} <small>(real)</small>`,{permanent:show,direction:'right',className:'mk real'}).addTo(layers.marks)}
+    index.unshift({n:m.n+' '+(m.real_n||''),go:()=>{if(rm&&!m.ok){map.fitBounds(L.latLngBounds([g,rm.getLatLng()]),{paddingTopLeft:[(innerWidth>700?document.getElementById('top').offsetWidth:0)+40,80],paddingBottomRight:[220,80]})}else map.setView(g,16);gm.openPopup()}});
     if(!m.real)continue;
-    const r=ll(...m.real);
-    L.circleMarker(r,{radius:7,color:'#fff',weight:2,fillColor:'#2f9e44',fillOpacity:1}).bindPopup(`<b>${esc(m.real_n)}</b> (real, OSM)<br>Game calls it: ${esc(m.n)}`).addTo(layers.marks);
+    const r=rm.getLatLng();
     if(!m.ok){wrong++;L.polyline([g,r],{color:'#c9203a',weight:2,dashArray:'6 5'}).bindPopup(txt).addTo(layers.marks)}
   }
   // water: the real Gomti (OSM), lakes, canals, riverfront park; and the river the game has today (city.json)
@@ -117,11 +126,15 @@ Promise.all(['../data/areas.json','../data/roads.json','../data/city.json','../d
   const osm=A.areas.filter(a=>a.lv===1&&a.src==='osm').length,big=A.areas.filter(a=>a.lv===1).length;
   document.getElementById('stats').innerHTML=`${big} major areas (${osm} real OSM lines, ${big-osm} approximate)<br>${A.areas.length-big} small outlines, ${A.points.length} small places<br>New roads: ${Math.round(km[0])} / ${Math.round(km[1])} / ${Math.round(km[2])} km by class<br>Landmarks in the wrong place: ${wrong} of ${M.landmarks.length} (red dashed lines)<br>OSM data from ${esc(A.fetched)}`;
   for(const k of['water','areas','labels','roads','gameriver','marks','frame'])layers[k].addTo(map);
+  if(find.value)go();
 }).catch(err=>{document.getElementById('stats').textContent='Could not load the map data: '+err.message+'. Serve the repo over http (python3 -m http.server) and open /tools/map-check.html.'});
 
 for(const cb of document.querySelectorAll('[data-l]'))cb.addEventListener('change',()=>{const k=cb.dataset.l,on=cb.checked;const g=[layers[k]];if(k==='areas')g.push(layers.labels);for(const l of g)on?l.addTo(map):map.removeLayer(l)});
 document.getElementById('op').addEventListener('input',e=>{op=+e.target.value;for(const p of areaPolys)p.setStyle({fillOpacity:op})});
-document.getElementById('find').addEventListener('change',e=>{const q=e.target.value.trim().toLowerCase();if(!q)return;const hit=index.find(i=>i.n.toLowerCase().includes(q));if(hit)hit.go()});
+const find=document.getElementById('find');
+const go=()=>{const q=find.value.trim().toLowerCase();if(!q)return;const hit=index.find(i=>i.n.toLowerCase().includes(q));if(hit){hit.go();find.style.borderColor=''}else find.style.borderColor='#c9203a'};
+find.addEventListener('change',go);find.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+if(new URLSearchParams(location.search).get('find')){find.value=new URLSearchParams(location.search).get('find')}
 map.on('zoomend',()=>{const z=map.getZoom();document.querySelectorAll('.lbl').forEach(el=>el.style.fontSize=z<12?'11px':z<14?'13px':'15px')});
 </script>
 </body>
