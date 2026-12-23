@@ -46,7 +46,7 @@ export class Hall{
     if(!this.R||now>this.R.t0+NIGHT||!L.length&&!back)await this.night();
     const used=new Set(L.map(([,a])=>a.id));let id=1;if(back&&!used.has(seat.id))id=seat.id;else while(used.has(id))id++;
     const me={id,u:uid,n:clean(q.get('n'))||'Yodha '+id,k:KEYS.includes(q.get('k'))?q.get('k'):'hero',av:look(q.get('av')),r:this.R.n,rs:back?seat.rs:0,kl:back?seat.kl:0,bk:300,bt:now,ja:now,tk:String(q.get('tk')||'').replace(/[^A-Z0-9]/g,'').slice(0,6)};
-    s.serializeAttachment(me);this.P.delete(id);if(!L.length)this.h=0;L.push([s,me]);this.pickHost(L);
+    s.serializeAttachment(me);this.P.delete(id);if(!L.length)this.h=0;L.push([s,me]);this.pickHost(L);this.gt=now; /* alone he had nobody to send danavs to: his silence counts from here */
     const pub=a=>({id:a.id,n:a.n,k:a.k,av:a.av,rs:a.rs});
     s.send(JSON.stringify({t:'hi',id,host:this.h,rs:me.rs,peers:L.filter(([w])=>w!==s).map(([,a])=>pub(a)),rd:this.clock(),B:this.bots}));
     this.cast({t:'join',p:pub(me),host:this.h},s,L);await this.tell(L);return new Response(null,{status:101,webSocket:c})}
@@ -67,7 +67,7 @@ export class Hall{
     else if(o.t==='me'){a.n=clean(o.n)||a.n;if(KEYS.includes(o.k))a.k=o.k;a.av=look(JSON.stringify(o.av))||a.av;ws.serializeAttachment(a);this.cast({t:'me',i:a.id,n:a.n,k:a.k,av:a.av},ws,L)}
     else if(o.t==='again'){if(now>=this.R.t0+NIGHT){await this.night();for(const[w,b]of L){Object.assign(b,{r:this.R.n,rs:0,kl:0,bk:300,bt:now});w.serializeAttachment(b)}this.dirty=1;this.cast(this.clock(),ws,L);await this.tell(L)}ws.send(JSON.stringify(this.clock()))}
     /* the danavs have stopped: give them to somebody who is there */
-    if(o.t==='p'&&L.length>1&&now-this.gt>2500&&a.id!==this.h){this.h=0;if(this.pickHost(L))this.cast({t:'host',h:this.h},null,L);this.gt=now}
+    if(o.t==='p'&&L.length>1&&now-this.gt>2500&&a.id!==this.h){const old=this.h;this.h=0;if(this.pickHost(L,old))this.cast({t:'host',h:this.h},null,L);this.gt=now}
     if(this.dirty&&now-this.bt>1000){this.bt=now;this.dirty=0;this.cast({t:'bd',L:L.map(([,b])=>[b.id,b.rs,b.kl]),B:this.bots},null,L)}
     if(now-this.rt>60e3){for(const[w,b]of L){const p=this.P.get(b.id),s=this.S.get(b.id);if(w!==ws&&!(p&&now-p.t<90e3)&&!(s&&now-s.t<90e3)&&now-b.bt>90e3)try{w.close(4002,'quiet')}catch(e){}}await this.tell(L)}}
   /* everyone gets the 6 nearest within 150 m every time (at most 7 times a second), all others once in 2 seconds */
