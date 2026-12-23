@@ -1,5 +1,5 @@
 """Hazratganj, next to Ricky's street: the gate of Imambara Sibtainabad, the white arch with Gandhi ji's statue at the
-crossing, and the high wall with its fence at the west end. x = right, y = up, z = front, metres."""
+crossing, and the mouth of the metro tunnel at the west end. x = right, y = up, z = front, metres."""
 import math
 
 from hazratganj import frame
@@ -13,7 +13,10 @@ def spot(t, side, back=0.):
 
 
 GATE = spot(621.5, -1, 3.2)
-WALL = spot(798, -1, 1.2)
+MOUTH, T_LEN = 750, 97          # the tunnel begins here, metres from the crossing; the walls run on to 847
+_o, _a, _b = frame(MOUTH + T_LEN / 2, 1)
+_c = _o - _b * 18.1
+RAMP = (round(float(_c[0]), 2), round(float(_c[1]), 2), math.atan2(_a[1], -_a[0]))        # x of the model points back to the crossing
 BAPU = (1577.0, 789.0, math.atan2(1612 - 1577, 698 - 789))
 
 
@@ -63,16 +66,29 @@ def bapu():
     return m
 
 
-def fence():
-    """Long pale wall with posts bent inwards and a net of bars on top, hedge at its foot."""
-    m = Model(); L = 92
-    m.box(0, 0, L, .4, 0, 2.6, CONCRETE, 0xd9cdb8, solid=True); m.box(0, 0, L + .1, .6, 2.6, 2.8, PLASTER, 0xcfa294); m.box(0, .95, L - 2, .8, 0, .85, 25, 0x7fa85a)
-    n = 26
-    for i in range(n + 1):
-        x = -L / 2 + .3 + i * (L - .6) / n; m.box(x, 0, .34, .34, 2.8, 5.2, CONCRETE, 0xcabfa8); limb(m, (x, 5.1, 0), (x, 6.1, 1.0), .13, .09, 0xcabfa8, 4)
-    for y in (3.2, 3.7, 4.2, 4.7, 5.15): m.box(0, 0, L, .03, y, y + .04, PLAIN, 0x4a5148)
-    for z, y in ((.35, 5.45), (.7, 5.8), (1.0, 6.1)): m.box(0, z, L, .03, y, y + .04, PLAIN, 0x4a5148)
-    for i in range(0, n, 1):
-        x = -L / 2 + .3 + (i + .5) * (L - .6) / n
-        for k in (-1, 0, 1): m.box(x + k * .85, 0, .035, .035, 2.8, 5.15, PLAIN, 0x4a5148, roof=False)
+def ramp():
+    """Where the metro goes underground, in the middle of the road: tunnel mouth, both side walls with posts bent inwards and a
+    net of bars, a hedge and a black and white kerb at their feet. x along the road (towards the crossing), the track comes from -x."""
+    m = Model(); X0, X1, P = -T_LEN / 2, T_LEN / 2, 14; W = 5.15; G = 0xcabfa8
+    for s in (1, -1):
+        with m.at(turn=0 if s > 0 else 180):
+            a, b = (X0, X1 - P) if s > 0 else (-X1 + P, -X0); c, L = (a + b) / 2, b - a
+            m.box(c, W, L, .3, 0, 2.7, CONCRETE, 0xd9cdb8); m.box(c, W, L, .5, 2.7, 2.88, PLASTER, 0xcfa294); m.box(c, W + .5, L, .6, .2, .95, 25, 0x7fa85a)
+            k = round(L / 1.6)
+            for i in range(k): m.box(a + (i + .5) * L / k, W + .95, L / k, .22, 0, .42, PLAIN, 0x1c1c1c if i % 2 else 0xf2f0ea)
+            n = round(L / 3.4)
+            for i in range(n + 1):
+                x = a + i * L / n; m.box(x, W, .3, .3, 2.88, 5.0, CONCRETE, G); limb(m, (x, 4.95, W), (x, 5.9, W - .9), .12, .08, G, 4)
+            for y in (3.3, 3.8, 4.3, 4.8): m.box(c, W, L, .03, y, y + .04, PLAIN, 0x4a5148)
+            for z, y in ((W - .3, 5.25), (W - .6, 5.58), (W - .9, 5.9)): m.box(c, z, L, .03, y, y + .04, PLAIN, 0x4a5148)
+    # the tunnel mouth
+    c = X1 - P / 2; m.box(c, 0, P, 2 * W + .9, 0, 5.6, CONCRETE, 0xe3dfd4, top=(25, 0x7fa85a)); m.box(c, 0, P + .4, 2 * W + 1.3, 5.6, 6.3, PLASTER, 0xb5472f, roof=False); m.box(c, 0, P, 2 * W + .9, 6.0, 6.02, 25, 0x6f9a4e)
+    with m.at(X1 - P, 0, 0, turn=-90):
+        m.face([(-4.3, 0, .06), (4.3, 0, .06), (4.3, 4.7, .06), (-4.3, 4.7, .06)], PLAIN, 0x0c0c0e)
+        for s in (-1, 1): m.box(s * 4.6, .1, .7, .5, 0, 5.2, CONCRETE, 0xf2eee2); m.box(s * 3.9, .12, .1, .1, 3.7, 3.9, PLAIN, 0x5fe08a, .95)
+        m.box(0, .1, 9.9, .5, 4.7, 5.5, CONCRETE, 0xf2eee2); m.text('LUCKNOW METRO', 0, .38, 5.75, .42, 0xffffff, .05, gloss=.95)
+    with m.at(X1, 0, 0, turn=90):
+        m.box(0, .1, 8, .12, 2.0, 4.4, PLAIN, 0x8f3322, .3); m.text('हज़रतगंज मेट्रो', 0, .2, 3.3, .7, 0xffffff, .05, font='Arial Unicode MS', gloss=.95); m.text('HAZRATGANJ', 0, .2, 2.35, .55, 0xffd36b, .05, gloss=.95)
+        for i in range(8): m.box(-5.2 + i * 1.49, .55, 1.49, .22, 0, .42, PLAIN, 0x1c1c1c if i % 2 else 0xf2f0ea)
+    m.solid([(X0, -W - .9), (X1 + .5, -W - .9), (X1 + .5, W + .9), (X0, W + .9)])
     return m

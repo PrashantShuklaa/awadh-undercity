@@ -46,7 +46,7 @@ SITES = [
     ('hset', 'Hanuman Setu', H.hset, *H.SETU, 'Gomti par bana pul, University aur Hazratganj ke beech', 0),
     ('sibtain', 'Imambara Sibtainabad', G.sibtain, *G.GATE, 'Hazratganj ka purana imambara, Nawab Wajid Ali Shah ke zamane ka', 2),
     ('bapu', 'Gandhi Pratima, Hazratganj', G.bapu, *G.BAPU, 'Hazratganj chauraha ki safed mehraab', 75),
-    ('ganjwall', 'Hazratganj', G.fence, *G.WALL, '', 1),
+    ('ganjwall', 'Hazratganj', G.ramp, *G.RAMP, '', 0),
 ]
 PART = {'resmain', 'ganjwall'}          # belongs to a place that already has a name in the game
 # shops kept away from older landmarks that could not be seen from the road: x, z, direction, half length, half width

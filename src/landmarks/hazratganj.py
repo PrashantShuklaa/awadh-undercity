@@ -35,7 +35,7 @@ OLD = {('hza', 1): (14, [(46, 'letters'), 2, (24, 'bal1'), (20, 'pink'), (18, 'w
 # the real plan: name, start, width there
 NEW = {-1: [('arch2', 9, 24), ('win1', 33.3, 19.4), ('clock', 53, 36.4), ('goldgate', 90, 11), ('goldrow', 101.4, 36), ('black1', 137.6, 18), ('arch7', 155.9, 13.6), ('arch3', 170, 16.4),
             ('arch1', 199, 26), ('hotel', 227, 42), ('kothi', 271, 87), ('garden2', 361, 35), ('black4', 398, 18), ('office', 447, 28), ('bal5', 475.4, 26), ('golddoor', 502, 13),
-            ('khadi', 540, 30), ('arch5', 570.3, 20), ('win3', 590.6, 23), ('GATE', 614, 15), ('arch8', 629.3, 24), ('win5', 653.6, 18), ('bal9', 671.9, 24), ('arch13', 696.2, 24), ('arch12', 720.5, 11)],
+            ('khadi', 540, 30), ('arch5', 570.3, 20), ('win3', 590.6, 23), ('GATE', 614, 15), ('arch8', 629.3, 24), ('win5', 653.6, 18), ('bal9', 671.9, 24), ('arch13', 696.2, 24), ('arch12', 720.5, 11), ('arch14', 752, 24), ('win7', 776.4, 20), ('bal10', 797, 24)],
        1: [('adlaxo2', 11, 20), ('letters', 33, 46), ('bal1', 80, 26), ('high', 108, 26), ('icecream', 134.4, 14), ('cinema', 161, 24), ('parking', 197, 44), ('bal4', 249, 17), ('bal3', 266.3, 12), ('cafe', 290, 23), ('black2', 313.4, 16),
            ('adlaxo', 329.7, 19), ('pink', 349, 20), ('win2', 369.3, 18), ('showroom', 388, 21), ('metro', 447, 30), ('garden1', 480, 38), ('bal6', 521, 25), ('pink2', 563, 20), ('win4', 583.3, 22), ('arch6', 605.6, 24),
            ('arch9', 662, 26), ('high2', 688.3, 24), ('bal8', 712.6, 20), ('arch10', 744, 24), ('garden3', 769, 40), ('arch11', 819.8, 24)]}
@@ -83,6 +83,12 @@ def main():
                     so.append((p, h)); sol_taken[k].add(i)
             piece[name] = dict(k=k, T=np.nonzero(m)[0], w=w, o=o, a=a, b=b, sol=so)
             t += w + .3
+    # the metro comes down in the middle of the west end (ganj.py): the kerb and lamps there make room
+    for k in ('hzd',):
+        d = D[k]; C = d['P'][d['I']].mean(1); o, a, b = frame(799, 1); r = C[:, [0, 2]] - (o - b * R0); m = (np.abs(r @ a) < 51) & (np.abs(r @ b) < 1.6) & (d['P'][d['I']][:, :, 1].max(1) > .06); taken[k] |= m
+        for i, (p, h) in enumerate(d['e']['sol']):
+            q = np.array(p).reshape(-1, 2).mean(0) - (o - b * R0)
+            if abs(q @ a) < 51 and abs(q @ b) < 1.6: sol_taken[k].add(i)
     left = {k: int((~taken[k]).sum()) for k in D}
     print('pieces', len(piece), '| triangles that stay on the street', left)
 
