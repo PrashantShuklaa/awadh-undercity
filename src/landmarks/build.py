@@ -16,6 +16,7 @@ from shapely.strtree import STRtree
 import ganj as G
 import heritage as H
 import modern as M
+import vibhuti as V
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, '..', '..', 'data')
@@ -46,9 +47,13 @@ SITES = [
     ('hset', 'Hanuman Setu', H.hset, *H.SETU, 'Gomti par bana pul, University aur Hazratganj ke beech', 0),
     ('sibtain', 'Imambara Sibtainabad', G.sibtain, *G.GATE, 'Hazratganj ka purana imambara, Nawab Wajid Ali Shah ke zamane ka', 2),
     ('bapu', 'Gandhi Pratima, Hazratganj', G.bapu, *G.BAPU, 'Hazratganj chauraha ki safed mehraab', 75),
+    ('vkoffice', 'Awadh Heights, Vibhuti Khand', V.office, *V.ROW, 'Vibhuti Khand ke daftar, dukaanein aur chhat wale cafe', 10),
+    ('vkflats', 'Vibhuti Khand', V.flats, *V.FLATS, '', 0),
+    ('vkmedian', 'Vibhuti Khand', V.median, *V.MEDIAN, '', 0),
     ('ganjwall', 'Hazratganj', G.ramp, *G.RAMP, '', 0),
 ]
-PART = {'resmain', 'ganjwall'}          # belongs to a place that already has a name in the game
+PART = {'resmain', 'ganjwall', 'vkflats', 'vkmedian'}
+LANE = {'vkoffice', 'vkflats', 'vkmedian'}     # stand on a smaller street: you stop right in front of them          # belongs to a place that already has a name in the game
 # shops kept away from older landmarks that could not be seen from the road: x, z, direction, half length, half width
 VIEW = [[735, -1084, 0, 1, 36, 66], [829, -1140, .97, -.24, 40, 52],      # Lucknow University: lawn in front, side to the road
         [654, -238, 1, 0, 28, 62], [758, -160, 0, 1, 26, 52],
@@ -87,12 +92,13 @@ def main():
         # where you stop to look: the nearest road to a point in front
         fp = Point(wd((0, max(zs) + (0 if gate else 20)))); near = sorted(tree.query(fp.buffer(500)), key=lambda k: R[k][0].distance(fp) + R[k][2] * 3)[0]
         rp = R[near][0].interpolate(R[near][0].project(fp))
+        if id_ in LANE: rp = Point(wd((0, max(zs) + 9)))
         if not only or id_ in only:
             v = m.save(os.path.join(DATA, f'lm_{id_}.json'), x, z, h); print(f'{id_:13s} {m.tris():6d} triangles {v:6d} points, {len(solid)} solid parts, stop {rp.distance(Point(x, z)):.0f} m away')
         clear = [[cx, cz, c, -n, (x1 - x0) / 2, (z1 - z0) / 2]]
         # an open view from the road stop to the building: no shops in between
         dx, dz = cx - rp.x, cz - rp.y; far = math.hypot(dx, dz)
-        if not gate and far < 300:
+        if not gate and far < 300 and id_ not in LANE:
             ux, uz = dx / far, dz / far; off = R[near][1] / 2 + 2.5
             clear.append([rp.x + ux * (far + off) / 2, rp.y + uz * (far + off) / 2, ux, uz, (far - off) / 2, min(26 if far < 190 else 60, (x1 - x0) * .45)])
         L.append(dict(id=id_, n=name, x=round(x, 1), z=round(z, 1), road=[round(rp.x, 1), round(rp.y, 1)], f=fact,
