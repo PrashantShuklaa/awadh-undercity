@@ -86,3 +86,10 @@ Simulated phone (CPU 6× slower), all 13 spots of `tools/phone-test`:
 - Main roads stay whole; a chain of short pieces for route finding exists only while the lanes are loaded. Route search: 0.2 ms nearby, 3 ms across the city.
 - Race routes look away from the lanes (`NOD`), so they are the same for everyone.
 - Simulated phone (4x slower), 90 km/h through Gomti Nagar, Indira Nagar and Alambagh: median 16.7 ms, 99% 23 ms, worst 40 ms, no frame over 50 ms. 100-110k triangles, 37-45 draws.
+
+## Flyovers (24 Dec)
+75 km of raised roads, 9,336 deck pieces of 8 m.
+- Drawn inside the city tiles (`flyTile`), so they load and leave with them: no extra draw calls.
+- Riding, parapets and pillars ask a 32 m grid (`flyNear`), at most a handful of pieces.
+- Heights and pillars are worked out before (`src/map/flyovers.py`), 63 kB.
+- Ride over the Lohia Path flyovers on a simulated phone (4x slower), same as before them: median 16.6 ms, 99% 22 ms, worst 30 ms.
