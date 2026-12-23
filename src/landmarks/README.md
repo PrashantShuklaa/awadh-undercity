@@ -6,6 +6,8 @@ Famous buildings of Lucknow as short recipes, so each is recognisable from far, 
 |---|---|
 | `kit.py` | The parts: arch rows, onion / pear / low domes, chhatris, minarets, battlements, cornices, columns, fish crest, glass fronts, raised letters |
 | `heritage.py` | Heritage buildings (real names) |
+| `hazratganj.py` | Puts the buildings of Ricky's Hazratganj street models on their real plots (sides and metres from OpenStreetMap, order from a drive through the street). The plan is the `NEW` list |
+| `ganj.py` | Next to that street: gate of Imambara Sibtainabad, the white arch with Gandhi ji's statue, the fence wall at the west end |
 | `modern.py` | Malls, stadium, court (malls carry the game's own names, no logos), on their real outlines (`outlines.json`, from OSM) |
 | `build.py` | Where each stands, which way it looks, its fact line, and how much is kept clear in front. Writes `data/lm_<id>.json` and `data/places3d.json` and reports any wall that would block a road |
 

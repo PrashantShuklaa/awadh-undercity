@@ -13,6 +13,7 @@ import json, math, os, sys
 from shapely.geometry import LineString, Point, Polygon
 from shapely.strtree import STRtree
 
+import ganj as G
 import heritage as H
 import modern as M
 
@@ -43,8 +44,11 @@ SITES = [
     ('resmain', 'Residency', H.resmain, -341, -899, 1.186, '1857 ki ladaai ke nishaan aaj bhi deewaron par', 20),
     ('hmandir', 'Hanuman Setu Mandir', H.hmandir, 762.5, -829.4, -2.085, 'Gomti ke kinare Bajrangbali ka mashhoor mandir', 5),
     ('hset', 'Hanuman Setu', H.hset, *H.SETU, 'Gomti par bana pul, University aur Hazratganj ke beech', 0),
+    ('sibtain', 'Imambara Sibtainabad', G.sibtain, *G.GATE, 'Hazratganj ka purana imambara, Nawab Wajid Ali Shah ke zamane ka', 2),
+    ('bapu', 'Gandhi Pratima, Hazratganj', G.bapu, *G.BAPU, 'Hazratganj chauraha ki safed mehraab', 75),
+    ('ganjwall', 'Hazratganj', G.fence, *G.WALL, '', 1),
 ]
-PART = {'resmain'}          # belongs to a place that already has a name in the game
+PART = {'resmain', 'ganjwall'}          # belongs to a place that already has a name in the game
 # shops kept away from older landmarks that could not be seen from the road: x, z, direction, half length, half width
 VIEW = [[735, -1084, 0, 1, 36, 66], [829, -1140, .97, -.24, 40, 52],      # Lucknow University: lawn in front, side to the road
         [654, -238, 1, 0, 28, 62], [758, -160, 0, 1, 26, 52],
