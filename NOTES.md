@@ -16,3 +16,6 @@ Crowd frame 13 and carts use frame 7.
 ## Vidhan Sabha and its road (from Ricky's two YouTube links, Dec 2026)
 `src/blender/vs.py`: models vidhan (replaces the old one, on the real footprint), vma, vmb, vmc, vmd (road and what stands along it) and lokb (secretariat block across the road). Wiring `src/steps/vs.py`, then edited in `src/game.js`. Road frame 8: t runs from the end of frame 2 (Burlington side) to the Hazratganj crossing, 979 m; the assembly gate is at t=638 on the right. `vsZ` clears the old buildings and trees from the grounds.
 Crowd frame 14. No state emblem (a carved flower wheel stands in its place), statues are of nobody in particular, office names between the landmarks are placeholders.
+
+## Speed (Dec 2026)
+Solid outlines are looked up through a 24 m grid (`solNear`); never loop over `C.solid` in the ride. Landmark detail falls at `LOD` metres (desktop 95/320, phone 65/220), in fights as well, except for a landmark that is being broken. Parked old-city vehicles are only drawn west of x=-900.
