@@ -41,7 +41,7 @@ The laptop loads a ring of 3 tiles (phones 2), so phone draw calls are lower.
 Readout from a real Android phone at Narhi: 37 fps with only 54 draws and 155k triangles, so the limit was work per pixel and tiny triangles, not the number of objects.
 - **Light surfaces** (`U.uLt`): the city shader skips its fine extra layers and mirror reflections. One number, no recompiling. On Low from the start; otherwise it comes on by itself.
 - **Order when slow:** picture to 86% → film look off → light surfaces → smaller picture → fewer people. What the phone needed is remembered for a week (`lr-auto`).
-- **Landmarks far away** use a lighter triangle list over the same points (`tools/lm-pack`, two steps). Phones switch at 110 / 380 m, computers at 300 / 850 m. The danav fight always uses the full model.
+- **Landmarks far away** use a lighter triangle list over the same points (`tools/lm-pack`, two steps). Distances now depend on the graphics level (`TIER` in `game.js`); on Low a phone shows the light version from close by, so `pack.mjs` keeps board letters whole. The danav fight always uses the full model.
 - **Rider:** 32k → 8k triangles on phones.
 - Software renderer at the same spot: 1.96 → 1.0 µs per pixel (city shading), triangles at the Rumi start −107k before the lighter rider.
 
@@ -73,3 +73,9 @@ First 14 s of a night at Husainabad, simulated phone (4× slower), longest frame
 ## Data for profiles and boards
 - One message of about 200 letters after each round, one when the khaata is opened. A race run is about 3 KB up, three ghosts about 8 KB down, only when a race is chosen.
 - Nothing is asked before the first round is over or the khaata is opened, except the small festival list.
+
+## After Ricky's phone work (24 Dec)
+Simulated phone (CPU 6× slower), all 13 spots of `tools/phone-test`:
+- Low (default on Android): 81k-347k triangles, 32-95 draws, longest frame 71 ms.
+- Ultra (default on iPhone and iPad): 179k-666k triangles, 70-200 draws, longest frame 125 ms.
+- After changing one of our models run `node pack.mjs <name>`, or the phone shows the old light version.
