@@ -33,6 +33,7 @@ ot.send({t:'call'});ot.send({t:'call'});ot.send({t:'kw',s:1,T:99});await until((
 const L=[a,b2,far];while(L.length<20){const k=await Promise.all(Array.from({length:Math.min(6,20-L.length)},async()=>join(await pick(),'P'+L.length,uid())));L.push(...k)}
 ok(L.every(c=>c.h===h&&c.hi&&!c.close)&&new Set(L.map(c=>c.id)).size===20,'20 players in one room'+(L.every(c=>c.h===h)?'':': '+JSON.stringify(L.map(c=>[c.h===h?'same':c.h,c.id,c.close]))));const ex=await join(h,'Ekkees',uid());ok(ex.close===4001||ex.of('full').length>0,'number 21 is told the room is full');
 const h3=await pick();ok(h3!==h,'and gets another room');
+{const q=await(await fetch(B+'/q?peek=1')).json();ok(q.n>=20&&q.rooms>=1,'people playing now: '+q.n)}
 for(const c of L)c.bytes=0;const T=40;for(let i=0;i<T;i++){L.forEach((c,j)=>pose(c,j*4+i*.1,j));if(i%2===0){const H=L.find(c=>c.host===c.id)||L[0];H.send({t:'g',L:Array.from({length:4},()=>Array(20).fill(12.34))})}await wait(150)}
 const kb=L.reduce((s,c)=>s+c.bytes,0)/L.length/1024;ok(kb/(T*.15)<8,`20 together: ${(kb/(T*.15)).toFixed(1)} KB/s down for each`);
 const e0=L[4];e0.send({t:'again'});await wait(150);await until(()=>e0.of('rd').length);ok(e0.of('rd').at(-1)?.n===a.hi.rd.n,'"again" before the night ends keeps the same night');
