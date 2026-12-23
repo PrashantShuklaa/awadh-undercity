@@ -10,6 +10,7 @@ Scripts that turn OpenStreetMap data into the game's map. Plan: `docs/lucknow-ma
 | `evidence.py` | OSM things that name their area ("Hazratganj Police Station", an address saying "Mahanagar"), into `cache/area_evidence.json`. `areas.py` draws the approximate lines through them and prints how many land in the area they name (`AREAS_HOLDOUT=1` keeps half back for a fair score). |
 | `roads.py` | Builds `data/roads.json`: the main roads outside the core as one network, joined to the core's roads. |
 | `streets.py` | The smaller streets and galis outside the core as one network joined to the main roads (`cache/streets_out.json`): width, one-way, and the look of the neighbourhood (old, planned colony, edge of town). `tiles.py` writes them into the region files (key `_s`), so the game loads them with the tiles. |
+| `flyovers.py` | Height along every flyover outside the core (`data/flyovers.json`): ramps, pillars that keep off the roads below, open parapets where raised roads join. The game draws them (`flyTile`) and rides on them (`flyH`). |
 | `water.py` | Builds `data/water.json`: the Gomti's water area, lakes, canals and the riverfront park. |
 | `landmarks.py` | Builds `data/landmarks.json`: each game landmark (LMN in `src/game.js`) next to its real OSM position (`landmarks_real.json`). |
 | `names.json`, `names_check.py` | Invented names for shops, malls, memorials and game-only places, and a check that no real place in the box uses them. |
@@ -36,6 +37,7 @@ uv run src/map/water.py        # river, lakes, canals -> data/water.json
 python3 src/map/landmarks.py   # game landmarks vs real -> data/landmarks.json
 uv run src/map/bfetch.py       # building outlines and land use
 uv run src/map/streets.py      # smaller streets (after fetch, roads, relocate)
+uv run src/map/flyovers.py     # flyover heights (after roads, streets)
 uv run src/map/buildings.py    # outer buildings (after roads, water, relocate, streets)
 uv run src/map/tiles.py        # outer tiles, land, world.json (after roads.py, water.py, buildings.py)
 uv run src/map/find.py Daliganj   # where is it?
