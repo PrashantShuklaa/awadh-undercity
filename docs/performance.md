@@ -79,3 +79,10 @@ Simulated phone (CPU 6× slower), all 13 spots of `tools/phone-test`:
 - Low (default on Android): 81k-347k triangles, 32-95 draws, longest frame 71 ms.
 - Ultra (default on iPhone and iPad): 179k-666k triangles, 70-200 draws, longest frame 125 ms.
 - After changing one of our models run `node pack.mjs <name>`, or the phone shows the old light version.
+
+## Smaller streets (#10, 24 Dec)
+5,900 km of lanes and 430,000 more houses outside the old city.
+- The streets of a region come with its tile file and leave with it (`stAdd`, `stDrop`): about 600-2,300 pieces in memory instead of 92,000. Nothing more to load at start.
+- Main roads stay whole; a chain of short pieces for route finding exists only while the lanes are loaded. Route search: 0.2 ms nearby, 3 ms across the city.
+- Race routes look away from the lanes (`NOD`), so they are the same for everyone.
+- Simulated phone (4x slower), 90 km/h through Gomti Nagar, Indira Nagar and Alambagh: median 16.7 ms, 99% 23 ms, worst 40 ms, no frame over 50 ms. 100-110k triangles, 37-45 draws.
