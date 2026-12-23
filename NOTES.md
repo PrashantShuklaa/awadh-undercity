@@ -23,3 +23,4 @@ Phones: empty instanced pools are taken off the draw list (`poolSweep`), the old
 
 ## Opening time (Dec 2026)
 Large json files also lie in `data/` as `.jz` (gzip, made by `src/jz.py` in `mk.sh`, names go into the build); `getJ` takes those first. Atlas pictures are webp and are unpacked with `createImageBitmap` off the main thread. `eFar` skips roads by their box in ramp and cart placement. The feel panel ends with "load … s: files … s": files = waiting for the network, the rest is the phone.
+Phones draw far fewer triangles: `LOD` for phones is [-20,150] (full detail only in the block you stand in), so the middle version in the .mbin has to look right near by; `pack.mjs` keeps colours apart and lit letters fine. `behind`/`bhdSet` leave out street things behind the camera (foliage runs again after a turn of 30 degrees), `liteG` thins the carts, police, barriers, rails and lamps.
