@@ -19,3 +19,4 @@ Crowd frame 14. No state emblem (a carved flower wheel stands in its place), sta
 
 ## Speed (Dec 2026)
 Solid outlines are looked up through a 24 m grid (`solNear`); never loop over `C.solid` in the ride. Landmark detail falls at `LOD` metres (desktop 95/320, phone 65/220), in fights as well, except for a landmark that is being broken. Parked old-city vehicles are only drawn west of x=-900.
+Phones: empty instanced pools are taken off the draw list (`poolSweep`), the old city style crowd uses 8 figures, the rider's shirt moves every second picture, and a smaller picture that brings no speed is taken back (`PRT`). The "Bike ka feel" panel shows where the frame time goes; ask for a screenshot of it. "rest" is time outside our code, mostly the graphics chip.
