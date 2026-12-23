@@ -80,7 +80,8 @@ def shellb(m,w,d,H,c,roof='#cdbd9e'):
                 yc=(y0+y1)/2; wy,wz=min(.75,(y1-y0)*.25),(z1-z0); a0,a1,b0,b1=yc-wy,yc+wy,z0+wz*.3,z0+wz*.78; X=q*w/2
                 W=[(X,y0,z0),(X,y1,z0),(X,y1,z1),(X,y0,z1),(X,a0,b0),(X,a1,b0),(X,a1,b1),(X,a0,b1)]; m.add(W,[F(f) for f in ((0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7))],c,0,PL)
                 m.add([(X-q*.12,a0,b0),(X-q*.12,a1,b0),(X-q*.12,a1,b1),(X-q*.12,a0,b1)],[F((0,1,2,3))],'#4a5a60' if k else '#7a5a3c',.5,WH); m.box(X+q*.06,yc,b1+.05,.2,wy*2+.4,.16,PK,0,ST); m.box(X+q*.06,yc,b0-.14,.24,wy*2+.3,.14,PK,0,ST)
-        for k in range(1,nz+1): m.box(q*w/2+q*.05,d/2,H*k/nz-.12,.2,d,.24,PK,0,ST); m.add(V,[(3,7,6,2)],roof,0,RF); solL(m,-a,a,0,d,H+1)
+        for k in range(1,nz+1): m.box(q*w/2+q*.05,d/2,H*k/nz-.12,.2,d,.24,PK,0,ST)
+    m.add(V,[(3,7,6,2)],roof,0,RF); solL(m,-a,a,0,d,H+1)
 def ganj(m,w,fl=1,up='arch',c=CR,t=PK,gf=4.7,fh=4.3,d=15,ped=True,gold=True,signs=None,ns=None,bw=3.4,base=True):
     ns=ns or max(1,round(w/6)); b=w/ns; hs=gf-1.55; H=gf+fl*fh; shellb(m,w,d,H,c); 
     if base:
