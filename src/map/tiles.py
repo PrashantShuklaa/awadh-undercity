@@ -4,7 +4,7 @@
 # ///
 """Build the tiles outside Ricky's core: data/o_<ri>_<rj>.json and data/world.json.
 
-    uv run src/map/tiles.py        (after roads.py, water.py, streets.py, buildings.py)
+    uv run src/map/tiles.py        (after roads.py, water.py, streets.py, flyovers.py, buildings.py)
 
 The new tiles use the same format as the core tiles (data/r_*.json), so the game streams,
 draws and drives on them with the same code. Ricky's r_*.json files are not touched.
@@ -30,7 +30,7 @@ from collections import defaultdict
 import mapbox_earcut as earcut
 import numpy as np
 from shapely.geometry import LineString, MultiPolygon, Point, Polygon, box
-from shapely.ops import unary_union
+from shapely.ops import substring, unary_union
 from shapely.strtree import STRtree
 
 from proj import BOX, CORE, TILE
@@ -103,11 +103,24 @@ def main():
 
     # road ribbons: new main roads + core roads that run outside the core's tiles
     pieces = []   # (centre line, width, class 0-2 like roads.json, two-way)
-    for c, o, w, n, a, b, p, *rest in roads['edges']:
-        pieces.append((LineString(list(zip(p[0::2], p[1::2]))), w, c, not o, 0))
+    fly = json.load(open(os.path.join(DATA, 'flyovers.json')))['e']
+    for i, (c, o, w, n, a, b, p, *rest) in enumerate(roads['edges']):
+        ln = LineString(list(zip(p[0::2], p[1::2])))
+        if str(i) not in fly:
+            pieces.append((ln, w, c, not o, 0)); continue
+        st, hs = fly[str(i)][:2]          # flyover: only the part on the ground is road here, below the deck it is dusty ground (look 9)
+        k = 0
+        while k < len(hs) - 1:
+            up = max(hs[k], hs[k + 1]) > .12; e = k
+            while e < len(hs) - 1 and (max(hs[e], hs[e + 1]) > .12) == up:
+                e += 1
+            q = substring(ln, k * st, min(ln.length, e * st))
+            if q.geom_type == 'LineString' and q.length > .5:
+                pieces.append((q, w, c, not o, 9 if up else 0))
+            k = e
     streets = json.load(open(os.path.join(HERE, 'cache', 'streets_out.json')))
     for c, o, w, n, a, b, p, look in streets['edges']:
-        pieces.append((LineString(list(zip(p[0::2], p[1::2]))), w, c, False, look + 1))      # last: 0 main road, 1 old, 2 planned, 3 edge of town
+        pieces.append((LineString(list(zip(p[0::2], p[1::2]))), w, c, False, look + 1))      # last: 0 main road, 1 old, 2 planned, 3 edge of town, 9 under a flyover
     for e in city['edges']:
         c, o, w, n, a, b, p = e[:7]
         x = e[7] if len(e) > 7 else 0
@@ -147,7 +160,7 @@ def main():
             bl = btile.get((i, j), [])
             if not near and wet.is_empty and not bl:
                 continue
-            main = unary_union([l.buffer(w / 2, quad_segs=3, cap_style='flat') for l, w, c, _, lk in near if c <= 2]) if near else Polygon()
+            main = unary_union([l.buffer(w / 2, quad_segs=3, cap_style='flat') for l, w, c, _, lk in near if c <= 2 and lk != 9]) if near else Polygon()
             lane = unary_union([l.buffer(w / 2, quad_segs=2) for l, w, c, _, lk in near if lk == 2]) if near else Polygon()
             minor = unary_union([l.buffer(w / 2, quad_segs=2, cap_style='round' if lk else 'flat') for l, w, c, _, lk in near if c >= 3 and lk != 2]) if near else Polygon()
             # round ends so junctions close up
@@ -156,10 +169,10 @@ def main():
             main = main.intersection(rect)
             lane = clean(lane.difference(main).intersection(rect))
             minor = minor.union(ends).difference(main).difference(lane).intersection(rect)
-            walk = unary_union([l.buffer(w / 2 + WALK, quad_segs=3, cap_style='flat') for l, w, c, _, lk in near if c <= 1]) if near else Polygon()
+            walk = unary_union([l.buffer(w / 2 + WALK, quad_segs=3, cap_style='flat') for l, w, c, _, lk in near if c <= 1 and lk != 9]) if near else Polygon()
             walk = clean(walk.difference(allroad).difference(river).intersection(rect))
             wet = clean(wet.difference(allroad.buffer(1.0)))   # bridges: no water under the deck
-            verge = unary_union([l.buffer(w / 2 + (WALK if c <= 1 else 0) + VERGE, quad_segs=2, cap_style='flat') for l, w, c, _, lk in near if not lk] + [l.buffer(w / 2 + 1.4, quad_segs=1, cap_style='flat') for l, w, c, _, lk in near if lk in (1, 3)]) if near else Polygon()
+            verge = unary_union([l.buffer(w / 2 + (WALK if c <= 1 else 0) + VERGE, quad_segs=2, cap_style='flat') for l, w, c, _, lk in near if not lk] + [l.buffer(w / 2 + 1.4, quad_segs=1, cap_style='flat') for l, w, c, _, lk in near if lk in (1, 3, 9)]) if near else Polygon()
             verge = clean(verge.difference(allroad).difference(walk).difference(river).intersection(rect))
             main, minor = clean(main), clean(minor)
             g, k, l, m = [], [], [], []
@@ -189,7 +202,7 @@ def main():
                     k.append([0.14, 1, b64([min(65535, max(0, v)) for v in segs], 'H')])
             # centre dashes on two-way main roads
             for ln, w, c, two, lk in near:
-                if c > 1 or not two or w < 8:
+                if c > 1 or not two or w < 8 or lk == 9:
                     continue
                 part = ln.intersection(rect)
                 for s in (part.geoms if hasattr(part, 'geoms') else [part]):
@@ -212,7 +225,8 @@ def main():
                 ca, sa = math.cos(b[2]), math.sin(b[2])
                 f0 = -b[4] / 2 + (3.0 if b[12] == 2 else 0)              # a yard may hold a tree
                 foot.append(Polygon([(b[0] + ca * u - sa * v, b[1] + sa * u + ca * v) for u, v in ((-b[3] / 2, f0), (b[3] / 2, f0), (b[3] / 2, b[4] / 2), (-b[3] / 2, b[4] / 2))]).buffer(.7 if b[12] == 2 else 1.5))
-            keep_out = unary_union([allroad.buffer(1.5), walk, river] + foot) if near else unary_union([river] + foot)
+            deck = unary_union([l.buffer(w / 2 + 2.5, quad_segs=2) for l, w, c, _, lk in near if lk == 9]) if near else Polygon()
+            keep_out = unary_union([allroad.buffer(1.5), walk, river, deck] + foot) if near else unary_union([river] + foot)
             for ln, w, c, _, lk in near:
                 gap = TREE_GAP.get(c) if not lk else {2: 34, 3: 60}.get(lk)
                 if not gap:
@@ -254,7 +268,7 @@ def main():
                     L = math.hypot(b.x - a.x, b.y - a.y) or 1
                     dx, dz = (b.x - a.x) / L, (b.y - a.y) / L
                     x, z = a.x - dz * side * (w / 2 + .15), a.y + dx * side * (w / 2 + .15)
-                    if rect.contains(Point(x, z)) and not allroad.contains(Point(x, z)):
+                    if rect.contains(Point(x, z)) and not allroad.contains(Point(x, z)) and not deck.contains(Point(x, z)):
                         trees.append([4, round(x, 1), round(z, 1), 1, round(math.atan2(dx, dz), 2)])
                     d += 31
             # river walls
