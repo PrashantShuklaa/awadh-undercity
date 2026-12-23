@@ -6,3 +6,9 @@ Built after that (`src/blender/cb2.py`, models cba, cbb, cbc, cbd, cbe, cbf and 
 Edit `src/game.js` directly now; `src/steps/cbag2.py` only records how it was wired.
 Not built: the white chhatri with a golden statue (place unknown).
 No brands, no faces, no emblems, no phone numbers.
+
+## Hazratganj (from Ricky's street video, Dec 2026)
+`src/blender/hz.py` (models hza, hzb, hzc, hzd; `ONLY=hza` builds one), wiring `src/steps/hz.py`. Road frame 7 (BLW/BLU): t runs from the flag mast crossing north-west, 850 m; o>0 is the north-east side.
+Row function `ganj()` makes the cream and pink arcaded front, `front()` a lit shop with a black board. All names on boards are invented.
+Night: anything on layer WH (30) with gl above .87 glows (shop glass, sign letters, lanterns).
+Crowd frame 13 and carts use frame 7.
