@@ -20,3 +20,6 @@ Crowd frame 14. No state emblem (a carved flower wheel stands in its place), sta
 ## Speed (Dec 2026)
 Solid outlines are looked up through a 24 m grid (`solNear`); never loop over `C.solid` in the ride. Landmark detail falls at `LOD` metres (desktop 95/320, phone 65/220), in fights as well, except for a landmark that is being broken. Parked old-city vehicles are only drawn west of x=-900.
 Phones: empty instanced pools are taken off the draw list (`poolSweep`), the old city style crowd uses 8 figures, the rider's shirt moves every second picture, and a smaller picture that brings no speed is taken back (`PRT`). The "Bike ka feel" panel shows where the frame time goes; ask for a screenshot of it. "rest" is time outside our code, mostly the graphics chip.
+
+## Opening time (Dec 2026)
+Large json files also lie in `data/` as `.jz` (gzip, made by `src/jz.py` in `mk.sh`, names go into the build); `getJ` takes those first. Atlas pictures are webp and are unpacked with `createImageBitmap` off the main thread. `eFar` skips roads by their box in ramp and cart placement. The feel panel ends with "load … s: files … s": files = waiting for the network, the rest is the phone.
