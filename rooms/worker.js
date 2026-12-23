@@ -43,7 +43,7 @@ export default{async fetch(req,env){
   /* public rooms: /q answers which room to join, /h/ID is that room (hall.js) */
   const q=u.pathname==='/q',h=u.pathname.match(/^\/h\/([A-Z0-9]{6})$/);
   if(q||h){if(o&&!OK.test(o))return new Response('no',{status:403});
-    if(q){const r=await env.LOBBY.get(env.LOBBY.idFromName('lobby')).fetch('https://l/pick?last='+encodeURIComponent(u.searchParams.get('last')||''));return new Response(r.body,{headers:{'content-type':'application/json','cache-control':'no-store','Access-Control-Allow-Origin':o||'*'}})}
+    if(q){const r=await env.LOBBY.get(env.LOBBY.idFromName('lobby')).fetch('https://l/pick?last='+encodeURIComponent(u.searchParams.get('last')||'')+(u.searchParams.get('peek')?'&peek=1':''));return new Response(r.body,{headers:{'content-type':'application/json','cache-control':'no-store','Access-Control-Allow-Origin':o||'*'}})}
     if(req.headers.get('Upgrade')!=='websocket')return new Response('websocket only',{status:426});
     const to=new URL(req.url);to.searchParams.set('h',h[1]);return env.HALL.get(env.HALL.idFromName(h[1])).fetch(new Request(to,req))}
   /* profiles, boards, league, races, reminder (yodha.js) */

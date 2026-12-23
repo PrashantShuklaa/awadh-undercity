@@ -10,12 +10,15 @@ const clean=s=>String(s||'').replace(/[<>&"'\\]/g,'').slice(0,12).trim();
 const num=(v,a,b)=>{v=+v;return Number.isFinite(v)?Math.min(b,Math.max(a,v)):0},int=(v,a,b)=>Math.floor(num(v,a,b));
 const pidOf=async u=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('yodha:'+u)))].slice(0,5).map(b=>b.toString(16).padStart(2,'0')).join('');
 /* shortest honest time of each race in seconds (length / 60 m/s), same order as RACES in the game */
-const RMIN=[18,18,18,18,18,18,18,16,18,8,18];
+const RMIN=[18,18,18,18,18,18,18,16,18,8,18, 18,18,18,18,18,25,32,36,18,18,18,36,18,36,18];
 const WORDS='aam aloo anda baarish badal bagh bandar basant billi boond chaand chai chand chidiya chowk chutney daal dahi darwaza dhaga dhol diya dost duniya elaichi gaadi gali ganna gend ghadi ghanta ghar gulab haathi hari haveli hawa imli jalebi jheel jhula kabab kachori kagaz kamal kathal khat kheer khidki kisaan kitab koyal kulfi kurta lassi laddu lal lehar machli makhan mala mandir masala matka mausam meetha mela mithai mor moti munna nadi namak naav neem neela paan pahad pakora palang pankha patang patta peela pehla phool pul pulao raja raat rang rasta rickshaw roti sabzi safar saaf samosa sarson seb sehra shaam shahad sheher sher sikka sitara sona sooraj subah surahi talab tamatar tanga taara tarbooz thali tikki topi toofan tota ujala'.split(' ');
 const BOTN=['Guddu','Chhotu','Tiwari Chacha','Pappu','Munna Bhai','Rinku','Sharma Ji','Lallan','Chaubey Ji','Bittu','Mishra Ji','Pinky','Kallu','Raju','Sonu','Babloo','Verma Ji','Golu','Nanhe','Shabnam'];
 const seed=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return(h>>>0)/4294967296}};
-/* computer players fill a league up to 20: the same ones for everybody, and they earn through the week */
-const bots=(w,tier,g,n,part)=>{const r=seed(w+':'+tier+':'+g);r();r();const base=[700,1800,4200,8500,15000][tier];return Array.from({length:Math.max(0,20-n)},(_,i)=>{const q=base*(.12+1.5*r()*r()),e=.7+.6*r();return{n:BOTN[i],v:Math.round(q*Math.pow(part,e)),b:1}})};
+/* Only real people for now. With BOTS on, computer players fill a league up to 20: the same ones for everybody, earning through the week */
+const BOTS=false;
+/* a quarter of the league goes up and a quarter down, at most 5; nobody moves while there are fewer than 4 */
+const moves=n=>({up:Math.min(5,Math.floor(n/4)),dn:n>=8?Math.min(5,Math.floor(n/4)):0});
+const bots=(w,tier,g,n,part)=>{if(!BOTS)return[];const r=seed(w+':'+tier+':'+g);r();r();const base=[700,1800,4200,8500,15000][tier];return Array.from({length:Math.max(0,20-n)},(_,i)=>{const q=base*(.12+1.5*r()*r()),e=.7+.6*r();return{n:BOTN[i],v:Math.round(q*Math.pow(part,e)),b:1}})};
 
 export class Player extends DurableObject{
   constructor(ctx,env){super(ctx,env);ctx.blockConcurrencyWhile(async()=>{this.p=(await ctx.storage.get('p'))||null})}
@@ -24,7 +27,7 @@ export class Player extends DurableObject{
   /* a day played: the next day adds one; one missed day a week is forgiven */
   touch(now){const p=this.p,d=dayN(now);if(p.d===d)return;const gap=d-(p.d||0);if(gap===1)p.s=(p.s||0)+1;else if(gap===2&&p.s&&p.o!==week(now)){p.o=week(now);p.s++}else p.s=1;p.d=d;p.b=Math.max(p.b||0,p.s)}
   /* a week is over: ask the league how it ended, once */
-  async settle(now){const p=this.p,w=week(now);if(p.w===w)return;if(p.w!=null&&p.g!=null&&p.wr>0){const L=await this.board(`lg:${p.w}:${p.t}`).league(p.w,p.t,p.g,this.pid,1).catch(()=>null);if(L&&L.me){const to=L.me<=5?Math.min(4,p.t+1):L.me>15?Math.max(0,p.t-1):p.t;p.res={w:p.w,r:L.me,a:p.t,z:to};p.t=to}}p.w=w;p.g=null;p.wr=0;p.wk=0}
+  async settle(now){const p=this.p,w=week(now);if(p.w===w)return;if(p.w!=null&&p.g!=null&&p.wr>0){const L=await this.board(`lg:${p.w}:${p.t}`).league(p.w,p.t,p.g,this.pid,1).catch(()=>null);if(L&&L.me){const to=L.me<=L.up?Math.min(4,p.t+1):L.me>L.L.length-L.dn?Math.max(0,p.t-1):p.t;p.res={w:p.w,r:L.me,n:L.L.length,a:p.t,z:to};p.t=to}}p.w=w;p.g=null;p.wr=0;p.wk=0}
   async run(a,u,o){const now=NOW();this.pid=this.pid||await pidOf(u);let p=this.p;
     if(!p){/* first time here: what the phone already knows is taken over, within reason */p=this.p={n:'',k:int(o.k,0,3000),s:int(o.s,0,60),d:int(o.d,0,dayN(now)),b:0,t:0,mo:-1,own:[],w:week(now),g:null,wr:0,wk:0,rv:2500,kv:120,bt:now};if(dayN(now)-p.d>2)p.s=0}
     if(o.n!=null)p.n=clean(o.n)||p.n;if(Array.isArray(o.own))p.own=[...new Set([...p.own,...o.own.map(x=>clean(x)).filter(Boolean)])].slice(0,60);if(o.look&&typeof o.look==='object')p.lk={tr:int(o.look.tr,0,20),fr:int(o.look.fr,0,20),pt:int(o.look.pt,0,20)};
@@ -52,7 +55,7 @@ export class Board extends DurableObject{
   /* smallest first (times) */
   top(id,k=5){const L=this.rows('SELECT id,n,v FROM r ORDER BY v,t LIMIT ?',k),all=this.rows('SELECT COUNT(*) c FROM r')[0].c,m=this.rows('SELECT v,t FROM r WHERE id=?',id)[0];return{L:L.map(r=>({n:r.n,v:r.v,me:r.id===id?1:0})),all,me:m?this.rows('SELECT COUNT(*) c FROM r WHERE v<? OR (v=? AND t<?)',m.v,m.v,m.t)[0].c+1:0,v:m?m.v:0}}
   async join(id,n,v,g){if(g==null){const c=this.rows('SELECT COUNT(*) c FROM r')[0].c;g=Math.floor(c/20)}this.q.exec('INSERT INTO r(id,n,v,g,t) VALUES(?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET n=excluded.n,v=excluded.v,t=excluded.t',id,n,v,g,NOW());await this.keep(30);return this.rows('SELECT g FROM r WHERE id=?',id)[0].g}
-  league(w,tier,g,id,part){const R=this.rows('SELECT id,n,v FROM r WHERE g=? ORDER BY v DESC LIMIT 20',g).map(r=>({n:r.n,v:r.v,me:r.id===id?1:0}));if(!R.length)return{L:[],me:0};const L=[...R,...bots(w,tier,g,R.length,part)].sort((a,b)=>b.v-a.v);return{L,me:L.findIndex(r=>r.me)+1}}
+  league(w,tier,g,id,part){const R=this.rows('SELECT id,n,v FROM r WHERE g=? ORDER BY v DESC LIMIT 20',g).map(r=>({n:r.n,v:r.v,me:r.id===id?1:0}));if(!R.length)return{L:[],me:0};const L=[...R,...bots(w,tier,g,R.length,part)].sort((a,b)=>b.v-a.v);return{L,me:L.findIndex(r=>r.me)+1,...moves(L.length)}}
   async bump(m,rs,id){this.q.exec('INSERT INTO r(id,v,g,t) VALUES(?,?,0,?) ON CONFLICT(id) DO UPDATE SET v=v+excluded.v','m'+m,rs,NOW());this.q.exec('INSERT OR IGNORE INTO r(id,v,g,t) VALUES(?,?,1,?)','p'+m+':'+id,m,NOW());await this.keep(30)}
   mohs(){const c={};for(const r of this.rows('SELECT v,COUNT(*) c FROM r WHERE g=1 GROUP BY v'))c[r.v]=r.c;return this.rows('SELECT id,v FROM r WHERE g=0 ORDER BY v DESC').map(r=>({m:+r.id.slice(1),v:r.v,c:c[+r.id.slice(1)]||1}))}
   /* races: the 20 best runs with their recording */
