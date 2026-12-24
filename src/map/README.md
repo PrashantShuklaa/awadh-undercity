@@ -11,6 +11,7 @@ Scripts that turn OpenStreetMap data into the game's map. Plan: `docs/lucknow-ma
 | `evidence.py` | OSM things that name their area ("Hazratganj Police Station", an address saying "Mahanagar"), into `cache/area_evidence.json`. `areas.py` draws the approximate lines through them and prints how many land in the area they name (`AREAS_HOLDOUT=1` keeps half back for a fair score). |
 | `roads.py` | Builds `data/roads.json`: the main roads outside the core as one network, joined to the core's roads. |
 | `streets.py` | The smaller streets and galis outside the core as one network joined to the main roads (`cache/streets_out.json`): width, one-way, and the look of the neighbourhood (old, planned colony, edge of town). `tiles.py` writes them into the region files (key `_s`), so the game loads them with the tiles. |
+| `bus_routes.py` | City bus routes along the real roads, into `data/bus_routes.json`: two tables (stops, routes) edited by hand. Buses carry the number of a route that runs on their road. |
 | `road_check.py` | Compares every road name in the game with OpenStreetMap and lists the ones that differ. |
 | `road_state.py` | Which roads have potholes and which are kept smooth, into `data/road_state.json`. Two lists at the top of the file, edited by hand, each entry with its source; all other roads only get cracks and tar patches. |
 | `skyline.py` | Run after `tiles.py`: tall offices and apartment towers along Shaheed Path, round Ekana, in Golf City and Gomti Nagar Extension, no weathered houses there. Changes only the region files it touches. |
