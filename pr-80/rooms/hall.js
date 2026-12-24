@@ -7,7 +7,7 @@ const setup=env=>{NIGHT=+env.NIGHT_MS||FULL};
 const KEYS=['hero','didi','aunty','uncle','jacket'];
 const clean=s=>String(s||'').replace(/[<>&"'\\]/g,'').slice(0,12).trim();
 const num=(v,a,b)=>{v=+v;return Number.isFinite(v)?Math.min(b,Math.max(a,v)):0};
-const look=s=>{let av;try{av=JSON.parse(s||'null')}catch(e){}if(!av||typeof av!=='object')return null;const o={};for(const k of['tp','pt','ht','gl','gm','tl','mo','fr','tr','bp'])o[k]=Number.isInteger(av[k])&&av[k]>=-1&&av[k]<40?av[k]:-1;return o};
+export const look=s=>{let av;try{av=JSON.parse(s||'null')}catch(e){}if(!av||typeof av!=='object')return null;const o={};for(const k of['tp','pt','ht','gl','gm','tl','mo','fr','tr','bp'])o[k]=Number.isInteger(av[k])&&av[k]>=-1&&av[k]<40?av[k]:-1;return o};
 const code=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),v=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[v%32]).join('');
 
 /* rooms known: id -> {n players, e end of the night, t last word from it, r seats promised but not taken yet: [until, ticket]}.
