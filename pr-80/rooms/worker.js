@@ -6,7 +6,7 @@ const OK=/^https:\/\/((?:sssricky97|prashantshuklaa)\.github\.io|[a-z0-9-]+\.cla
 const KEYS=['hero','didi','aunty','uncle','jacket'],MAX=4;
 const clean=s=>String(s||'').replace(/[<>&"'\\]/g,'').slice(0,12).trim();
 /* what friends may tell each other; hi, join, bye, full and pong only ever come from here. HOST: only from the one who started the room */
-const PASS=new Set(['s','g','hit','me','go','end','rgo','rdy','rcd','r','rf','call','kw','come']),HOST=new Set(['g','go','end','rgo','rcd']);
+const PASS=new Set(['s','g','hit','me','go','end','rgo','rdy','rcd','r','rf','rk','call','kw','come']),HOST=new Set(['g','go','end','rgo','rcd']);
 export class Room{
   constructor(ctx,env){this.ctx=ctx;this.C=new Map();this.P=new Map();ctx.blockConcurrencyWhile(async()=>{this.R=(await ctx.storage.get('race'))||null;this.S=(await ctx.storage.get('ser'))||null})}
   info(){return this.ctx.getWebSockets().map(w=>w.deserializeAttachment()).filter(Boolean)}
