@@ -19,6 +19,8 @@ export class Lobby{
     for(const[k,v]of this.R)if(now-v.t>15*60e3||!v.n&&!(v.r||[]).some(t=>t[0]>now))this.R.delete(k);
     if(u.pathname==='/up'){const o=this.R.get(id),at=+u.searchParams.get('at'),K=(u.searchParams.get('k')||'').split(',');if(o&&o.at>at)return new Response('old');this.R.set(id,{n:+u.searchParams.get('n'),e:+u.searchParams.get('e'),t:now,at,r:(o?.r||[]).filter(t=>t[0]>now&&!K.includes(t[1]))});await this.save();return new Response('ok')}
     if(u.searchParams.get('peek')){let n=0,k=0;for(const v of this.R.values())if(v.n){n+=v.n;k++}return Response.json({n,rooms:k})}
+    /* quick race: whoever comes within 14 s gets the same friend room */
+    if(u.pathname==='/race'){const q=this.Q;if(q&&now-q.t<14e3&&q.n<4)q.n++;else this.Q={c:code(),t:now,n:1};return Response.json({c:this.Q.c,n:this.Q.n,left:Math.max(0,this.Q.t+14e3-now)})}
     const last=u.searchParams.get('last');let b=null,bn=-1;
     for(const[k,v]of this.R){v.r=(v.r||[]).filter(t=>t[0]>now);const n=v.n+v.r.length;if(n>=MAX||v.e-now<Math.min(LATE,NIGHT/4)&&k!==last)continue;if(k===last){b=k;break}if(n>bn){bn=n;b=k}}
     if(!b){b=code();this.R.set(b,{n:0,e:now+NIGHT,t:now,r:[]})}
