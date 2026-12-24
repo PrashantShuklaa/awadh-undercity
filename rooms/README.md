@@ -17,6 +17,7 @@ If a worker called `awadh-rooms` already runs without this `wrangler.toml`, try 
 **Tests** (in another terminal: `npx wrangler dev --var TEST:1`)
 ```
 node tools/rooms-test.mjs
+node tools/friends-test.mjs
 node tools/yodha-test.mjs
 ```
 
