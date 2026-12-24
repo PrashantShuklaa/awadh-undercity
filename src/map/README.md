@@ -12,6 +12,7 @@ Scripts that turn OpenStreetMap data into the game's map. Plan: `docs/lucknow-ma
 | `roads.py` | Builds `data/roads.json`: the main roads outside the core as one network, joined to the core's roads. |
 | `streets.py` | The smaller streets and galis outside the core as one network joined to the main roads (`cache/streets_out.json`): width, one-way, and the look of the neighbourhood (old, planned colony, edge of town). `tiles.py` writes them into the region files (key `_s`), so the game loads them with the tiles. |
 | `road_state.py` | Which roads have potholes and which are kept smooth, into `data/road_state.json`. Two lists at the top of the file, edited by hand, each entry with its source; all other roads only get cracks and tar patches. |
+| `skyline.py` | Run after `tiles.py`: tall offices and apartment towers along Shaheed Path, round Ekana, in Golf City and Gomti Nagar Extension, no weathered houses there. Changes only the region files it touches. |
 | `flyovers.py` | Height along every flyover outside the core (`data/flyovers.json`): ramps, pillars that keep off the roads below, open parapets where raised roads join. The game draws them (`flyTile`) and rides on them (`flyH`). |
 | `water.py` | Builds `data/water.json`: the Gomti's water area, lakes, canals and the riverfront park. |
 | `landmarks.py` | Builds `data/landmarks.json`: each game landmark (LMN in `src/game.js`) next to its real OSM position (`landmarks_real.json`). |
