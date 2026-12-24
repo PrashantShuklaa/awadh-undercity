@@ -65,7 +65,8 @@ def board(m, x, z, w, h, y, tint, lines):
     """Hoarding on one post: lines = (text, height, colour)."""
     with m.at(x, 0, z):
         m.lathe([(.4, 0), (.4, y + .2)], 8, PLAIN, 0x9aa0a2, .3); m.box(0, 0, w, .7, y, y + h, PLAIN, 0x26282c); m.box(0, .37, w - .6, .06, y + .3, y + h - .3, PLAIN, tint, .9)
-        for t, k, c, yy in lines: m.text(t, 0, .45, y + yy, k, c, .05, gloss=.96)
+        for t, k, c, yy in lines:
+            k = min(k, (w - 1.2) / (len(t) * .86)); m.text(t, 0, .45, y + yy, k, c, .05, gloss=.96)
 
 
 def rect(m, a, b, c, d):
@@ -159,8 +160,8 @@ def fluted():
         x = -28 + i * 2.95; m.face([(x - .75, 4, 11.1), (x, 4, 12.3), (x, 33, 12.3), (x - .75, 33, 11.1)], PLAIN, W); m.face([(x, 4, 12.3), (x + .75, 4, 11.1), (x + .75, 33, 11.1), (x, 33, 12.3)], PLAIN, shade(W, .86))
     m.box(-6, 11.6, 47, 1.6, 33, 34.6, PLAIN, W); m.box(-29.2, 0, .6, 22, 0, 33, PLAIN, W)
     with m.at(20, 0, 3):
-        for f in range(10): m.lathe([(9, f * 3.5), (9, f * 3.5 + .5)], 16, PLAIN, 0x3d5a6c); m.lathe([(8.9, f * 3.5 + .5), (8.9, f * 3.5 + 3.5)], 16, GLASS, 0x5f9fc4, .75)
-        m.lathe([(9, 35), (10.6, 36), (10.6, 37), (7, 37.2), (7, 39), (0, 39.4)], 16, PLAIN, 0x8fb0c4); m.solid([(math.cos(t * math.tau / 8) * 9, math.sin(t * math.tau / 8) * 9) for t in range(8)])
+        for f in range(12): r0, r1 = (8.6 + max(0, f + q - 8) ** 1.5 * .38 for q in (0, 1)); m.lathe([(r0 + .1, f * 3.5), (r0 + .1, f * 3.5 + .5)], 16, PLAIN, 0x3f6a66); m.lathe([(r0, f * 3.5 + .5), (r1, f * 3.5 + 3.5)], 16, GLASS, 0x5fa89c, .75)
+        m.lathe([(11.6, 42), (11.8, 42.8), (10.8, 42.8), (0, 41)], 16, PLAIN, 0x9fc4bc); m.solid([(math.cos(t * math.tau / 8) * 9, math.sin(t * math.tau / 8) * 9) for t in range(8)])
     shops(m, -28, 10, 11.4, ['DASTARKHWAN', 'MEHFIL', 'AWADH EYES'], 4.4); m.box(2, 12.6, 8, .4, 13, 22, PLAIN, 0xc8323a, .9); m.text('DHOOM', 2, 12.85, 17, 1.2, 0xffffff, .05, gloss=.96); m.box(-8, 12.6, 7, .4, 11, 18, PLAIN, 0x14301c, .9); m.text('A', -8, 12.85, 12.6, 3.4, 0x5fe08a, .05, gloss=.96)
     rect(m, -29.5, 17, -11, 12)
     return m
@@ -234,12 +235,12 @@ def flats():
 
 
 # middle between the carriageways: ends, tubs and lamps close together or not, crossings (metres from the first end)
-LONG = [((8076.0, -1665.2), (7672.0, -1688.2), 1, (201,)), ((7638.0, -1689.0), (7383.0, -1692.9), 0, (65, 121, 171)), ((7373.0, -1693.3), (6930.0, -1705.0), 0, (44, 148, 214, 329))]
+LONG = [((8076.0, -1665.2), (7672.0, -1688.2), 1, (201,)), ((7638.0, -1689.0), (7383.0, -1692.9), 0, (65, 121, 171)), ((7373.0, -1693.3), (6930.0, -1705.0), 0, (44, 148, 214, 329)), ((8268.0, -1655.2), (8094.0, -1664.3), 1, (80, 91))]
 
 
 def _median(k):
-    """Median with a tall black and white kerb: tubs with shrubs, lamp posts wound in tricolour lights, yellow reflectors."""
-    (ax, az), (bx, bz), rich, cross = LONG[k]; L = math.dist((ax, az), (bx, bz)); m = Model(); W = (4.8, 2.4, 3.4)[k]; rnd = random.Random(7 + k); H = .62
+    """Median with a tall black and white kerb: tubs with shrubs, trees, lamp posts wound in tricolour lights, black solar lamps."""
+    (ax, az), (bx, bz), rich, cross = LONG[k]; L = math.dist((ax, az), (bx, bz)); m = Model(); W = (4.8, 2.4, 3.4, 4.4)[k]; rnd = random.Random(7 + k); H = .62
     gaps = [(-1e9, -L / 2)] + [(-L / 2 + q - 5, -L / 2 + q + 5) for q in cross] + [(L / 2, 1e9)]
     for (_, a), (b, _) in zip(gaps, gaps[1:]):
         if b - a < 8: continue
@@ -252,16 +253,23 @@ def _median(k):
                 for i in range(4): m.face([((i - 2) * W / 4, 0, .01), ((i - 1) * W / 4, 0, .01), ((i - 1) * W / 4, H + .02, .01), ((i - 2) * W / 4, H + .02, .01)], CONCRETE, 0x26262a if i % 2 else 0xf2f0ea)
         x = a + 4; j = 0; step = 8 if rich else 15
         while x < b - 2:
-            with m.at(x, H + .04, 0):
-                if j % 3 == 2:
+            big = rich and j % 9 == 4 and (k == 3 or x < -20)
+            with m.at(x, H + .04, 0, s=.68 if rich and j % 3 != 2 and not big else 1):
+                if big: m.tree(0, 0, .72)
+                elif rich and j % 3 == 2 and k == 0 and x > -80 and j % 2:          # black solar lamp post
+                    m.box(0, 0, .7, .55, 0, 1.6, PLAIN, 0x2c3036); m.box(0, 0, .34, .3, 1.6, 8.6, PLAIN, 0x23262b); limb(m, (0, 8.5, 0), (0, 9.2, 2), .07, .06, 0x23262b, 4); m.box(0, 2.1, .4, 1.1, 9.1, 9.25, PLAIN, 0xfff4d8, .97); [m.box(0, 0, .37, .33, 2.4 + i * 1.5, 2.46 + i * 1.5, PLAIN, 0x8a9096, roof=False) for i in range(4)]
+                elif j % 3 == 2:
                     m.box(0, 0, .5, .5, 0, .5, CONCRETE, 0xcfc8ba); m.lathe([(.11, .5), (.07, 9.2)], 6, PLAIN, 0x6a7072, .3)
                     for i in range(15): m.box(0, 0, .27, .27, 1.2 + i * .42, 1.42 + i * .42, PLAIN, 0x2f9a4a if i < 5 else 0xf6f4ee if i < 10 else 0xf08a24, .97, roof=False)
                     for s in (-1, 1): limb(m, (0, 9.1, 0), (0, 9.5, s * 1.9), .05, .04, 0x6a7072, 4); m.box(0, s * 2.1, .28, .75, 9.42, 9.54, PLAIN, 0xfff4d8, .97)
                 else:
-                    c = 0xb8322a if (j // 3) % 2 == 0 and rich else 0x2f7a3c; m.lathe([(.6, 0), (.82, 1.45), (.9, 1.45), (.9, 1.62), (.76, 1.62), (0, 1.5)], 9, PLAIN, c, .3)
+                    c = (0xb8322a, 0x2f7a3c, 0xd9a12a, 0xb8322a, 0x2f7a3c)[j % 5] if rich else 0x2f7a3c; m.lathe([(.6, 0), (.82, 1.45), (.9, 1.45), (.9, 1.62), (.76, 1.62), (0, 1.5)], 9, PLAIN, c, .3)
+                    if rich:
+                        for t in (90, -90):
+                            with m.at(turn=t): m.face([(math.cos(i * math.tau / 6) * .3, .85 + math.sin(i * math.tau / 6) * .3, .78) for i in range(6)], PLAIN, 0xf0e4c8)
                     for i in range(4):
                         t = i * 1.57 + j; q = .45 + rnd.random() * .4; px, py, pz = math.cos(t) * q, 2.6 + rnd.random(), math.sin(t) * q; limb(m, (0, 1.4, 0), (px, py, pz), .045, .025, 0x5a4632, 3)
-                        with m.at(px, py - .35, pz): u = .5 + rnd.random() * .2; m.lathe([(0, 0), (u, .4), (u * .85, .8), (0, 1.1)], 6, 25, (0x5f7f3e, 0x6f8f46, 0x4f6f38)[i % 3])
+                        with m.at(px, py - .35, pz): u = .5 + rnd.random() * .2; m.lathe([(0, 0), (u, .4), (u * .85, .8), (0, 1.1)], 6, 25, (0x8fb560, 0xf08aa8 if rich and j % 2 else 0x9cc26c, 0x7fa552)[i % 3])
             x += step; j += 1
         m.solid([(a, -W / 2), (b, -W / 2), (b, W / 2), (a, W / 2)])
     return m
@@ -275,3 +283,5 @@ EAST, WEST, WEST2 = _at(0), _at(1), _at(2)
 median_east = lambda: _median(0)
 median_west = lambda: _median(1)
 median_west2 = lambda: _median(2)
+START = _at(3)
+median_start = lambda: _median(3)

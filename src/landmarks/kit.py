@@ -21,6 +21,7 @@ class Model:
     def __init__(self):
         self.P, self.N, self.U, self.C, self.L, self.I = [], [], [], [], [], []
         self.solids = []        # outlines nothing can ride through (local metres)
+        self.trees = []         # places for the game's own trees: x, z, size
         self.M = np.eye(4)      # current placing; use at() to move, turn and scale parts
         self.stack = []
 
@@ -70,6 +71,9 @@ class Model:
             self.face([(a, y1, e), (b, y1, e), (b, y1, c), (a, y1, c)], tl, tt)
         if solid:
             self.solid([(a, c), (b, c), (b, e), (a, e)])
+
+    def tree(self, x, z, size=.8):
+        p = self._w((x, 0, z)); self.trees.append((float(p[0]), float(p[2]), size))
 
     def solid(self, pts):
         self.solids.append([tuple(float(v) for v in self._w((x, 0, z))[[0, 2]]) for x, z in pts])
