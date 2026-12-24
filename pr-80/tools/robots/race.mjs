@@ -1,6 +1,6 @@
 // How hard are the races? Four robot riders (child, casual, gamer, pro) ride them on the real bike physics with the keys of a player.
 //   python3 -m http.server 8000                 (in the repo, in another terminal; `cd tools/phone-test && npm install` once)
-//   node tools/robots/race.mjs [runs] [riders] [tracks] [http://localhost:8000/]      e.g.  2 casual,pro 0,1,5   or   1 casual all
+//   node tools/robots/race.mjs [runs] [riders] [tracks] [http://localhost:8000/]      e.g.  2 casual,pro 0,1,5   or   1 casual all   (100 + track = the same road on Ustad)
 // Prints for each level and rider: wins, average place, gap to the best rival, falls, time; and every track where somebody got stuck.
 import{createRequire}from'module';import{fileURLToPath}from'url';import{readFileSync}from'fs';
 const req=createRequire(new URL('../phone-test/package.json',import.meta.url)),puppeteer=req('puppeteer-core');
@@ -10,7 +10,7 @@ const b=await puppeteer.launch({executablePath:process.env.CHROME||'/Application
 const jobs=[],out=[];let N=26;
 async function page(){const c=await b.createBrowserContext(),p=await c.newPage();p.on('pageerror',e=>/localStorage/.test(e.message)||console.log('ERR',e.message));await p.evaluateOnNewDocument(()=>{try{localStorage.setItem('lr-gfx','"low"')}catch(e){}});await p.setViewport({width:480,height:270});await p.goto(URL_+'?turbo=5&clock=11:00');await p.waitForFunction('window.LR&&LR.ready===true&&(!window.LDC||LDC.ms)',{timeout:60000,polling:300});await p.evaluate(bot);await p.evaluate(()=>{LR.mnSet('race');LR.begin('race')});await p.waitForFunction('LR.G.mode==="play"',{timeout:30000});return p}
 async function run(p,j){await p.evaluate((i,k)=>robotRace(i,k),j.i,j.k);const t0=Date.now();for(;;){await wait(250);const r=await p.evaluate(()=>robotDone());if(r)return{...j,...r};if(Date.now()-t0>(+process.env.LIMIT||6e4)){if(process.env.SHOT)await p.screenshot({path:process.env.SHOT+j.i+j.k+'.png'});return{...j,err:'took too long: '+await p.evaluate(()=>robotState())}}}}
-const first=await page();N=await first.evaluate(()=>LR.RACES.length);const T=tracks==='all'?[...Array(N).keys()]:tracks.split(',').map(Number);
+const first=await page();N=await first.evaluate(()=>LR.RACES.length);const T=tracks==='all'?[...Array(N).keys()]:tracks==='ustad'?await first.evaluate(()=>LR.RACES.map((q,i)=>q.lv===2?100+i:0).filter(Boolean)):tracks.split(',').map(Number);
 for(let r=0;r<+runs;r++)for(const i of T)for(const k of who.split(','))jobs.push({i,k});
 await Promise.all([first,...Array(Math.max(0,Math.min(PAGES,jobs.length)-1)).fill(0)].map(async f=>{const p=f||await page();while(jobs.length)out.push(await run(p,jobs.shift()))}));
 const avg=(L,f)=>L.length?L.reduce((s,x)=>s+f(x),0)/L.length:0,ok=out.filter(r=>!r.err);
