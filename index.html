@@ -3986,7 +3986,7 @@ function mpFlyStep(dt){const J=MPK.T,f=TN.me;if(!J)return false;const q=MP.peers
 {const q=$('mpcard').querySelectorAll('button');const on=(e,f)=>e.addEventListener('pointerdown',v=>{v.preventDefault();v.stopPropagation();f()});on(q[0],()=>{const p=MPK.card;if(p)mpFly(p)});on(q[1],()=>{const p=MPK.card;if(p){p.mute=1;mpCardOff();mpNote(p.n+' ki awaaz band')}});on($('mpcall'),mpCall)}
 function mpUi(){if(MP.hall)return;const r=MP.st==='room'||MP.st==='conn';$('mp1').hidden=r;$('mp2').hidden=!r;$('mpcd').textContent=MP.code;
   const L=[{id:MP.id,n:AV.n||'Tum',k:RD,me:1},...MP.peers.values()].sort((a,b)=>a.id-b.id);
-  $('mpl').innerHTML=MP.st==='room'?L.map(p=>`<li><b>${(p.n||'').replace(/[<>&]/g,'')}</b><span>${(RIDERS[p.k]||p.k)}${p.me?' · tum':''}${p.id===MP.host?' · host 👑':''}</span></li>`).join(''):'';
+  $('mpl').innerHTML=MP.st==='room'?L.map(p=>`<li><b>${(p.n||'').replace(/[<>&]/g,'')}</b><span>${ydE(RIDERS[p.k])}${p.me?' · tum':''}${p.id===MP.host?' · host 👑':''}</span></li>`).join(''):'';
   const host=MP.on&&MP.id===MP.host;$('mpgo').hidden=!host;$('mprx').hidden=!host||!MP.peers.size;$('mpgo').disabled=!MP.peers.size;$('mpwait').hidden=!MP.on||host;
   $('mpgo').textContent=MP.peers.size?'Yuddh shuru karo ('+(MP.peers.size+1)+' log)':'Dost ka intezaar…';
   const b=$('mpb');if(b)b.querySelector('b').textContent=MP.on?'Room '+MP.code+' · '+(MP.peers.size+1)+' log':'Doston ke saath'}
