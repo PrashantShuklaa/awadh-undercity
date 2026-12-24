@@ -6,6 +6,7 @@ What each version brings. The plan for the coming ones is in the milestones on G
 - the film and Paul's "Switch!" from the first night (#219); phones stay cooler (#220)
 - one health bar for you and one for the place you protect, no hearts (#221); danavs adapt to how well it goes (#224)
 - rooms are never empty: computer fighters until real players come (#222)
+- the story before the first night: six picture cards, Guddu chacha tells it in Awadhi, Doom Raja answers; Skip at once, again from Settings (#233)
 
 ## v1.6 Roz Wapas (finished on the fork)
 - race of the week: one road, same bike for all, the run of whoever is just above you rides beside you (#215)
