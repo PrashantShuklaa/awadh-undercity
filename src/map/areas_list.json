@@ -367,47 +367,6 @@
     -3250
    ],
    "note": "Commercial hub (OSM landuse=commercial) round Kapoorthala Chauraha, inside Aliganj/Mahanagar"
-  },
-  {
-   "n": "Vibhuti Khand",
-   "hi": "विभूति खंड",
-   "ring": [
-    6560,
-    -2205,
-    6900,
-    -2222,
-    7193,
-    -2235,
-    7853,
-    -2270,
-    8385,
-    -2296,
-    8394,
-    -2085,
-    8340,
-    -1880,
-    8283,
-    -1665,
-    8222,
-    -1440,
-    8150,
-    -1180,
-    8085,
-    -960,
-    7975,
-    -958,
-    7747,
-    -1005,
-    7400,
-    -1090,
-    6975,
-    -1185,
-    6560,
-    -1280,
-    6552,
-    -1700
-   ],
-   "note": "OSM has only a point. Between Lohia Path, Faizabad Road, Shaheed Path and the railway, after the addresses in OSM (Lohia Hospital, High Court, Hilton, Satya Tower, Purvanchal Tower)"
   }
  ]
 }
