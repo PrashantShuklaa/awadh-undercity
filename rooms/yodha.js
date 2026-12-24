@@ -1,6 +1,6 @@
 // Awadh Undercity: what stays between two evenings. No login: a random id on the phone is the key, and only a short
 // fingerprint of it is ever shown to others. Player = one person; Board = one list (a day, a league, the mohallas, a race).
-import{DurableObject}from'cloudflare:workers';
+import{DurableObject}from'cloudflare:workers';import{TR}from'./tracks.js';
 const DAY=864e5,IST=198e5;
 /* tests may turn the clock: wrangler dev --var TEST:1, then {sh: milliseconds} in a request */
 let SH=0;const NOW=()=>Date.now()+SH;
@@ -11,6 +11,13 @@ const num=(v,a,b)=>{v=+v;return Number.isFinite(v)?Math.min(b,Math.max(a,v)):0},
 const pidOf=async u=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('yodha:'+u)))].slice(0,5).map(b=>b.toString(16).padStart(2,'0')).join('');
 /* shortest honest time of each race in seconds (length / 60 m/s), same order as RACES in the game */
 export const RMIN=[18,18,18,18,18,18,18,16,18,8,18, 18,18,18,18,18,25,32,36,18,18,18,36,18,36,18, 29,54,45];
+/* does a recording fit its time and its road? One place every quarter second, in quarter metres from the first point of the road:
+   as many as the time needs, no leaps, the whole way ridden, and it ends at the finish. A few longer steps are allowed (getting up after a fall) */
+export function okRun(i,ms,x){const t=TR[i];if(!t)return false;let A;try{const s=atob(x);A=new Int16Array(Uint8Array.from(s.slice(0,s.length&~3),c=>c.charCodeAt(0)).buffer)}catch(e){return false}
+  const n=A.length/2;if(Math.abs(n-ms/250)>10||Math.hypot(A[0],A[1])>280)return false;let l=0,far=0;for(let k=1;k<n;k++){const d=Math.hypot(A[k*2]-A[k*2-2],A[k*2+1]-A[k*2-1])/4;if(d>32||d>17&&++far>4)return false;l+=d}
+  return l>=t[0]*.93&&Math.hypot(A[n*2-2]/4-t[1],A[n*2-1]/4-t[2])<48}
+/* the race of the week: every road gets its turn */
+export const weekTrack=w=>(w*11+3)%TR.length;
 const WORDS='aam aloo anda baarish badal bagh bandar basant billi boond chaand chai chand chidiya chowk chutney daal dahi darwaza dhaga dhol diya dost duniya elaichi gaadi gali ganna gend ghadi ghanta ghar gulab haathi hari haveli hawa imli jalebi jheel jhula kabab kachori kagaz kamal kathal khat kheer khidki kisaan kitab koyal kulfi kurta lassi laddu lal lehar machli makhan mala mandir masala matka mausam meetha mela mithai mor moti munna nadi namak naav neem neela paan pahad pakora palang pankha patang patta peela pehla phool pul pulao raja raat rang rasta rickshaw roti sabzi safar saaf samosa sarson seb sehra shaam shahad sheher sher sikka sitara sona sooraj subah surahi talab tamatar tanga taara tarbooz thali tikki topi toofan tota ujala'.split(' ');
 const BOTN=['Guddu','Chhotu','Tiwari Chacha','Pappu','Munna Bhai','Rinku','Sharma Ji','Lallan','Chaubey Ji','Bittu','Mishra Ji','Pinky','Kallu','Raju','Sonu','Babloo','Verma Ji','Golu','Nanhe','Shabnam'];
 const seed=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return(h>>>0)/4294967296}};
@@ -35,6 +42,7 @@ export class Player extends DurableObject{
     /* the mohalla is chosen once; after that it can change only when a new week begins */
     if(o.mo!=null&&int(o.mo,-1,MOH-1)!==p.mo&&(p.mo<0||p.mw!==p.w)){p.mo=int(o.mo,-1,MOH-1);p.mw=p.w}
     if(a==='add'){const s=(now-p.bt)/1000;p.bt=now;p.rv=Math.min(2500,p.rv+s*6);p.kv=Math.min(120,p.kv+s*.12);const rs=Math.min(num(o.rs,0,1e5),p.rv),k=Math.min(int(o.kl,0,999),Math.floor(p.kv));p.rv-=rs;p.kv-=k;p.k+=k;if(o.play)this.touch(now);
+      if(rs>0&&Number.isInteger(o.ar)&&o.ar>=0&&o.ar<MOH)await this.board('ar:'+p.w).area(o.ar,p.mo,Math.round(rs),this.pid,p.n||'Yodha');
       if(rs>0||k>0){p.wr=Math.round(p.wr+rs);p.wk+=k;p.g=await this.board(`lg:${p.w}:${p.t}`).join(this.pid,p.n||'Yodha',p.wr,p.g);if(p.mo>=0)await this.board('moh:'+p.w).bump(p.mo,Math.round(rs),this.pid)}
       if(o.play&&p.psh)await this.board('push').played(this.pid,p.d)}
     if(a==='day'){const d=day(now);if(p.dd!==d){const ok=num(o.ms,0,18e4)>=6e3;p.dd=d;p.dv=ok?int(o.ms,6e3,18e4):2e5+(100-int(o.pc,0,99))*1000;this.touch(now);await this.board('day:'+d).put(this.pid,p.n||'Yodha',p.dv,12)}}
@@ -59,8 +67,18 @@ export class Board extends DurableObject{
   async bump(m,rs,id){this.q.exec('INSERT INTO r(id,v,g,t) VALUES(?,?,0,?) ON CONFLICT(id) DO UPDATE SET v=v+excluded.v','m'+m,rs,NOW());this.q.exec('INSERT OR IGNORE INTO r(id,v,g,t) VALUES(?,?,1,?)','p'+m+':'+id,m,NOW());await this.keep(30)}
   mohs(){const c={};for(const r of this.rows('SELECT v,COUNT(*) c FROM r WHERE g=1 GROUP BY v'))c[r.v]=r.c;return this.rows('SELECT id,v FROM r WHERE g=0 ORDER BY v DESC').map(r=>({m:+r.id.slice(1),v:r.v,c:c[+r.id.slice(1)]||1}))}
   /* races: the 20 best runs with their recording */
-  async race(id,n,ms,x,days){const o=this.rows('SELECT v FROM r WHERE id=?',id)[0];if(!o||ms<o.v)this.q.exec('INSERT OR REPLACE INTO r(id,n,v,x,t) VALUES(?,?,?,?,?)',id,n,ms,x,NOW());this.q.exec('DELETE FROM r WHERE id NOT IN(SELECT id FROM r ORDER BY v LIMIT 20)');if(days)await this.keep(days)}
+  async race(id,n,ms,x,days,cap=20){const o=this.rows('SELECT v FROM r WHERE id=?',id)[0];if(!o||ms<o.v)this.q.exec('INSERT OR REPLACE INTO r(id,n,v,x,t) VALUES(?,?,?,?,?)',id,n,ms,x,NOW());this.q.exec('DELETE FROM r WHERE id NOT IN(SELECT id FROM r ORDER BY v LIMIT ?)',cap);if(days)await this.keep(days)}
   ghosts(id){return this.rows('SELECT id,n,v,x FROM r ORDER BY v LIMIT 3').map(r=>({n:r.n,v:r.v,x:r.x,me:r.id===id?1:0}))}
+  /* three runs of other people nearest to my own best; without one, the three slowest */
+  near(id,ms){return this.rows(ms>0?'SELECT id,n,v,x FROM r WHERE id<>? ORDER BY ABS(v-?) LIMIT 3':'SELECT id,n,v,x FROM r WHERE id<>? AND ?=0 ORDER BY v DESC LIMIT 3',id,ms).map(r=>({n:r.n,v:r.v,x:r.x}))}
+  /* the week's board and my rival: whoever is just above me, or the last one while I have no time yet */
+  week(id){const t=this.top(id),r=t.v?this.rows('SELECT n,v,x FROM r WHERE v<? ORDER BY v DESC LIMIT 1',t.v)[0]:this.rows('SELECT n,v,x FROM r ORDER BY v DESC LIMIT 1')[0];return{...t,rv:r||null}}
+  /* rupees of the week by area: per mohalla and per player */
+  async area(a,m,rs,id,n){const up=(k,g,n,v)=>this.q.exec('INSERT INTO r(id,n,v,g,t) VALUES(?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET n=excluded.n,v=v+excluded.v',k,n,v,g,NOW());if(m>=0)up('m'+a+':'+m,100+a,String(m),rs);up('p'+a+':'+id,200+a,n,rs);await this.keep(15)}
+  areas(id){const o=[];for(let a=0;a<MOH;a++){const m=this.rows('SELECT n,v FROM r WHERE g=? ORDER BY v DESC LIMIT 1',100+a)[0],p=this.rows('SELECT id,n,v FROM r WHERE g=? ORDER BY v DESC LIMIT 1',200+a)[0];if(m||p)o.push({a,m:m?+m.n:-1,mv:m?m.v:0,n:p?p.n:'',v:p?p.v:0,me:p&&p.id==='p'+a+':'+id?1:0})}return o}
+  /* "Yahan kuch galat hai": only what and where (40 m), counted; one a minute from a phone */
+  async note(id,k,x,z){const now=NOW();this.T=this.T||new Map();if(now-(this.T.get(id)||0)<6e4)return{slow:1};if(this.T.size>5000)this.T.clear();this.T.set(id,now);const c=[k,Math.round(x/40)*40,Math.round(z/40)*40].join(':');this.q.exec('INSERT INTO r(id,v,t) VALUES(?,1,?) ON CONFLICT(id) DO UPDATE SET v=v+1,t=excluded.t',c,now);this.q.exec('DELETE FROM r WHERE id NOT IN(SELECT id FROM r ORDER BY t DESC LIMIT 5000)');return{ok:1}}
+  notes(){return this.rows('SELECT id,v,t FROM r ORDER BY v DESC,t DESC LIMIT 300').map(r=>{const[k,x,z]=r.id.split(':').map(Number);return{k,x,z,c:r.v,t:r.t}})}
   best(){return this.rows('SELECT n,v FROM r ORDER BY v LIMIT 1')[0]||null}
   /* six words that carry a player to a new phone; good for 30 days */
   code(u){const now=NOW();this.q.exec('DELETE FROM r WHERE t<?',now-30*DAY);const o=this.rows('SELECT id FROM r WHERE n=?',u)[0];if(o){this.q.exec('UPDATE r SET t=? WHERE id=?',now,o.id);return o.id}const w=[...crypto.getRandomValues(new Uint32Array(6))].map(v=>WORDS[v%WORDS.length]).join(' ');this.q.exec('INSERT INTO r(id,n,t) VALUES(?,?,?)',w,u,now);return w}
@@ -91,14 +109,18 @@ export async function yodha(req,env,a){
   const B=k=>env.BOARD.get(env.BOARD.idFromName(k)),now=NOW(),d=day(now);
   if(a==='load'){const w=String(o.w||'').toLowerCase().replace(/[^a-z ]/g,' ').trim().split(/\s+/).slice(0,6).join(' ');return B('code').open(w,req.headers.get('CF-Connecting-IP')||'x')}
   if(a==='pushtest'&&env.TEST==='1')return B('push').test(o.url);
+  if(a==='fblist')return{L:await B('fb').notes()};
   if(a==='pushkey')return{k:await B('push').pub()};
   const u=String(o.u||'');if(!/^[\w-]{10,24}$/.test(u))return{err:'id'};const P=env.PLAYER.get(env.PLAYER.idFromName(u)),pid=await pidOf(u);
   if(a==='me'||a==='add'||a==='seen')return P.run(a,u,o);
   if(a==='day'){const me=await P.run('day',u,o);return{me,...(await B('day:'+d).top(pid))}}
-  if(a==='board'){if(o.b==='day')return B('day:'+d).top(pid);if(o.b==='lg')return P.league();if(o.b==='moh')return{L:await B('moh:'+week(now)).mohs(),left:1-weekPart(now)};return{err:'board'}}
+  if(a==='board'){if(o.b==='day')return B('day:'+d).top(pid);if(o.b==='lg')return P.league();if(o.b==='ar')return{L:await B('ar:'+week(now)).areas(pid),left:1-weekPart(now)};if(o.b==='moh')return{L:await B('moh:'+week(now)).mohs(),left:1-weekPart(now)};return{err:'board'}}
   if(a==='code'){if(!await P.get())await P.run('me',u,o);return{w:await B('code').code(u)}}
-  if(a==='race'||a==='ghosts'){const i=int(o.i,0,RMIN.length-1);if(a==='race'){const ms=int(o.ms,0,9e5),x=String(o.x||'');if(ms<RMIN[i]*1000||!/^[\w+/=-]{40,9000}$/.test(x))return{err:'run'};const n=clean(o.n)||'Yodha';await Promise.all([B(`race:${i}:${d}`).race(pid,n,ms,x,3),B(`race:${i}:all`).race(pid,n,ms,x,0)])}
+  if(a==='race'||a==='ghosts'){const i=int(o.i,0,RMIN.length-1);if(a==='race'){const ms=int(o.ms,0,9e5),x=String(o.x||'');if(ms<RMIN[i]*1000||!/^[\w+/=-]{40,9000}$/.test(x)||!okRun(i,ms,x))return{err:'run'};const n=clean(o.n)||'Yodha';await Promise.all([B(`race:${i}:${d}`).race(pid,n,ms,x,3),B(`race:${i}:all`).race(pid,n,ms,x,0,200),o.wk&&i===weekTrack(week(now))?B('wr:'+week(now)).race(pid,n,ms,x,15,500):0]);if(o.wk)return{wk:await B('wr:'+week(now)).week(pid),i,left:1-weekPart(now)}}
     const[A,T]=await Promise.all([B(`race:${i}:${d}`).top(pid,3),B(`race:${i}:all`).best()]);let G=await B(`race:${i}:${d}`).ghosts(pid);if(G.length<3){const more=await B(`race:${i}:all`).ghosts(pid);G=[...G,...more.filter(m=>!G.some(g=>g.n===m.n&&g.v===m.v))].slice(0,3)}return{today:A,best:T,G}}
+  if(a==='week')return{i:weekTrack(week(now)),wk:await B('wr:'+week(now)).week(pid),left:1-weekPart(now)};
+  if(a==='near')return{G:await B(`race:${int(o.i,0,RMIN.length-1)}:all`).near(pid,int(o.ms,0,9e5))};
+  if(a==='fb')return B('fb').note(pid,int(o.k,0,5),num(o.x,-2e4,2e4),num(o.z,-2e4,2e4));
   if(a==='bests')return{L:await Promise.all(RMIN.map((_,i)=>B(`race:${i}:all`).best()))};
   if(a==='push'){const url=o.on?pushUrl(String(o.url||'')):'';if(o.on&&!url)return{err:'url'};const me=await P.run('me',u,o);await B('push').sub(pid,url,me.d===me.dn?me.d:0);await P.pushed(url?1:0);return{ok:1,on:url?1:0}}
   return{err:'what'}}
