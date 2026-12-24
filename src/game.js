@@ -1439,13 +1439,13 @@ let bike;const BIKES={raja:{name:'Mileage Raja 100',top:1,acc:1,r:.291,rr:.291,h
   sb:{name:'Aandhi 1000 (Paul wali)',top:1.5,acc:1.55,hd:1.15,tn:1.12,r:.31,rr:.315,head:.42,f:.76,b:-.70,hub:1,file:'akbike',m:['sb_body','sb_rider','sb_fork','sb_wf','sb_wr']},
   ng:{name:'Sher 650 (Paul ki hari)',top:1.45,acc:1.5,hd:1.15,tn:1.15,r:.30,rr:.305,head:.42,f:.72,b:-.66,hub:1,file:'akbike2',m:['ng_body','ng_rider','ng_fork','ng_wf','ng_wr']},
   bijli:{name:'Bijli 400',top:1.3,acc:1.34,hd:1.12,tn:1.18,r:.3,head:.4,f:.729,b:-.66,hub:1,file:'bijli',m:['bijli_body','bijli_rider','bijli_fork','bijli_wf','bijli_wr']}};
-/* ---- the scooter and the tuk-tuk: cut out of the traffic's own models, so nothing new is downloaded.
-   k size, ln how much it leans (a tuk-tuk stands on three wheels and rolls a little outwards), eng / er / hr whose engine, its revs
+/* ---- the scooter and the auto: cut out of the traffic's own models, so nothing new is downloaded.
+   k size, ln how much it leans (an auto stands on three wheels and rolls a little outwards), eng / er / hr whose engine, its revs
    and the pitch of the horn, cm / ch the camera's extra distance and height, qt no popping exhaust, sit nobody puts a foot down;
    mv where a rider made for the first bike sits here: at = moved up and forward, hand and ankle = where the right ones go (hand[3]: the grips are off the middle) */
 Object.assign(BIKES,{
   rani:{name:'Rani 110 (scooter)',top:.92,acc:1.05,hd:1.1,tn:1.12,r:.205,head:.36,f:.58,b:-.58,hub:1,mt:'ip',m:['rani_body','raja_rider','rani_fork','rani_wf','rani_wr'],k:1,ln:1,eng:'raja',er:[1500,7000],hr:1.14,qt:1,mv:{at:[.015,.1],hand:[.285,1.045,.345,0],ankle:[.14,.365,.06]}},
-  tuktuk:{name:'Tuk-tuk',top:.8,acc:.85,hd:.86,tn:.62,r:.243,head:1.372,f:1.372,b:-.848,hub:1,m:['tuktuk_body','raja_rider','tuktuk_fork','tuktuk_wf','tuktuk_wr'],k:1.08,ln:-.16,eng:'raja',er:[1050,4700],hr:.8,qt:1,cm:1.7,ch:.55,sit:1,mv:{at:[.02,.64],hand:[.294,1.12,.965,.03],ankle:[.16,.415,.8]}}});
+  tuktuk:{name:'Auto',top:.8,acc:.85,hd:.86,tn:.62,r:.243,head:1.372,f:1.372,b:-.848,hub:1,m:['tuktuk_body','raja_rider','tuktuk_fork','tuktuk_wf','tuktuk_wr'],k:1.08,ln:-.16,eng:'raja',er:[1050,4700],hr:.8,qt:1,cm:1.7,ch:.55,sit:1,mv:{at:[.02,.64],hand:[.294,1.12,.965,.03],ankle:[.16,.415,.8]}}});
 const vehMat=B=>B.mt==='ip'?MATIP:MAT;
 /* the pieces of a model that hang together, each with its box */
 function vehBits(g){const P_=g.attributes.position.array,I=g.index.array,n=P_.length/3,U_=new Int32Array(n),S_=new Map(),f=i=>{while(U_[i]!==i)i=U_[i]=U_[U_[i]];return i};for(let i=0;i<n;i++)U_[i]=i;
@@ -1475,7 +1475,7 @@ function vehShirt(R,k,key){const g=R.r_raja,b=g.attributes.position,W=g.attribut
   const m0=R.c_raja[0].m,w=new Int32Array(m0.length/3).fill(-1),v=new T.Vector3();for(let i=0;i<w.length;i++){const x=m0[i*3],y=m0[i*3+1],z=m0[i*3+2];let bd=1e9;for(let r=1;r<3&&w[i]<0;r++)for(let a=-r;a<=r;a++)for(let e=-r;e<=r;e++)for(let c=-r;c<=r;c++)for(const j of M.get(K(x+a*C,y+e*C,z+c*C))||[]){const q=(b.getX(j)-x)**2+(b.getY(j)-y)**2+(b.getZ(j)-z)**2;if(q<bd){bd=q;w[i]=j}}}
   return R.c_raja.map(c=>{const m=new Float32Array(c.m);for(let i=0;i<w.length;i++){const j=w[i],l=j<0||W[j*4]<.5||W[j*4]>4.5?-1:(W[j*4]-1)/2;f(v.fromArray(m,i*3),null,l,j<0?0:W[j*4+1],j<0?0:W[j*4+2]);v.toArray(m,i*3)}return{...c,m}})}
 const riderOn=(R,k,key)=>R['r_'+k]||(BIKES[k].mv&&R.r_raja&&FGT?R['r_'+k]=vehRider(R,k,key):null);
-/* the line every tuk-tuk in the city carries at the back */
+/* the line every auto in the city carries at the back */
 let VTX=null;function vehBack(o,k){if(k!=='tuktuk')return;if(!VTX){const c=document.createElement('canvas');c.width=1024;c.height=460;const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=8;const draw=()=>{const x=c.getContext('2d');x.clearRect(0,0,1024,460);x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';let z=190;const S_=['बुरी नज़र वाले','तेरा मुँह काला'],f=()=>x.font='800 '+z+'px "Baloo 2","Noto Sans Devanagari","Kohinoor Devanagari","Nirmala UI",sans-serif';f();while(Math.max(...S_.map(s=>x.measureText(s).width))>970&&z>30){z-=4;f()}x.strokeStyle='#7a0d14';x.lineWidth=20;x.fillStyle='#ffe14a';S_.forEach((s,i)=>{x.strokeText(s,512,128+i*216);x.fillText(s,512,128+i*216)});t.needsUpdate=true};draw();try{document.fonts.load('800 80px "Baloo 2"','बुरी नज़र').then(draw).catch(()=>{})}catch(e){}
     const B=o.geometry,ray=new T.Raycaster(),hit=y=>{ray.set(new T.Vector3(0,y,-4),new T.Vector3(0,0,1));const h=ray.intersectObject(new T.Mesh(B,new T.MeshBasicMaterial({side:T.DoubleSide})))[0];return h?h.point.z:-1.2},y0=.60,y1=.84,z0=hit(y0),z1=hit(y1);VTX={m:new T.MeshStandardMaterial({map:t,transparent:true,roughness:.55,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}),g:new T.PlaneGeometry(.58,.26),y:(y0+y1)/2,z:(z0+z1)/2-.012,a:Math.atan2(z1-z0,y1-y0)}}
   const q=new T.Mesh(VTX.g,VTX.m);q.rotation.order='YXZ';q.rotation.y=Math.PI;q.rotation.x=-VTX.a;q.position.set(0,VTX.y,VTX.z);q.renderOrder=2;o.add(q)}
