@@ -17,6 +17,7 @@ import ganj as G
 import heritage as H
 import modern as M
 import vibhuti as V
+import vibhuti_east as VE
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, '..', '..', 'data')
@@ -53,15 +54,21 @@ SITES = [
     ('vkfluted', 'Vibhuti Khand', V.fluted, *V.FLUTED, '', 24),
     ('vkhosp', 'Lohia Hospital', V.hospital, *V.HOSPITAL, 'Vibhuti Khand ka bada sarkari hospital', 10),
     ('vktower', 'Vibhuti Khand', V.tower, *V.TOWER, '', 12),
-    ('vkgrey', 'Vibhuti Khand', V.grey, *V.GREY, '', 8),
+    ('vkgrey', 'Vibhuti Khand', VE.beige, *VE.BEIGE, '', 8),
+    ('vkmedian0', 'Vibhuti Khand', V.median_start, *V.START, '', 0),
+    ('vkmall', 'Vibhuti Khand', VE.mall, *VE.MALL, '', 0),
+    ('vksite', 'Vibhuti Khand', VE.site, *VE.SITE, '', 0),
+    ('vkpark', 'Vibhuti Khand', VE.park, *VE.PARK, '', 0),
+    ('vkwall', 'Vibhuti Khand', VE.wall, *VE.WALL, '', 0),
+    ('vkcorner', 'Vibhuti Khand', VE.corner, *VE.CORNER, '', 0),
     ('vkflats', 'Vibhuti Khand', V.flats, *V.FLATS, '', 0),
     ('vkmedian', 'Vibhuti Khand', V.median_east, *V.EAST, '', 0),
     ('vkmedian2', 'Vibhuti Khand', V.median_west, *V.WEST, '', 0),
     ('vkmedian3', 'Vibhuti Khand', V.median_west2, *V.WEST2, '', 0),
     ('ganjwall', 'Hazratganj', G.ramp, *G.RAMP, '', 0),
 ]
-PART = {'resmain', 'ganjwall', 'vkoffice', 'vkhotel', 'vkcampus', 'vkfluted', 'vktower', 'vkgrey', 'vkflats', 'vkmedian', 'vkmedian2', 'vkmedian3'}
-LANE = {'vkoffice', 'vkhotel', 'vkcampus', 'vkfluted', 'vkhosp', 'vktower', 'vkgrey', 'vkflats', 'vkmedian', 'vkmedian2', 'vkmedian3'}     # you stop right in front of them, nothing is cleared for a view          # belongs to a place that already has a name in the game
+PART = {'resmain', 'ganjwall', 'vkoffice', 'vkhotel', 'vkcampus', 'vkfluted', 'vktower', 'vkgrey', 'vkmedian0', 'vkmall', 'vksite', 'vkpark', 'vkwall', 'vkcorner', 'vkflats', 'vkmedian', 'vkmedian2', 'vkmedian3'}
+LANE = {'vkoffice', 'vkhotel', 'vkcampus', 'vkfluted', 'vkhosp', 'vktower', 'vkgrey', 'vkmedian0', 'vkmall', 'vksite', 'vkpark', 'vkwall', 'vkcorner', 'vkflats', 'vkmedian', 'vkmedian2', 'vkmedian3'}     # you stop right in front of them, nothing is cleared for a view          # belongs to a place that already has a name in the game
 # shops kept away from older landmarks that could not be seen from the road: x, z, direction, half length, half width
 VIEW = [[735, -1084, 0, 1, 36, 66], [829, -1140, .97, -.24, 40, 52],      # Lucknow University: lawn in front, side to the road
         [654, -238, 1, 0, 28, 62], [758, -160, 0, 1, 26, 52],
@@ -110,7 +117,7 @@ def main():
             ux, uz = dx / far, dz / far; off = R[near][1] / 2 + 2.5
             clear.append([rp.x + ux * (far + off) / 2, rp.y + uz * (far + off) / 2, ux, uz, (far - off) / 2, min(26 if far < 190 else 60, (x1 - x0) * .45)])
         L.append(dict(id=id_, n=name, x=round(x, 1), z=round(z, 1), road=[round(rp.x, 1), round(rp.y, 1)], f=fact,
-                      clear=[[round(v, 4) for v in q] for q in clear], solid=[[round(v, 1) for p in q for v in p] for q in solid], **(dict(part=1) if id_ in PART else {})))
+                      clear=[[round(v, 4) for v in q] for q in clear], solid=[[round(v, 1) for p in q for v in p] for q in solid], **(dict(trees=[[i % 2, *(round(v, 1) for v in wd(t)), round(t[2], 2), round(i * 2.4 % 6.28, 2)] for i, t in enumerate(m.trees)]) if m.trees else {}), **(dict(part=1) if id_ in PART else {})))
     json.dump(dict(v=1, about='Landmarks built from code (src/landmarks). clear = rectangles [x, z, ux, uz, half length along u, half width] kept free of ordinary houses and trees.', drop=DROP, view=VIEW, L=L),
               open(os.path.join(DATA, 'places3d.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print(len(L), 'landmarks;', 'no road blocked' if not bad else f'{bad} road conflicts')
