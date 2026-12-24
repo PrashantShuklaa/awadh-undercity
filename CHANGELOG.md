@@ -2,6 +2,11 @@
 
 What each version brings. The plan for the coming ones is in the milestones on GitHub; an entry moves here when its version is finished.
 
+## v2.0 Doom Raja ki Kahani (being built)
+- the film and Paul's "Switch!" from the first night (#219); phones stay cooler (#220)
+- one health bar for you and one for the place you protect, no hearts (#221); danavs adapt to how well it goes (#224)
+- rooms are never empty: computer fighters until real players come (#222)
+
 ## v1.6 Roz Wapas (finished on the fork)
 - race of the week: one road, same bike for all, the run of whoever is just above you rides beside you (#215)
 - "Kisi ke saath bhi race": live within seconds, else against recorded runs (#215)

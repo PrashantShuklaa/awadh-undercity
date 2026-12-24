@@ -25,6 +25,6 @@ node tools/yodha-test.mjs
 
 **"Kuch galat hai"** keeps only the kind of mistake and the place (40 m), counted. The list: `curl -X POST <server>/y/fblist -d '{}'` (kinds: 0 name, 1 road, 2 building, 3 too crowded, 4 stuck, 5 other).
 
-**No computer players for now.** Rooms, boards, league and race ghosts show only real people. To bring them back when the game is bigger: `BOTS` in `src/game.js` and in `rooms/yodha.js`.
+**Computer players** fill a night up to five fighters, marked 🤖; each real player takes one place. The host's phone moves them, they are paid for what they really do. League, weekly race, boards and areas on the server show only real people (`BOTS` in `rooms/yodha.js` stays false; `BOTS` in `src/game.js` switches the fighters).
 
 **New race roads**: run `node tools/robots/tracks.mjs` afterwards, it writes `tracks.js` for the check of recorded runs. They go at the end of `RACES` in `src/game.js`, with the shortest honest time (seconds) at the same place in `RMIN` in `rooms/yodha.js`.
