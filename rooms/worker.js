@@ -8,7 +8,7 @@ const clean=s=>String(s||'').replace(/[<>&"'\\]/g,'').slice(0,12).trim();
 /* what friends may tell each other; hi, join, bye, full and pong only ever come from here. HOST: only from the one who started the room */
 const PASS=new Set(['s','g','hit','me','go','end','rgo','rdy','rcd','r','rf','call','kw','come']),HOST=new Set(['g','go','end','rgo','rcd']);
 export class Room{
-  constructor(ctx,env){this.ctx=ctx;this.C=new Map();this.P=new Map();ctx.blockConcurrencyWhile(async()=>{this.R=(await ctx.storage.get('race'))||null})}
+  constructor(ctx,env){this.ctx=ctx;this.C=new Map();this.P=new Map();ctx.blockConcurrencyWhile(async()=>{this.R=(await ctx.storage.get('race'))||null;this.S=(await ctx.storage.get('ser'))||null})}
   info(){return this.ctx.getWebSockets().map(w=>w.deserializeAttachment()).filter(Boolean)}
   host(){const L=this.info().map(a=>a.id);return L.length?Math.min(...L):0}
   cast(o,skip){const s=JSON.stringify(o);for(const w of this.ctx.getWebSockets())if(w!==skip)try{w.send(s)}catch(e){}}
@@ -39,7 +39,7 @@ export class Room{
     if(!PASS.has(o.t)||HOST.has(o.t)&&a.id!==this.host())return;
     if(o.t==='go')await this.ctx.storage.put('go',o);
     if(o.t==='end')await this.ctx.storage.delete('go');
-    if(o.t==='rgo'){this.R={n:o.n,i:o.r|0,t0:0,fin:{}};this.P.clear();await this.save()}
+    if(o.t==='rgo'){this.R={n:o.n,i:o.r|0,t0:0,fin:{}};this.P.clear();if(!this.S||o.ns||this.S.k>=this.S.of){this.S={k:0,of:o.of===3?3:1,p:{}};await this.ctx.storage.put('ser',this.S)}await this.save()}
     /* the clock of a race runs here, so a pause or a slow phone cannot stretch it: the start is 3 s after the countdown is passed on */
     if(o.t==='rcd'){if(!this.R||o.n!==this.R.n||this.R.t0)return;this.R.t0=now+3000;await this.save()}
     if(o.t==='r'&&Array.isArray(o.p)){this.P.set(a.id,{t:now,rem:+o.p[6]||0});if(this.R&&this.R.t1&&now>this.R.t1)await this.over(1)}
@@ -50,7 +50,10 @@ export class Room{
     if(!R||R.end||n!==R.n||R.fin[id]||tm<(RMIN[R.i]||10)||!p||now-p.t>3000||p.rem>250)return;
     const first=!Object.keys(R.fin).length;R.fin[id]=tm;if(first)R.t1=now+20e3;await this.save();/* the alarm is for a room where nobody rides any more */if(first)await this.ctx.storage.setAlarm(R.t1+500);this.cast({t:'rf',i:id,n,tm,first:first?20:0});await this.over()}
   /* the race is over when everybody is in, or 20 s after the first */
-  async over(late){const R=this.R,L=this.info().map(a=>a.id);if(!R||!R.t0||R.end||!L.length||!late&&!L.every(i=>R.fin[i]))return;R.end=1;await this.save();await this.ctx.storage.deleteAlarm();this.cast({t:'rend',n:R.n,L:L.map(i=>[i,R.fin[i]||0,Math.round(this.P.get(i)?.rem??1e5)])})}
+  async over(late){const R=this.R,L=this.info().map(a=>a.id);if(!R||!R.t0||R.end||!L.length||!late&&!L.every(i=>R.fin[i]))return;R.end=1;await this.save();await this.ctx.storage.deleteAlarm();
+    /* points of a best of 3 belong to the phone, so who drops out for a moment keeps them: 5, 3, 2, 1 by place, level gets the same, not finished gets none */
+    const S=this.S||(this.S={k:0,of:1,p:{}}),who=Object.fromEntries(this.info().map(a=>[a.id,a.u||'i'+a.id]));S.k++;for(const i of L){const t=R.fin[i];S.p[who[i]]=(S.p[who[i]]||0)+(t?[5,3,2,1][L.filter(j=>R.fin[j]&&R.fin[j]<t-.15).length]||0:0)}await this.ctx.storage.put('ser',S);
+    this.cast({t:'rend',n:R.n,L:L.map(i=>[i,R.fin[i]||0,Math.round(this.P.get(i)?.rem??1e5)]),S:{k:S.k,of:S.of,P:L.map(i=>[i,S.p[who[i]]])}})}
   async alarm(){await this.over(1)}
   async webSocketClose(ws){await this.left(ws)}
   async webSocketError(ws){await this.left(ws)}
