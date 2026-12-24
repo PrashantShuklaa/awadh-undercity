@@ -18,6 +18,12 @@ const until=async(f,ms=2500)=>{for(let i=0;i<ms/50&&!f();i++)await wait(50);retu
   await wait(1100);a.in.length=0;for(let i=0;i<100;i++)b.send({t:'r',p:[i,0,0,0,0,0,9]});await wait(700);ok(a.of('r').length>30&&a.of('r').length<=45,'100 messages at once: '+a.of('r').length+' arrive');
   await wait(1000);a.in.length=0;for(let i=0;i<30;i++){b.send({t:'s',p:[i]});b.send({t:'g',L:[]});await wait(66)}await wait(200);ok(a.of('s').length===30,'an honest phone loses nothing');
   a.w.close();b.w.close();await wait(200)}
-/*@B@*/
+/* ---- one host, the same for everybody */
+{const h=code(),a=await join(h,'Asha'),b=await join(h,'Bablu');a.w.close();await until(()=>b.host===b.id);ok(b.host===b.id,'the host leaves: the next one is host');
+  const c=await join(h,'Chhotu');await until(()=>b.of('join').length);ok(c.id===3&&c.host===b.id&&b.host===b.id&&b.of('join').at(-1).host===b.id,'somebody new comes: number '+c.id+', all say host '+c.host);
+  c.in.length=0;b.send({t:'rgo',r:7,n:1});await until(()=>c.of('rgo').length);ok(c.of('rgo').length===1,'and his race reaches the new one');
+  const u='&u=tele'+code(),d=await join(h,'Dolly',u),d2=await join(h,'Dolly',u);await wait(300);d.in.length=0;d.send({t:'s',p:[1]});b.send({t:'s',p:[2]});await until(()=>d2.of('s').length);ok(d2.id===d.id&&d2.of('hi')[0].peers.length===2&&!d.of('s').length&&d2.of('s').length===1,'the same phone again takes its old place, the dead connection is out');
+  ok(!JSON.stringify([b.in,c.in,d2.in]).includes('tele'),'nobody sees the id of another phone');
+  for(const x of[b,c,d2])x.w.close();await wait(300);const e=await join(h,'Esha');ok(e.id===1&&e.host===1,'an empty room starts again from 1');e.w.close();await wait(100)}
 /*@E@*/
 console.log(bad?bad+' FAILED':'all good');process.exit(bad?1:0);

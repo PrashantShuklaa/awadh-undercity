@@ -3898,7 +3898,7 @@ function mpSay(t){const e=$('mpst');if(e)e.textContent=t}
 function mpJoin(code){code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);if(code.length<4){mpSay('Code 4 akshar ka hota hai');return}
   HAL.on=0;mpLeave(1);const n=($('mpn').value||AV.n||'').replace(/[<>&"]/g,'').slice(0,12).trim();if(!n){mpSay('Pehle apna naam likho');$('mpn').focus();return}AV.n=n;avSave();
   MP.code=code;MP.st='conn';mpSay('Jud rahe hain…');mpUi();
-  let ws;try{ws=new WebSocket(MP.URL+'/r/'+code+'?n='+encodeURIComponent(n)+'&k='+RD+'&av='+encodeURIComponent(JSON.stringify(mpAv())))}catch(e){mpSay('Room se judna nahi hua');MP.st='';mpUi();return}
+  let ws;try{ws=new WebSocket(MP.URL+'/r/'+code+'?n='+encodeURIComponent(n)+'&k='+RD+'&u='+hlUid()+'&av='+encodeURIComponent(JSON.stringify(mpAv())))}catch(e){mpSay('Room se judna nahi hua');MP.st='';mpUi();return}
   MP.ws=ws;ws.onmessage=e=>{let o;try{o=JSON.parse(e.data)}catch(_){return}mpMsg(o)};
   ws.onclose=ev=>{if(MP.ws!==ws)return;const was=MP.on;MP.ws=null;MP.on=0;mpDrop();MP.st='';if(ev.code===4001)mpSay('Room bhara hua hai (4 log)');else mpSay(was?'Room se connection toot gaya':/claudeusercontent|claude\.ai/.test(location.host)?'Is test page pe room nahi chalta: asli game link pe kholo':'Room se judna nahi hua, internet check karo');mpUi();if(was&&TN.on)toast('Doston wala room chhoot gaya',true,2200)};
   ws.onerror=()=>{};trk('mp_join')}
@@ -3907,7 +3907,7 @@ function mpSend(o){if(MP.ws&&MP.ws.readyState===1)try{MP.ws.send(JSON.stringify(
 function mpMsg(o){
   if(o.t==='hi'){MP.on=1;MP.id=o.id;MP.host=o.host;MP.st='room';for(const p of o.peers)mpPeer(p);mpSay('');mpUi();if(o.go)mpGo(o.go);return}
   if(o.t==='full'){mpSay('Room bhara hua hai (4 log)');return}
-  if(o.t==='join'){mpPeer(o.p);toast(o.p.n+' room mein aa gaye 👋',false,1800);mpUi();return}
+  if(o.t==='join'){mpPeer(o.p);MP.host=o.host||MP.host;toast(o.p.n+' room mein aa gaye 👋',false,1800);mpUi();return}
   if(o.t==='bye'){const p=MP.peers.get(o.i);if(p){mpUnmark(p);mpKill(p);MP.peers.delete(o.i);toast(p.n+' chale gaye',false,1600)}const was=MP.host;MP.host=o.host||MP.host;if(was!==MP.host&&MP.host===MP.id&&TN.on)toast('Ab danav tumhare phone se chalenge',false,2000);mpUi();return}
   const p=MP.peers.get(o.i);
   if(o.t==='me'&&p){p.n=o.n||p.n;if(o.av)p.av=o.av;if(o.k&&o.k!==p.k){mpKill(p);p.k=o.k;p.f=null;mpLoad(p)}else if(p.f){p.f.rav=Object.assign({ver:(p.f.rav&&p.f.rav.ver||0)+1},p.av);mpTag(p)}mpUi();return}
