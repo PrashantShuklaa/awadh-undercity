@@ -6,6 +6,7 @@ What each version brings. The plan for the coming ones is in the milestones on G
 - the film and Paul's "Switch!" from the first night (#219); phones stay cooler (#220)
 - one health bar for you and one for the place you protect, no hearts (#221); danavs adapt to how well it goes (#224)
 - rooms are never empty: computer fighters until real players come (#222)
+- menus: keys as key caps under the title, Awaaz with a live sound meter and one picker each for music and gaadi, the Sipahi page in the dark look with medals, missions as cards and a podium (#239)
 
 ## v1.6 Roz Wapas (finished on the fork)
 - race of the week: one road, same bike for all, the run of whoever is just above you rides beside you (#215)
