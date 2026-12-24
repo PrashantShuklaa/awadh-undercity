@@ -44,10 +44,10 @@ button.go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>
-#menu header .lk{display:inline-flex;align-items:center;gap:6px;margin-top:9px;padding:5px 14px;min-height:34px;border-radius:999px;border:1.5px solid rgba(255,194,26,.75);background:rgba(11,16,32,.55);color:#fff;font:700 14px Outfit,system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(4px)}
-#menu header .lk i{font-style:normal;font-size:16px;line-height:1}
-#menu header .lk.on{background:#c9203a;border-color:#ffd0d6}
-#menu header .lk.pop i{animation:lkpop .5s}@keyframes lkpop{40%{transform:scale(1.7)}}
+
+
+
+@keyframes lkpop{40%{transform:scale(1.7)}}
 </style>
 <style>
 #over .shrow{display:flex;gap:8px;margin-top:12px}
@@ -116,30 +116,44 @@ try{if(localStorage.getItem('lr-been')){g('ldh').innerHTML='वापस स्�
 <canvas id="view" aria-label="Game ka 3D view"></canvas>
 
 <style>
-#menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,4vh,44px) clamp(16px,5vw,56px);pointer-events:none}
-#menu>*{pointer-events:auto}
+
+
 h1{margin:0;font:400 clamp(48px,min(15vw,21vh),124px)/.86 Modak,"Baloo 2",system-ui,sans-serif;color:var(--plate);-webkit-text-stroke:7px var(--ink);paint-order:stroke fill}
-#menu header p{margin:14px 0 0;display:inline-block;background:var(--gold);border:2px solid var(--ink);border-radius:6px;padding:4px 12px;font-weight:700}
-#menu footer{max-width:560px}
+
+
 .row{display:flex;flex-wrap:wrap;gap:12px}
-#bar{height:10px;max-width:420px;margin-top:12px;border:2px solid var(--ink);border-radius:6px;background:var(--plate);overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--red)}
-.picks{margin-top:14px}@media(max-width:480px){.picks{gap:8px}.picks .lb{display:none}.picks .from{padding-left:10px}.picks .from[for=tod],.picks .from[for=place],.picks .from[for=ctl]{padding-left:5px}}.picks .from{margin-top:0}
+
+
 .from{display:flex;align-items:center;gap:10px;margin-top:14px;width:max-content;max-width:100%;background:var(--plate);border:2px solid var(--ink);border-radius:8px;padding:2px 6px 2px 14px;font-weight:700}
 select{font:700 16px "Baloo 2",system-ui,sans-serif;color:var(--ink);background:var(--gold);border:0;border-radius:5px;min-height:40px;padding:4px 8px;max-width:210px}select:focus-visible{outline:3px solid var(--teal)}
-.credit{position:fixed;right:10px;bottom:6px;font-size:13px;color:var(--ink);background:rgba(255,253,246,.82);border-radius:4px;padding:0 7px}.credit a{color:inherit}
-#menu .keys{margin:14px 0 0;background:var(--plate);border:2px solid var(--ink);border-radius:8px;padding:8px 14px;font-size:15px}
+
+
 </style>
 <section id="menu">
   <div id="mfade" aria-hidden="true"></div>
-  <header><h1><span class="aw">Awadh</span> Undercity</h1><p id="mtag"></p><button id="like" class="lk" aria-pressed="false" aria-label="Game pasand aaya? Like karo"><i aria-hidden="true">🤍</i> <span id="lkn">Pasand aaya?</span></button><button id="shm" class="lk shm" aria-label="Dost ko bhejo"><i aria-hidden="true">📲</i> <span>Dost ko bhejo</span></button><a id="igm" class="lk igm" href="https://www.instagram.com/goricky97/" target="_blank" rel="noopener" aria-label="Instagram pe follow karo"><i aria-hidden="true">📸</i> <span>Follow</span></a><button id="mpb" class="lk mpb" type="button" aria-label="Doston ke saath khelo"><i aria-hidden="true">👥</i> <b>Doston ke saath</b></button> <button id="ydb" class="lk ydb" type="button" aria-label="Yodha ka khaata: streak, mission, khitaab"><i aria-hidden="true">🗡️</i> <b>Sipahi</b></button></header>
-  <div id="modes" role="group" aria-label="Mode chuno"><button id="dev" disabled aria-pressed="false"><b>Raat-e-Qayamat</b><span>Taar se udo, talwar se danav giraao, logon ko nikaalo</span></button><button id="play" disabled aria-pressed="false"><b>Delivery</b><span>Garam kebab time par pahunchao</span></button><button id="race" disabled aria-pressed="false"><b>Race</b><span>Dosto se shart lagao, jeeto</span></button><button id="tour" disabled aria-pressed="false"><b>Lucknow darshan</b><span>Mashhoor jagah ek ek karke dekho</span></button></div>
+  <header><div class="mt"><h1><span class="aw">Awadh</span> Undercity</h1><p id="mtag"></p></div>
+    <div class="mtop"><button id="ydb" class="mb" type="button" aria-label="Yodha ka khaata: streak, mission, khitaab"><i aria-hidden="true">🗡️</i><span><b>Sipahi</b><small id="mmis"></small></span></button><button id="msetb" class="mb mgear" type="button" aria-label="Settings"><svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.200a3.200 3.200 0 1 0 0-6.400 3.200 3.200 0 0 0 0 6.400ZM19.400 13.500l1.800 1.400-1.900 3.200-2.100-.8a7.500 7.500 0 0 1-2.300 1.300l-.4 2.300h-3.800l-.4-2.300A7.500 7.500 0 0 1 8 17.300l-2.100.8L4 14.900l1.800-1.400a7.600 7.600 0 0 1 0-3L4 9.100l1.900-3.200 2.100.8a7.500 7.500 0 0 1 2.300-1.300l.4-2.300h3.800l.4 2.300a7.500 7.500 0 0 1 2.300 1.300l2.100-.8 1.900 3.200-1.800 1.400a7.600 7.600 0 0 1 0 3Z"/></svg><b>Settings</b></button></div></header>
+  <div id="modes" role="group" aria-label="Mode chuno"><button id="dev" disabled aria-pressed="false"><svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 3.500 9 15M20.500 3.500l-1 4L10.500 16.500M20.500 3.500l-4 1L7.500 13.500M6 12l6 6M8.500 15.500 4 20"/></svg><b>Raat-e-<wbr>Qayamat</b><span>Udo, danav giraao</span></button><button id="play" disabled aria-pressed="false"><svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16l-1.500 9h-13ZM7 11V8a5 5 0 0 1 10 0v3M9 4.500c0-1 1-1 1-2M14 4.500c0-1 1-1 1-2"/></svg><b>Delivery</b><span>Garam kebab time par</span></button><button id="race" disabled aria-pressed="false"><svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 5c4-2 7 2 14 0v9c-7 2-10-2-14 0M9.500 4.300v9M14 5.800v9M5 9.500c4-2 7 2 14 0"/></svg><b>Race</b><span>Dosto se shart lagao</span></button><button id="tour" disabled aria-pressed="false"><svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20v-8M10 20v-8M14 20v-8M18 20v-8M4.500 12h15M12 3c4 2 6 5 6 9H6c0-4 2-7 6-9ZM12 3V1.500"/></svg><b>Darshan</b><span>Mashhoor jagah dekho</span></button></div>
   <footer>
-    <div class="picks"><div class="from fdf"><span class="lb">Kaise</span><div id="mdw" role="group" aria-label="Akele ya sabke saath"><button data-w="0" type="button" aria-pressed="true">Kahani · akele</button><button data-w="1" type="button" aria-pressed="false">10 min · sabke saath</button></div></div><div class="from fdf nohl"><span class="lb">Level</span><div id="mdf" role="group" aria-label="Level"><button data-d="0" aria-pressed="false">Easy</button><button data-d="1" aria-pressed="false">Medium</button><button data-d="2" aria-pressed="false">Hard</button></div></div><label class="from nohl" for="place"><span class="lb">Places</span> <select id="place" aria-label="Kahan se shuru"></select></label><label class="from" for="tod"><span class="lb">Time</span> <select id="tod" aria-label="Samay"></select></label><label class="from" for="rider"><span class="lb">Rider</span> <select id="rider" aria-label="Rider"></select></label><button id="avb" class="from avb" type="button"><span class="lb">Apna rider</span><b>Sajao ✨</b></button><label class="from nodev" for="bike"><span class="lb">Bike</span> <select id="bike" aria-label="Bike"></select></label><label class="from nodev" for="ctl"><span class="lb">Control</span> <select id="ctl" aria-label="Control"><option value="manual">Manual</option><option value="easy">Automatic</option></select></label><label class="from" for="gfx"><span class="lb">Graphics</span> <select id="gfx" aria-label="Graphics"><option value="low">Low</option><option value="med">Medium</option><option value="high">High</option><option value="ultra">Ultra</option></select></label></div>
-    <div class="gorow"><button id="katta" class="kt" aria-label="Katta Market, Paul ki dukaan"><b>Katta Market</b><span id="ktj">₹0</span></button><button id="start" class="go" disabled>Lucknow ban raha hai… 0%</button><p class="keys" id="keys"></p></div>
+    <div class="mside"><button id="katta" class="mb mkt" aria-label="Katta Market, Paul ki dukaan"><i aria-hidden="true">⚔️</i><span><b>Katta Market</b><small id="ktj">₹0</small></span></button><button id="avb" class="mb" type="button"><i aria-hidden="true">🧢</i><span><small>Apna rider</small><b>Sajao ✨</b></span></button></div>
+    <div class="mopt"><div id="mdw" class="seg" role="group" aria-label="Akele ya sabke saath"><button data-w="0" type="button" aria-pressed="true">Akele</button><button data-w="1" type="button" aria-pressed="false">Sabke saath</button></div><div id="mdf" class="seg nohl" role="group" aria-label="Level"><button data-d="0" aria-pressed="false">Easy</button><button data-d="1" aria-pressed="false">Medium</button><button data-d="2" aria-pressed="false">Hard</button></div><label class="ms nohl" for="place"><small>Kahan se</small><select id="place" aria-label="Kahan se shuru"></select></label><label class="ms nodev" for="bike"><small>Bike</small><select id="bike" aria-label="Bike chuno"></select></label></div>
+    <div class="mgo"><button id="mpb" type="button" aria-label="Doston ke saath khelo"><i aria-hidden="true">👥</i><b>Doston ke saath</b></button><button id="start" class="go" disabled>Lucknow ban raha hai… 0%</button></div>
     <div id="bar"><i></i></div>
   </footer>
-<div class="credit">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · <button id="bcred">Credits</button></div>
+  <p class="keys" id="keys"></p>
+  <div class="credit">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</div>
 </section>
+
+<div id="set" role="dialog" aria-modal="true" aria-labelledby="seth" hidden><div class="setc"><header><h2 id="seth">Settings</h2><button id="setx" type="button" aria-label="Band karo">✕</button></header>
+  <nav id="sett" role="tablist" aria-label="Settings"><button role="tab" data-s="drive">🏍️ Chalana</button><button role="tab" data-s="bike">🔧 Bike</button><button role="tab" data-s="sound">🔊 Awaaz</button><button role="tab" data-s="screen">🖼️ Screen</button><button role="tab" data-s="game">🌇 Khel</button><button role="tab" data-s="more">💛 Aur</button></nav>
+  <div id="setp">
+    <section data-s="drive"><label class="sr" for="ctl"><span><b>Chalane ka tareeka</b><small>Automatic: race apne aap, sirf mudna hai</small></span><select id="ctl"><option value="easy">Automatic</option><option value="manual">Manual</option></select></label><div class="sr" id="lyrow"><span><b>Buttons ki jagah</b><small>Har button ko ungli se khiskao</small></span><button id="play2" type="button">Badlo</button></div><div class="sr"><span><b>Screen kaampna</b><small>Takkar aur danav ke kadam par</small></span><button id="bkamp" type="button" class="tg">Chalu</button></div></section>
+    <section data-s="bike"><p class="sn">Apni bike ka feel. Doston ke saath race aur boards par sab ki bike barabar rehti hai.</p><div id="sliders"></div><div class="sr"><span><b>Sab wapas</b><small>Jaise game ne diya tha</small></span><button id="freset" type="button">Reset</button></div></section>
+    <section data-s="sound"><div class="sr"><span><b>Awaaz</b><small>Engine, horn, sheher, sab</small></span><button id="bsound" type="button" class="tg">Chalu</button></div><p class="sn">Engine aur horn suno:</p><div id="sounds"></div></section>
+    <section data-s="screen"><label class="sr" for="gfx"><span><b>Graphics</b><small>Atak raha ho to ek level neeche</small></span><select id="gfx"><option value="low">Low</option><option value="med">Medium</option><option value="high">High</option><option value="ultra">Ultra</option></select></label><div class="sr"><span><b>Film look</b><small>Chamak aur rang; phone par bhaari</small></span><button id="bcin" type="button" class="tg">Chalu</button></div><div class="sr" id="fsrow"><span><b>Poori screen</b><small>Browser ki patti hatao</small></span><button id="setfs" type="button">Karo</button></div><div class="sr"><span><b>FPS dikhao</b><small>Ek second mein kitni tasveerein</small></span><button id="pfps" type="button" class="tg">Band</button></div></section>
+    <section data-s="game"><label class="sr" for="tod"><span><b>Samay</b><small>Asli samay: Lucknow ki ghadi jaisa</small></span><select id="tod"></select></label><label class="sr" for="rider"><span><b>Rider</b><small>Kapde "Apna rider" mein</small></span><select id="rider"></select></label></section>
+    <section data-s="more"><div class="sr"><button id="like" class="lk" type="button" aria-pressed="false" aria-label="Game pasand aaya? Like karo"><i aria-hidden="true">🤍</i> <span id="lkn">Pasand aaya?</span></button><button id="shm" type="button">📲 Dost ko bhejo</button></div><div class="sr"><a id="igm" class="sb" href="https://www.instagram.com/goricky97/" target="_blank" rel="noopener">📸 Insta pe follow karo</a><button id="bcred" type="button">Credits</button></div><div class="sr"><span><b>Bike feel copy karo</b><small>Dost ko bhejne ke liye</small></span><button id="fcopy" type="button">Copy</button></div></section>
+  </div></div></div>
 
 <style>
 #road{font-size:14px;padding:2px 11px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -186,11 +200,11 @@ select{font:700 16px "Baloo 2",system-ui,sans-serif;color:var(--ink);background:
 .touch #speed small{display:none}.touch:not(.mission) #road{margin-top:32px}
 .touch.mission #speed{top:238px}.touch:has(#want:not([hidden])) #speed{top:184px}.touch.mission:has(#want:not([hidden])) #speed{top:276px}
 .touch #toast{top:37%;font-size:20px}
-@media(max-height:480px){#pedals #drf,.easy #pedals #drf{right:206px;bottom:28px;width:76px;height:76px}.easy #al,.easy #ar{bottom:118px;width:60px;height:74px}.easy #pedals #horn{bottom:34px;right:132px}.credit{bottom:auto;top:8px}#menu{padding-block:14px}#menu header p{margin-top:8px}#bar{height:10px;max-width:420px;margin-top:12px;border:2px solid var(--ink);border-radius:6px;background:var(--plate);overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--red)}
+@media(max-height:480px){#pedals #drf,.easy #pedals #drf{right:206px;bottom:28px;width:76px;height:76px}.easy #al,.easy #ar{bottom:118px;width:60px;height:74px}.easy #pedals #horn{bottom:34px;right:132px}
 .from{display:flex;align-items:center;gap:10px;margin-top:14px;width:max-content;max-width:100%;background:var(--plate);border:2px solid var(--ink);border-radius:8px;padding:2px 6px 2px 14px;font-weight:700}
 select{font:700 16px "Baloo 2",system-ui,sans-serif;color:var(--ink);background:var(--gold);border:0;border-radius:5px;min-height:40px;padding:4px 8px;max-width:210px}select:focus-visible{outline:3px solid var(--teal)}
-.credit{position:fixed;right:10px;bottom:6px;font-size:13px;color:var(--ink);background:rgba(255,253,246,.82);border-radius:4px;padding:0 7px}.credit a{color:inherit}
-#menu .keys{margin-top:10px;padding-block:4px}#menu footer{max-width:640px}
+
+
 #sys{right:148px;top:12px;display:grid;grid-template-columns:1fr 1fr}.touch #toast,#toast{top:122px;left:54%;font-size:18px}#life{left:112px;top:65px;transform:none;padding:4px 6px}#nav{top:62px}.touch #speed,.touch.mission #speed{top:12px;left:112px;font-size:20px;padding:7px 11px 5px}#tl{max-width:270px;gap:4px}#road{display:none}}
 </style>
 <style>
@@ -232,7 +246,7 @@ select{font:700 16px "Baloo 2",system-ui,sans-serif;color:var(--ink);background:
   <div id="life" class="plate" role="img" aria-label="4 life bachi"><svg viewBox="0 0 24 22"><path d="M12 20.5C4 14.6 1.5 11 1.5 7.2 1.5 4 4 1.6 7 1.6c2 0 3.900 1 5 2.800C13.100 2.600 15 1.600 17 1.600c3 0 5.500 2.400 5.500 5.600 0 3.800-2.500 7.400-10.500 13.300Z"/></svg><svg viewBox="0 0 24 22"><path d="M12 20.5C4 14.6 1.5 11 1.5 7.2 1.5 4 4 1.6 7 1.6c2 0 3.900 1 5 2.800C13.100 2.600 15 1.600 17 1.600c3 0 5.500 2.400 5.500 5.600 0 3.800-2.500 7.400-10.500 13.300Z"/></svg><svg viewBox="0 0 24 22"><path d="M12 20.5C4 14.6 1.5 11 1.5 7.2 1.5 4 4 1.6 7 1.6c2 0 3.900 1 5 2.800C13.100 2.600 15 1.600 17 1.600c3 0 5.500 2.400 5.500 5.600 0 3.800-2.500 7.400-10.500 13.300Z"/></svg><svg viewBox="0 0 24 22"><path d="M12 20.5C4 14.6 1.5 11 1.5 7.2 1.5 4 4 1.6 7 1.6c2 0 3.900 1 5 2.800C13.100 2.600 15 1.600 17 1.600c3 0 5.500 2.400 5.500 5.600 0 3.800-2.500 7.400-10.500 13.300Z"/></svg></div>
   <div id="nav" hidden aria-hidden="true"><svg id="navi" viewBox="0 0 48 56"><path d="M24 3 45 28H32V53H16V28H3Z"/></svg></div>
   <canvas id="map" width="248" height="248" role="button" tabindex="0" aria-label="Naqsha kholo"></canvas><div id="mapt" aria-hidden="true">Naqsha</div><div id="clk" role="timer" aria-label="Lucknow ka samay"></div>
-  <div id="sys"><button id="fpc" aria-label="FPS ki jaankari" hidden><i></i><b>60</b><small>FPS</small></button><button id="brad">Radio</button><button id="bfeel">Feel</button><button id="bsound">Sound on</button><button id="bfs" aria-label="Fullscreen" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Full</span></button><button id="bpause" aria-label="Pause"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><span>Pause</span></button></div>
+  <div id="sys"><button id="fpc" aria-label="FPS ki jaankari" hidden><i></i><b>60</b><small>FPS</small></button><button id="brad">Radio</button><button id="bfs" aria-label="Fullscreen" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Full</span></button><button id="bpause" aria-label="Pause"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><span>Pause</span></button></div>
   <div id="dh" hidden><div id="dbars"><div hidden><b><i></i></b></div><div hidden><b><i></i></b></div><div hidden><b><i></i></b></div><div hidden><b><i></i></b></div></div><div id="daim" hidden><span id="daimt"></span></div><div id="dfp" hidden><b></b><span>Yahan udo</span></div><div id="dcur" aria-hidden="true" hidden></div><div id="dfx" aria-hidden="true"></div><div id="kwv" aria-hidden="true"></div><div id="kwz" role="img" aria-label="Doom Raja ki nazar tum par hai" hidden><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M2 20C14 4 50 4 62 20 50 36 14 36 2 20Z"/><circle cx="32" cy="20" r="11"/><ellipse cx="32" cy="20" rx="3" ry="9.500"/></svg><i></i></div><div id="kwt" hidden><b><i></i></b><span>Talwar dabao!</span></div><div id="mpks" aria-hidden="true" hidden></div><div id="mpfr" role="group" aria-label="Dost" hidden></div><button id="mpcall" type="button" hidden><kbd>B</kbd><span>Bulao</span></button><div id="mpcard" role="status" hidden><b></b><div><button type="button">Jao</button><button type="button" class="q">Chup</button></div></div><div id="mpnt" role="status" hidden></div>
     <div id="dst" class="plate"><span id="dwv" role="status">Round 1 / 6</span><span id="dkl"></span><span id="dcn"></span><span id="drs" hidden></span><div class="db" id="dhp"><span>Dum</span><b><i id="dhpb"></i></b></div><div class="db" id="dgas"><span>Gas</span><b><i id="dgasb"></i><u id="ddc"></u></b></div><div class="db" id="djosh"><span>Josh</span><b><i id="djb"></i></b></div><div id="dpw" hidden></div></div>
     <div id="dcmb" hidden><b>0</b>combo</div><div id="dwarn" role="alert" hidden>Bacho!</div><div id="dban" hidden></div><div id="dhint" class="plate"></div>
@@ -255,19 +269,71 @@ select{font:700 16px "Baloo 2",system-ui,sans-serif;color:var(--ink);background:
 #stats{margin:8px 0 18px;padding:0;list-style:none}
 #stats li{display:flex;justify-content:space-between;border-top:2px solid var(--ink);padding:5px 0}
 #stats b{font-variant-numeric:tabular-nums}
-.credit button{all:unset;cursor:pointer;text-decoration:underline;padding:6px 2px}.credit button:focus-visible{outline:3px solid var(--red)}.credl{text-align:left;max-height:calc(100dvh - 40px);overflow:auto}.credl p,.credl li{font-size:15px;line-height:1.4}.credl ul{padding-left:18px;margin:10px 0;display:block;list-style:disc}.credl li{display:list-item;padding:3px 0;border:0}
-#feel{position:fixed;z-index:7;left:50%;top:max(56px,calc(env(safe-area-inset-top) + 50px));transform:translateX(-50%);width:min(440px,calc(100% - 24px));padding:7px 9px 5px;border-radius:16px;background:rgba(14,12,20,.62);border:1px solid rgba(255,255,255,.2);color:#fff;font-family:Outfit,"Baloo 2",system-ui,sans-serif;transition:opacity .4s,background .4s}
-#feel[hidden]{display:none}#feel.dim{opacity:.5;background:rgba(14,12,20,.34)}
-#feel .ft{display:flex;gap:6px;align-items:center}#ftabs{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;flex:1;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent);padding-right:26px}#ftabs::-webkit-scrollbar{display:none}
-#feel button{all:unset;box-sizing:border-box;cursor:pointer;flex:none;min-height:32px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;border-radius:16px;background:rgba(255,255,255,.12);color:#fff;font:600 13px/1 Outfit,"Baloo 2",system-ui,sans-serif;white-space:nowrap}
-#feel button[aria-pressed=true]{background:#ffc21a;color:#1c1418}#feel button:focus-visible{outline:2px solid #ffc21a;outline-offset:1px}#feel .fi{width:32px;padding:0;font-size:16px}
-#feel label{display:none;grid-template-columns:1fr auto;align-items:center;column-gap:12px;font-weight:700;font-size:15px}#feel label.on{display:grid}#feel label>span{display:none}#feel output{grid-column:2;grid-row:1;min-width:70px;text-align:right;font-variant-numeric:tabular-nums}#feel input{grid-column:1;grid-row:1;width:100%;height:38px;accent-color:#ffc21a;margin:0;touch-action:none}
-#fmore{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 5px;max-height:min(150px,38vh);overflow:auto}#fmore[hidden]{display:none}#sounds{display:contents}
+.credl{text-align:left;max-height:calc(100dvh - 40px);overflow:auto}.credl p,.credl li{font-size:15px;line-height:1.4}.credl ul{padding-left:18px;margin:10px 0;display:block;list-style:disc}.credl li{display:list-item;padding:3px 0;border:0}
+
+
+
+
+
+
+
 #fpc{all:unset;box-sizing:border-box;cursor:pointer;pointer-events:auto;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px 0 11px;border-radius:18px;background:rgba(14,12,20,.46);border:1px solid rgba(255,255,255,.26);color:#fff;font:700 15px/1 Outfit,"Baloo 2",system-ui,sans-serif;font-variant-numeric:tabular-nums}#fpc[hidden]{display:none!important}#fpc i{width:8px;height:8px;border-radius:50%;background:#4be08a}#fpc.mid i{background:#ffc21a}#fpc.bad i{background:#ff5a5a}#fpc small{font-size:10px;font-weight:600;opacity:.75;letter-spacing:.04em}#fpc b{min-width:19px;text-align:right}#fpc:focus-visible{outline:2px solid #ffc21a}
 .touch #hud #sys #fpc{display:inline-flex;position:absolute;right:calc(100% + 8px);top:0}.dcin #fps{display:none}
 #fps{position:fixed;z-index:6;left:50%;bottom:max(4px,env(safe-area-inset-bottom));transform:translateX(-50%);white-space:nowrap;padding:0 8px;border-radius:7px;background:rgba(14,12,20,.42);color:#fff;font:500 10px/14px Outfit,"Baloo 2",system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:center;pointer-events:none}#fps[hidden]{display:none}
 /* a blur over the moving 3D picture is drawn again in every frame and costs a phone more than the street itself */
-.touch #nblur,.touch .call,.touch .ktpv,.touch .akof,.touch #rot,.touch #modes button,.touch #menu .picks{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.touch #modes button,.touch #menu .picks{background:rgba(30,22,34,.52)!important}.touch .call{background:rgba(24,18,30,.74)}
+.touch #nblur,.touch .call,.touch .ktpv,.touch .akof,.touch #rot{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.touch .call{background:rgba(24,18,30,.74)}
+</style>
+<style>
+/* ===== menu, settings, pause: one sheet of rules, everything to tap is at least 44 px ===== */
+#menu,#set,#paused{--gl:rgba(20,13,22,.62);--ln:rgba(255,255,255,.2);--gd:#ffc21a;font-family:Outfit,"Baloo 2",system-ui,sans-serif;color:#fff}
+#menu{position:fixed;inset:0;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) minmax(0,1.12fr);gap:10px 18px;pointer-events:none;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}#menu[hidden]{display:none}
+#menu::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(10,7,12,.78),rgba(10,7,12,0) 58%),linear-gradient(180deg,rgba(10,7,12,.55),rgba(10,7,12,0) 26%)}
+#menu>*{position:relative;z-index:1}#menu button,#menu select,#menu a{pointer-events:auto}#menu #mfade{position:fixed;inset:0;z-index:0;background:#120b10;opacity:0;transition:opacity .22s}#mfade.on{opacity:1!important}
+#menu header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+#menu h1{margin:0;font:900 clamp(26px,min(5.6vw,9.5vh),76px)/.95 Cinzel,Georgia,serif;letter-spacing:.04em;text-transform:uppercase;background:linear-gradient(180deg,#fff 0,#dfe5ec 38%,#8d97a3 52%,#e3e8ee 70%,#a9b2bd 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:0;text-shadow:none;filter:drop-shadow(0 3px 0 rgba(0,0,0,.55))}
+#menu h1 .aw{display:block;font-size:.34em;font-weight:700;letter-spacing:.6em;margin-bottom:.2em;background:linear-gradient(180deg,#ffe9a6,#ffc21a 55%,#b8800a);-webkit-background-clip:text;background-clip:text}
+#mtag{margin:4px 0 0;font-size:clamp(13px,1.3vw,18px);font-style:italic;color:rgba(255,255,255,.88);text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.mtop,.mside,.mgo{display:flex;gap:8px}
+#menu .mb{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:5px 14px;border-radius:14px;border:1px solid var(--ln);background:var(--gl);color:#fff;font:600 15px/1.15 Outfit,system-ui,sans-serif;text-align:left;cursor:pointer;box-shadow:none}
+#menu .mb i{font-style:normal;font-size:20px;line-height:1}#menu .mb b{display:block;font-weight:700}#menu .mb small{display:block;font-size:12px;font-weight:500;color:rgba(255,255,255,.8);max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#ydb.new{border-color:var(--gd)!important}#menu .mkt{border-color:rgba(255,194,26,.7);background:linear-gradient(180deg,rgba(70,44,16,.9),rgba(26,16,8,.92))}#menu .mkt b{color:#ffcf4a}
+#modes{grid-area:3/1;align-self:end;display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:640px}
+#modes button{display:grid;grid-template-columns:auto 1fr;column-gap:9px;align-items:center;align-content:center;min-height:clamp(66px,19vh,104px);padding:8px 11px;border-radius:16px;border:1.5px solid var(--ln);background:var(--gl);color:#fff;text-align:left;cursor:pointer;box-shadow:none;font-family:inherit}
+#modes .mic{grid-row:1/3;width:clamp(26px,3.4vw,38px);height:clamp(26px,3.4vw,38px);color:var(--gd)}#modes b{align-self:end;font-size:clamp(14.5px,1.85vw,22px);font-weight:700;line-height:1.1;white-space:nowrap}#modes span{align-self:start;font-size:clamp(12px,1.25vw,15px);line-height:1.2;color:rgba(255,255,255,.78)}
+#modes button[aria-pressed=true]{border-color:var(--gd);background:linear-gradient(180deg,rgba(255,194,26,.34),rgba(120,70,0,.42));box-shadow:0 0 0 2px rgba(255,194,26,.35)}#modes button:disabled{opacity:.75}
+#menu footer{grid-area:3/2;align-self:end;display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0}.mside{justify-content:flex-end}
+.mopt{display:flex;gap:8px;justify-content:flex-end;min-width:0}
+.seg{display:flex;flex:0 1 auto;border-radius:14px;border:1px solid var(--ln);background:var(--gl);overflow:hidden}.seg button{all:unset;box-sizing:border-box;pointer-events:auto;cursor:pointer;min-height:44px;min-width:46px;padding:0 12px;display:grid;place-items:center;text-align:center;font:600 14px/1.1 Outfit,system-ui,sans-serif;color:rgba(255,255,255,.85)}.seg button[aria-pressed=true]{background:var(--gd);color:#1c1418}.seg button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.ms{display:flex;flex-direction:column;justify-content:center;min-height:48px;min-width:0;border-radius:14px;border:1px solid var(--ln);background:var(--gl);position:relative;padding:0}.ms small{position:absolute;left:13px;top:5px;font-size:10.5px;font-weight:600;letter-spacing:.06em;color:var(--gd);pointer-events:none}.ms select{height:48px!important;padding:15px 30px 0 13px!important}
+#menu select,#set select,#paused select{appearance:none;-webkit-appearance:none;width:100%;min-height:44px;max-width:none;border:0;border-radius:13px;color:#fff;font:600 15px/1.2 Outfit,system-ui,sans-serif;padding:0 30px 0 13px;text-overflow:ellipsis;cursor:pointer;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E") right 11px center no-repeat}#menu select option,#set select option,#paused select option,#set optgroup{color:#1c1418;background:#fff}
+#menu .ms{flex:0 1 210px}#menu:not([data-m=dev]) #mdw,#menu:not([data-m=dev]) #mdf,#menu[data-m=dev] .nodev,#menu[data-m=dev][data-hl="1"] .nohl{display:none}
+.mgo button{flex:1 1 0;min-width:0;min-height:62px;border-radius:18px;cursor:pointer;font:700 clamp(16px,2vw,22px)/1.1 Outfit,system-ui,sans-serif}#menu #mpb{display:flex;align-items:center;justify-content:center;gap:9px;border:1.5px solid #7fd6ff;background:linear-gradient(180deg,#1b6fa8,#0d3f66);color:#fff;box-shadow:none}#mpb i{font-style:normal;font-size:22px}#mpb b{font-weight:700}
+#menu #start{border:1px solid rgba(255,240,190,.9);background:linear-gradient(180deg,#ffe9a6 0,#ffc21a 46%,#e39a00 100%);color:#1c1418;box-shadow:0 2px 0 #7a4c00}#menu #start:not(:disabled){font-size:clamp(20px,2.6vw,28px);letter-spacing:.04em}#menu #start:disabled{background:var(--gl);border-color:var(--ln);color:#fff;box-shadow:none;font-size:15px}
+#bar{height:8px;border-radius:6px;background:rgba(255,255,255,.18);overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--gd)}
+#menu .keys{position:absolute;left:18px;top:104px;margin:0;max-width:40ch;font-size:13px;color:rgba(255,255,255,.7);text-shadow:0 1px 6px #000}.touch #menu .keys{display:none}
+#menu .credit{position:absolute;right:16px;top:calc(max(12px,env(safe-area-inset-top)) + 52px);font-size:11px;color:rgba(255,255,255,.72);text-shadow:0 1px 4px #000}#menu .credit a{color:#fff;display:inline-block;padding:16px 2px}
+@media(max-width:560px) and (orientation:portrait){#menu{grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr)}#modes{grid-area:3/1}#menu footer{grid-area:4/1}.mopt{flex-wrap:wrap}.mgear b,#modes span{display:none}}
+@media(max-width:720px){.mgear b{display:none}#menu .mb{padding-inline:11px}#menu{column-gap:10px}.seg button{padding:0 7px;font-size:13px}.mopt{gap:6px}#menu .ms{flex:1 1 90px}.mgo button{font-size:15px}#mpb i{display:none}}
+@media(max-width:720px) and (orientation:landscape){#menu{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}#modes button{grid-template-columns:1fr;justify-items:center;text-align:center;row-gap:3px;padding:6px 3px;min-height:64px}#modes .mic{grid-row:auto;width:24px;height:24px}#modes b{font-size:13px;align-self:auto}#modes span,#mtag{display:none}.mside,.mopt{gap:6px}#menu .ms small{left:9px}#menu .ms select{padding-left:9px!important;padding-right:22px!important;background-position:right 7px center;font-size:13.5px}}
+#menu button,#set button,#paused button,#set a{touch-action:manipulation}
+@media(max-width:600px) and (orientation:landscape){#modes b{white-space:normal;font-size:12.5px}#menu[data-m=dev] .ms.nohl{display:none}}
+/* settings */
+#set{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgba(8,5,10,.72);padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}#set[hidden]{display:none}
+.setc{width:min(780px,100%);height:min(560px,100%);display:grid;grid-template:auto minmax(0,1fr)/168px minmax(0,1fr);border-radius:20px;border:1px solid var(--ln);background:#1a121d;overflow:hidden}
+.setc header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:4px 6px 4px 18px;border-bottom:1px solid var(--ln)}.setc h2,.psc h2{margin:0;font:700 22px/1.1 Outfit,system-ui,sans-serif;color:var(--gd)}
+#set button,#set .sb,#paused button{box-sizing:border-box;min-height:46px;padding:0 16px;border-radius:13px;border:1px solid var(--ln);background:rgba(255,255,255,.1);color:#fff;font:600 15px/1.15 Outfit,system-ui,sans-serif;cursor:pointer;box-shadow:none;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}#set button:focus-visible,#paused button:focus-visible,#menu button:focus-visible,#set select:focus-visible,#menu select:focus-visible{outline:3px solid #7fd6ff;outline-offset:1px}
+#set #setx{width:46px;padding:0;background:none;border:0;font-size:19px}#sett{display:flex;flex-direction:column;gap:4px;padding:8px;border-right:1px solid var(--ln);overflow:auto}#set #sett button{justify-content:flex-start;background:none;border-color:transparent;padding:0 12px}#set #sett button[aria-selected=true]{background:var(--gd);color:#1c1418}
+#setp{overflow:auto;padding:10px 16px 16px;overscroll-behavior:contain}#setp section[hidden]{display:none}.sr{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.1)}.sr>span{min-width:0}.sr b{display:block;font-weight:600;font-size:16px}.sr small,.sn{display:block;font-size:13px;line-height:1.3;color:rgba(255,255,255,.7)}.sn{margin:6px 0 8px}
+#set .sr select{width:auto;min-width:138px;border:1px solid var(--ln);background-color:rgba(255,255,255,.1)}#set .sr>button,#set .sr>.sb{flex:none;min-width:96px}#set section[data-s=more] .sr>*{flex:1 1 0}#set section[data-s=more] .sr>span{flex:2 1 0}#set .tg.on{background:#1f8f4e;border-color:#7be3a6}
+#sliders label{display:grid;grid-template-columns:minmax(92px,1fr) minmax(0,2.2fr) 66px;align-items:center;gap:10px;min-height:46px;font-size:15px;font-weight:600}#sliders input{grid-area:1/2;width:100%;height:44px;margin:0;accent-color:var(--gd);touch-action:pan-y}#sliders output{grid-area:1/3;text-align:right;font-variant-numeric:tabular-nums}
+#sounds{display:flex;flex-wrap:wrap;gap:8px}#set .lk.on{background:#c9203a;border-color:#ffd0d6}#set .lk i{font-style:normal}#set .lk.pop i{animation:lkpop .5s}
+/* the other sheets: nothing smaller than a thumb */
+#mprx:not([hidden]){display:grid!important;grid-template-columns:1fr 1fr;gap:8px}#mprx #mprt{grid-column:1/-1}#mprx select,#mprx button{min-height:46px!important;width:100%;max-width:none!important;font-size:14px}#avs #avsp,#avs #avzo,#avs #avzi{min-width:44px!important;min-height:44px!important}#avn,#betr,#akno,#yod #ydt button,#yod #ydx,#yod #dygo,#kt #kttab button,#kt #ktl button{min-height:44px!important}#yod #ydx{min-width:44px!important}
+/* pause */
+#paused{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(8,5,10,.55);padding:10px}#paused[hidden]{display:none}.psc{width:min(400px,100%);display:grid;gap:9px;padding:16px 18px;border-radius:20px;border:1px solid var(--ln);background:rgba(26,18,29,.94)}.psr{display:grid;grid-template-columns:1fr 1fr;gap:9px}#paused #resume{min-height:58px;font-size:20px;font-weight:700;color:#1c1418;background:linear-gradient(180deg,#ffe9a6 0,#ffc21a 46%,#e39a00 100%);border-color:rgba(255,240,190,.9)}
+.touch #hud #sys #bpause,.touch #hud #sys #bfs:not([hidden]){width:44px!important;height:44px!important;min-height:44px!important}
+@media(max-width:640px){.setc{grid-template-columns:132px minmax(0,1fr)}#setp{padding-inline:11px}#set #sett button{padding:0 8px;font-size:14px}#sliders label{grid-template-columns:84px minmax(0,1fr) 54px;font-size:13.5px}}
 </style>
 <div class="sheet" id="cred" hidden><div class="card credl"><h2>Credits</h2><p>In logon ke models is game mein lage hain. Size, rang aur likhai badli gayi hai.</p><ul>
 <li>Auto: <a href="https://sketchfab.com/3d-models/auto-rickshaw-44776bcb34e04c1a8b9c18a70376304e">Auto Rickshaw</a>, rSquare</li>
@@ -276,8 +342,7 @@ select{font:700 16px "Baloo 2",system-ui,sans-serif;color:var(--ink);background:
 <li>Barricade: <a href="https://sketchfab.com/3d-models/delhi-police-security-barricade-3d-model-f17ecc171f3441ceb0e9effd90f31c1f">Police Security Barricade</a>, InnoFrame</li>
 <li>Bijli 400: <a href="https://sketchfab.com/3d-models/low-poly-motorcycle-2-9e79295e99654e2a9fa930b5139a7d84">Low-Poly Motorcycle 2</a>, Sidra</li><li>Sadak, mitti aur concrete ki scan ki hui tasveerein: <a href="https://polyhaven.com">Poly Haven</a> aur <a href="https://ambientcg.com">ambientCG</a> (CC0)</li><li>Engine ki awaaz: <a href="https://github.com/ange-yaghi/engine-sim">engine-sim</a>, Ange Yaghi (MIT). Asli bike ke hisse: Triumph, <a href="https://freesound.org/people/lonemonk/sounds/107228/">lonemonk</a> aur Moped Motor, <a href="https://freesound.org/people/JustinBW/sounds/78651/">JustinBW</a> (CC BY), Motorbike Idling, lmbubec (CC0)</li><li>Gaadiyon ke horn: <a href="https://freesound.org/people/alukahn/sounds/144137/">alukahn</a>, <a href="https://freesound.org/people/Xampi8/sounds/153057/">Xampi8</a>, <a href="https://freesound.org/people/han1/sounds/19026/">han1</a> (CC BY), baaki toiletrolltube, genel, krissyeliot, guitarguy1985 (CC0). Sab kaat kar aur sur badal kar lagaye hain</li><li>Takkar, Nitro, sikke, tyre, log aur gaay: SFX Kit by Wyzowl, Kenney, rubberduck, Warfork, audible-edge, felix.blume, laribum, ReadeOnly, soundmary, mffm aur fastson (CC0)</li><li>Radio: teeno station ke gaane is game ke liye hi banaye gaye hain. Saaz: FluidR3 GM, Frank Wen (MIT). Tabla aur drum: Sonic Pi samples (CC0). RJ ki awaaz computer ki hai: <a href="https://github.com/hexgrad/kokoro">Kokoro</a> (Apache 2.0). Station, RJ aur ads sab kaalpanik hain</li></ul>
 <p>Upar wale sab <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> par hain. Nawab 350 grab3d ki bike se bani hai, CC0. Hero ka sharir MakeHuman ke model par bana hai, CC0. Rumi Darwaza, e-rickshaw, Mileage Raja 100, Toofan 200, thele, rider, shaam aur raat ka aasmaan, street lamp, railing, khadanja sadak, Husainabad ka gate, Ghantaghar, tanga, ghoda, raahgir, khudai wali machine, police bike aur SUV, baraat, riverfront, haveli aur kebab ki dukaan Ricky ki images se bani hain.</p><button id="ccred" class="main">Theek hai</button></div></div>
-<aside id="feel" aria-label="Bike ka feel" hidden><div class="ft"><div id="ftabs"></div><button id="fmo" class="fi" aria-label="Aur settings" aria-expanded="false">⋯</button><button id="fclose" class="fi" aria-label="Band karo">✕</button></div><div id="sliders"></div>
-<div id="fmore" hidden><button id="bcin">Film look: on</button><button id="bkamp">Screen kaampna: on</button><button id="bctl">Control</button><button id="freset">Reset</button><button id="fcopy">Copy settings</button><div id="sounds"></div></div></aside><div id="fps" aria-hidden="true" hidden></div>
+<div id="fps" aria-hidden="true" hidden></div>
 <div id="avs" class="sheet" hidden><div class="card avc"><h2>Apna Rider <span class="avcn">🪙 <b id="avcoin">0</b></span></h2><p class="avcnh">Daanav giraao, sikke kamao, naye kapde kholo</p><div id="avbuy" class="avbuy" role="status" hidden></div><div class="avw"><div class="avpw"><canvas id="avpv" aria-label="Rider ko ungli se ghumao, do ungliyon se zoom karo"></canvas><div class="avpb"><button id="avsp" type="button" aria-label="Ghoomna rok/chalu">⏸</button><button id="avzo" type="button" aria-label="Chhota karo">−</button><button id="avzi" type="button" aria-label="Bada karo">+</button></div><p class="avt">Ungli se ghumao · do ungli se zoom · double tap se wapas</p></div><div class="avf">
 <label class="avl">Naam<input id="avn" maxlength="12" placeholder="Apna naam likho" autocomplete="nickname"></label>
 <div class="avl">Rider<div id="avr" class="avrow"></div></div>
@@ -297,7 +362,7 @@ select{font:700 16px "Baloo 2",system-ui,sans-serif;color:var(--ink);background:
 <div id="mp2" hidden><div class="mpcode">Room code<b id="mpcd"></b></div><button id="mpsh" class="mpsh" type="button">📲 Doston ko link bhejo</button>
 <ul id="mpl"></ul><p id="mpwait" class="mph" hidden>Host ke "Yuddh shuru karo" dabane ka intezaar…</p><button class="go" id="mpgo" type="button" hidden>Yuddh shuru karo</button><div id="mprx" class="mprx" hidden><select id="mprt" aria-label="Race ka raasta"></select><select id="mprb" aria-label="Bike"><option value="0">Sab ki bike barabar</option><option value="1">Apni apni bike</option></select><select id="mprs" aria-label="Kitni race"><option value="3">3 race, points</option><option value="1">1 race</option></select><select id="mprk" aria-label="Laat aur mukke"><option value="1">Laat chalu</option><option value="0">Laat band</option></select><button id="mprg" type="button">🏍️ Race lagao</button></div><button id="mpx" class="mpx" type="button">Room chhodo</button></div>
 <p id="mpst" class="mpst" role="status"></p><button id="mpcl" class="mpcl" type="button">Band karo</button></div></div>
-<div id="paused" class="sheet" hidden><div class="card"><h2>Chai break</h2><p>Game ruka hua hai.</p><div class="row"><button class="go" id="resume">Wapas chalo</button><button id="prad">Radio</button><button id="psnd">Sound on</button><button id="pfeel">Bike feel</button><button id="pfps">FPS dikhao</button><button id="gfxp">Graphics</button><button id="play2">Buttons khiskao</button><button id="quit">Menu</button><button id="psh" class="psh">📲 Dost ko bhejo</button><a id="pig" class="pig" href="https://www.instagram.com/goricky97/" target="_blank" rel="noopener">📸 Insta pe follow karo</a></div><label class="from" for="jump" style="background:none;border:0;padding:0;margin-top:16px">Jagah badlo <select id="jump"></select></label></div></div>
+<div id="paused" class="ps" role="dialog" aria-labelledby="ph" hidden><div class="psc"><h2 id="ph">Chai break</h2><button class="go" id="resume">▶ Wapas chalo</button><div class="psr"><button id="pset" type="button">⚙️ Settings</button><button id="prad" type="button">📻 Radio</button></div><label class="ms" for="jump"><small>Jagah badlo</small><select id="jump"></select></label><div class="psr"><button id="psh" type="button">📲 Dost ko bhejo</button><button id="quit" type="button">🏠 Menu</button></div></div></div>
 <style>#radst{margin:12px 0 6px;gap:8px}#radst button[aria-pressed=true]{background:var(--red);color:#fff}#radnow{font-weight:700;min-height:1.5em}#radio .vl{display:grid;gap:2px;font-weight:700;margin:0 0 14px}#radv{width:100%;height:34px;accent-color:var(--red);margin:0}#radio .my{border-top:2px solid var(--ink);padding-top:12px;margin-bottom:16px}#radio .my p{margin:8px 0 0;font-size:14px}#radio .card{max-height:calc(100dvh - 32px);overflow:auto}</style>
 <div id="radio" class="sheet" hidden><div class="card" role="dialog" aria-labelledby="radh"><h2 id="radh">Radio</h2><div class="row" id="radst"></div><p id="radnow" role="status"></p><label class="vl" for="radv">Radio ki awaaz<input id="radv" type="range" min="0" max="1" step=".05"></label><div class="my"><div class="row"><button id="mypick">Apna gaana chuno</button><button id="mydel" hidden>Hatao</button></div><p><span id="mylist"></span>. Gaana aapke phone mein hi rehta hai, kahin upload nahi hota.</p><input id="myfile" type="file" accept="audio/*,.mp3,.m4a,.aac,.ogg,.wav" multiple hidden></div><button class="go" id="rclose">Wapas chalo</button></div></div>
 <style>#clk{display:none;position:absolute;right:38px;top:144px;width:72px;text-align:center;font:700 13px/18px Outfit,"Baloo 2",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#fff;background:rgba(14,12,20,.5);border-radius:9px;white-space:nowrap;pointer-events:none}.live #clk{display:block}.touch #clk{top:calc(var(--st) + 88px);right:calc(var(--sr) + 10px);width:64px;font-size:11px;line-height:16px;background:rgba(14,12,20,.4)}.dcin #clk{display:none}#map{pointer-events:auto;cursor:pointer;touch-action:manipulation}#map:focus-visible{outline:4px solid var(--gold)}#mapt{position:absolute;right:38px;top:120px;width:72px;text-align:center;background:var(--gold);border:2px solid var(--ink);border-radius:6px;font-weight:800;font-size:13px;line-height:18px}
@@ -311,15 +376,15 @@ select{font:700 16px "Baloo 2",system-ui,sans-serif;color:var(--ink);background:
 @media(max-height:480px){#sys{top:12px!important}#mapt{top:118px}#bmap{grid-template-columns:210px 1fr}#bmap header{padding:3px 12px}#bmap h2{font-size:26px}#bmap footer{padding:5px 12px}.touch.going #speed,.touch.mission.going #speed,.touch.going:has(#want:not([hidden])) #speed,.touch.mission.going:has(#want:not([hidden])) #speed{top:12px}#dest{position:fixed;left:270px;top:12px;max-width:clamp(86px,calc(100vw - 590px),220px);font-size:14px}}</style>
 <div id="bmap" role="dialog" aria-labelledby="bmh" hidden><header><h2 id="bmh">Lucknow ka naqsha</h2><button id="bmx">Band karo</button></header><div id="bml" aria-label="Jagah ke naam"></div><div id="bmw"><canvas id="bmc" role="img" aria-label="Lucknow ka naqsha. Jagah chunne ke liye naam ki list bhi hai."></canvas><div id="bmz"><button id="bmin" aria-label="Bada karo">+</button><button id="bmout" aria-label="Chhota karo">−</button><button id="bmme">Main</button></div></div><footer><p id="bmi" role="status"></p><div class="row"><button id="bmno" hidden>Nishaan hatao</button><button class="go" id="bmgo" disabled>Yahan chalo</button></div></footer></div>
 <style>
-#modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-#modes button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:1px;text-align:left;min-height:66px;padding:8px 15px 9px;color:#fff;line-height:1.2;box-shadow:0 4px 0 var(--ink)}
-#modes b{font-size:20px;font-weight:800}#modes span{font-size:14px;font-weight:600}
-#modes button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
-#play{background:var(--red)}#race{background:#b01468}#tour{background:var(--teal)}#modes #free{background:var(--gold);color:var(--ink)}
-#modes button:disabled{opacity:1;filter:saturate(.45) brightness(.92)}
-@media(max-width:420px){#modes{gap:8px}#modes button{padding-inline:11px;min-height:60px}#modes b{font-size:17px}#modes span{font-size:13px}}
-@media(min-width:820px) and (max-height:720px){#menu footer{max-width:940px!important}#modes{grid-template-columns:repeat(4,minmax(0,1fr))}#modes b{font-size:18px}}
-@media(max-height:480px){#modes{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#modes button{min-height:48px;padding:6px 10px;justify-content:center}#modes b{font-size:16px}#modes span{display:none}}
+
+
+
+
+#play{background:var(--red)}#race{background:#b01468}#tour{background:var(--teal)}
+
+
+
+
 #rpos{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;align-items:baseline;gap:6px;padding:0 14px;font-size:20px}
 #rpos b{font:400 46px/1.15 Modak,"Baloo 2",system-ui,sans-serif;color:#b01468}
 #rlist{display:none;margin:5px 0 0;padding:0;list-style:none;counter-reset:n}.racing #rlist{display:block}
@@ -338,29 +403,27 @@ body:not(.easy) #pedals #lat{left:auto;right:200px;bottom:112px;width:74px;heigh
 #betc{float:right;margin:0 0 4px 12px;background:var(--gold);border:2px solid var(--ink);border-radius:7px;padding:2px 10px;font-weight:800}
 #bets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}#bets button{padding-inline:4px;font-size:18px;font-weight:800;min-height:48px}#bets [aria-pressed=true]{background:#b01468;color:#fff}#bets :disabled{opacity:.4}
 #betp{font-weight:700}#betgo{flex:1 1 190px;background:#b01468}#betno{flex:0 1 auto}
-@media(max-height:480px){#bet{place-items:end}#bet .card{width:min(400px,60%);padding:10px 14px}#bet h2{font-size:25px;margin:0 0 2px}#bet p{font-size:14px;margin:0 0 4px}#bets{margin:6px 0}#bets button{min-height:44px}#betgo{min-height:46px;font-size:17px}#rpos{top:12px;left:250px;transform:none;padding:0 10px}#menu .credit{bottom:auto;height:max-content}#over .card{width:min(620px,100%);padding:12px 18px}#over .card h2{font-size:30px;margin:0}#over #big{font-size:34px}#stats{columns:2;column-gap:26px;margin:6px 0 10px}#stats li{break-inside:avoid}#rpos b{font-size:36px}#rlist li{font-size:13px;line-height:1.2}}
+@media(max-height:480px){#bet{place-items:end}#bet .card{width:min(400px,60%);padding:10px 14px}#bet h2{font-size:25px;margin:0 0 2px}#bet p{font-size:14px;margin:0 0 4px}#bets{margin:6px 0}#bets button{min-height:44px}#betgo{min-height:46px;font-size:17px}#rpos{top:12px;left:250px;transform:none;padding:0 10px}#over .card{width:min(620px,100%);padding:12px 18px}#over .card h2{font-size:30px;margin:0}#over #big{font-size:34px}#stats{columns:2;column-gap:26px;margin:6px 0 10px}#stats li{break-inside:avoid}#rpos b{font-size:36px}#rlist li{font-size:13px;line-height:1.2}}
 </style>
 <style>
 /* the menu: cards on the left, the chosen stage alive behind them */
-#menu{display:grid;grid-template:auto 1fr auto/minmax(0,1fr);gap:clamp(10px,2.2vh,22px);padding:clamp(14px,3.4vh,38px) clamp(14px,3.6vw,48px)}
-#menu::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,14,20,.62),rgba(24,14,20,.18) 46%,rgba(24,14,20,0) 62%),linear-gradient(0deg,rgba(24,14,20,.55),rgba(24,14,20,0) 34%);pointer-events:none}
-#menu header,#modes,#menu footer{position:relative}#menu .credit{z-index:2;bottom:4px;right:8px}#menu #mfade{position:fixed;inset:0;background:#120b10;opacity:0;transition:opacity .22s;pointer-events:none;z-index:0}#mfade.on{opacity:1}#menu header,#modes,#menu footer{z-index:1}
-#menu h1{font-size:clamp(44px,min(8.4vw,15vh),104px);line-height:.9}
-#menu header p{margin:8px 0 0;display:block;background:none;border:0;padding:0;color:#fffdf6;font-size:clamp(16px,1.7vw,21px);font-weight:700;text-shadow:0 2px 0 rgba(28,20,24,.85),0 0 14px rgba(28,20,24,.7)}
-#modes{align-self:center;display:flex;flex-direction:column;gap:9px;width:min(400px,100%)}
-#modes button{position:relative;min-height:50px;justify-content:center;padding:7px 16px 8px;background:rgba(255,253,246,.93);color:var(--ink);box-shadow:0 3px 0 var(--ink);transition:transform .18s,background .18s;width:88%}
-#modes button span{display:none}#modes b{font-size:19px}
-#modes button[aria-pressed=true]{width:100%;color:#fff;transform:translateX(10px);min-height:70px;justify-content:center;box-shadow:0 4px 0 var(--ink),0 0 0 3px var(--gold)}#modes button[aria-pressed=true] span{display:block}#modes button[aria-pressed=true] b{font-size:25px}
-#modes #dev[aria-pressed=true]{background:#d9480f}#modes #play[aria-pressed=true]{background:var(--red)}#modes #race[aria-pressed=true]{background:#b01468}#modes #tour[aria-pressed=true]{background:var(--teal)}#modes #play,#modes #race,#modes #tour,#modes #dev{background:rgba(255,253,246,.93)}
-#menu footer{max-width:none!important}#menu .picks{margin:0;display:flex;flex-wrap:wrap;gap:9px;align-items:stretch}#menu .picks .from{margin:0;padding:2px 5px 2px 12px}
-#mdf,
-#mdw{display:flex;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--plate)}#mdf button,#mdw button{border:0;border-radius:0;min-height:44px;padding:6px 15px;background:none}#mdf button+button,#mdw button+button{border-left:2px solid var(--ink)}#mdf button[aria-pressed=true],#mdw button[aria-pressed=true]{background:#d9480f;color:#fff}
-#menu:not([data-m=dev]) #mdf,
-#menu:not([data-m=dev]) #mdw,#menu[data-m=dev] .nodev{display:none}
-.gorow{display:flex;align-items:center;gap:16px;margin-top:12px}#start{min-width:270px;min-height:62px;font-size:24px}#start:disabled{filter:saturate(.45) brightness(.95);cursor:default}#menu .keys{margin:0;padding:0;background:none;border:0;color:#fffdf6;font-weight:600;font-size:15px;max-width:52ch;text-shadow:0 1px 0 rgba(28,20,24,.9),0 0 10px rgba(28,20,24,.8)}
-#menu[data-m=dev] #start{background:#d9480f}#menu[data-m=race] #start{background:#b01468}#menu[data-m=tour] #start{background:var(--teal)}
-@media(max-width:700px){#menu .picks .lb{display:none}#menu .picks .from{padding:2px}#menu .picks{display:grid;grid-template-columns:1fr 1fr;gap:7px}#menu .picks .from{width:auto}#menu .picks select{width:100%;max-width:none}#mdf,#mdw{grid-column:1/-1}#mdf button,#mdw button{flex:1}#modes{align-self:end;display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}#modes button,#modes button[aria-pressed=true]{width:100%;min-height:50px;transform:none;padding:6px 11px;justify-content:center}#modes b,#modes button[aria-pressed=true] b{font-size:17px;line-height:1.1}#modes button[aria-pressed=true] span{display:none}#menu::before{background:linear-gradient(0deg,rgba(24,14,20,.66),rgba(24,14,20,0) 56%),linear-gradient(180deg,rgba(24,14,20,.5),rgba(24,14,20,0) 26%)}.gorow{margin-top:9px}#start{width:100%;min-width:0;min-height:56px;font-size:21px}#menu .keys{display:none}#menu footer{padding-bottom:20px}}
-@media(max-height:560px) and (min-width:701px){#menu{gap:6px;padding-block:8px 22px}#menu h1{font-size:36px}#menu header{display:flex;align-items:baseline;gap:14px}#menu header p{margin:0;font-size:15px}#menu .credit{top:auto;bottom:0;font-size:11px}#modes{gap:5px;width:290px}#modes button,#modes button[aria-pressed=true]{min-height:40px;padding:3px 12px}#modes b{font-size:16px}#modes button[aria-pressed=true] b{font-size:18px}#modes button[aria-pressed=true] span{display:none}#menu .keys{display:none}.gorow{margin-top:0}#start{min-height:46px;font-size:17px;min-width:0;white-space:nowrap;padding:6px 14px}#menu footer{display:flex;gap:9px;align-items:center;flex-wrap:nowrap}#menu .picks{gap:6px;flex-wrap:nowrap}#menu .picks .lb{display:none}#menu .picks .from{padding:2px}#menu .picks select{max-width:108px;font-size:14px}#mdf button,#mdw button{padding:4px 9px;font-size:14px}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 </style>
 <style>
 .ic{display:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -395,7 +458,7 @@ body:not(.easy) #pedals #lat{left:auto;right:200px;bottom:112px;width:74px;heigh
 .touch #stick{width:132px;height:60px;border:1.5px solid var(--ln);background:var(--gl)}.touch #stick i{width:46px;height:46px;margin:-23px;border:0;background:rgba(255,255,255,.8)}
 .touch #hud #pedals #gas{width:80px;height:80px}.touch #hud #pedals #brk{width:60px;height:60px}.touch.easy #hud #pedals #brk{width:68px;height:68px}.touch.easy #hud #pedals #nit{width:78px;height:78px;right:22px;bottom:32px}.touch:not(.easy) #hud #pedals #nit{width:58px;height:58px;right:28px;bottom:136px}.touch.easy #hud #pedals #drf{width:62px;height:62px;right:118px;bottom:26px}.touch:not(.easy) #hud #pedals #drf{width:58px;height:58px}.touch #hud #pedals #horn{width:44px;height:44px}.touch #hud #pedals #lat,.touch #hud #pedals #jan{width:58px;height:58px}
 .touch.easy #hud #pedals #gas{display:none}
-.touch #paused,.touch #bet{background:rgba(8,6,12,.45)}.touch #paused .card,.touch #bet .card{background:rgba(20,17,27,.90);color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:16px 18px;max-width:330px}.touch #paused h2,.touch #bet h2{font:800 21px/1.2 "Baloo 2",system-ui,sans-serif;color:#ffcf4a;margin:0 0 2px}.touch #paused p,.touch #bet p{font-size:13.5px;margin:0 0 10px;opacity:.9}.touch #paused .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.touch #paused #resume{grid-column:1/-1}.touch #paused button,.touch #bet button:not([aria-pressed=true]){background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:14.5px;border-radius:11px;box-shadow:none}.touch #bet button{font-size:14.5px;border-radius:11px}.touch #paused #resume,.touch #bet #betgo{background:#d8243f;border:0;min-height:46px;font-size:16px;box-shadow:none}.touch #paused .from{font-size:13.5px;margin-top:12px!important}.touch #paused select{background:rgba(255,255,255,.12);color:#fff;font-size:14px;max-width:200px}.touch #paused option{color:#1c1418}.touch #betc{border:0;font-size:14px}
+.touch #bet{background:rgba(8,6,12,.45)}.touch #bet .card{background:rgba(20,17,27,.90);color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:16px 18px;max-width:330px}.touch #bet h2{font:800 21px/1.2 "Baloo 2",system-ui,sans-serif;color:#ffcf4a;margin:0 0 2px}.touch #bet p{font-size:13.5px;margin:0 0 10px;opacity:.9}.touch #bet button:not([aria-pressed=true]){background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:14.5px;border-radius:11px;box-shadow:none}.touch #bet button{font-size:14.5px;border-radius:11px}.touch #bet #betgo{background:#d8243f;border:0;min-height:46px;font-size:16px;box-shadow:none}.touch #betc{border:0;font-size:14px}
 /* the fight */
 .touch.devyudh #hud #life{left:var(--sl)!important;transform:none}
 .touch #hud #dst{left:var(--sl);top:calc(var(--st) + 22px);width:132px;background:none;border:0;padding:0;text-shadow:0 1px 3px rgba(0,0,0,.9)}
@@ -428,10 +491,10 @@ body:not(.easy) #pedals #lat{left:auto;right:200px;bottom:112px;width:74px;heigh
 @media(prefers-reduced-motion:reduce){#nblur{transition:none}.lay #hud .mv{animation:none}}
 </style>
 <style>
-#menu .kt{pointer-events:auto;display:flex;flex-direction:column;align-items:flex-start;gap:0;min-height:56px;padding:6px 16px 6px 46px;border-radius:12px;background:#2a1b10 url("data/akki_shop.webp") 86% 22%/320% no-repeat;color:#fff;border:2px solid #ffc21a;box-shadow:0 4px 0 var(--ink);position:relative;overflow:hidden;text-align:left}
-#menu .kt::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,18,10,.25),rgba(30,18,10,.92) 34%);z-index:0}#menu .kt>*{position:relative;z-index:1}
-#menu .kt b{font:800 17px/1.1 "Baloo 2",system-ui,sans-serif;color:#ffcf4a}#menu .kt span{font-size:13px;font-weight:700;opacity:.92}
-#menu .kt::after{content:"";position:absolute;left:8px;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;background:url("data/akki_shop.webp") 74.1% 12.1%/750% no-repeat;border:2px solid #ffc21a;z-index:1}
+
+
+
+
 #kt{position:fixed;inset:0;z-index:15;background:#140c07;color:#fff;display:flex;font-family:"Baloo 2",system-ui,sans-serif}
 #kt[hidden]{display:none}
 .ktbg{position:absolute;inset:0;background:url("data/akki_shop.webp") 78% 30%/cover no-repeat}
@@ -474,60 +537,55 @@ body:not(.easy) #pedals #lat{left:auto;right:200px;bottom:112px;width:74px;heigh
 @media(prefers-reduced-motion:reduce){.akb{animation:none}}
 </style>
 <style>
-#menu h1 .aw{display:block;font-size:.42em;line-height:1;letter-spacing:.32em;color:#ffc21a;-webkit-text-stroke:0;text-shadow:0 2px 0 #1c1418,0 0 18px rgba(255,194,26,.35);margin-bottom:.06em}
+
 </style>
 <style>
 /* ===== premium menu: glass, quiet type, one gold action ===== */
-#menu{--gl:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05));--gb:rgba(255,255,255,.2);--gs:inset 0 1px 0 rgba(255,255,255,.22),0 10px 28px rgba(0,0,0,.28);font-family:Outfit,"Baloo 2",system-ui,sans-serif;color:#fff}
-#menu::before{background:linear-gradient(90deg,rgba(10,7,12,.78),rgba(10,7,12,.35) 40%,rgba(10,7,12,0) 64%),linear-gradient(0deg,rgba(10,7,12,.72),rgba(10,7,12,0) 34%)!important}
-#menu h1{font-family:Cinzel,Georgia,serif!important;font-weight:900;font-size:clamp(34px,min(6.4vw,11vh),82px)!important;line-height:.95;letter-spacing:.04em;text-transform:uppercase;-webkit-text-stroke:0!important;color:#e9edf2;background:linear-gradient(180deg,#ffffff 0,#dfe5ec 38%,#8d97a3 52%,#e3e8ee 70%,#a9b2bd 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 rgba(0,0,0,.55)) drop-shadow(0 0 22px rgba(0,0,0,.45));text-shadow:none!important;margin:0}
-#menu h1 .aw{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:.34em!important;letter-spacing:.62em!important;color:#ffc21a;background:linear-gradient(180deg,#ffe9a6,#ffc21a 55%,#b8800a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none!important;margin:0 0 .18em .08em!important}
-#menu header p#mtag{font-family:Outfit,system-ui,sans-serif!important;font-weight:400!important;font-style:italic;font-size:clamp(13px,1.35vw,17px)!important;letter-spacing:.02em;color:rgba(255,255,255,.82)!important;text-shadow:0 1px 8px rgba(0,0,0,.7)!important;background:none!important;border:0!important;padding:0!important;margin:8px 0 0!important}
-#menu header p#mtag::before{content:"";display:inline-block;width:28px;height:1px;background:#ffc21a;vertical-align:middle;margin-right:10px}
-#modes{gap:7px!important}
-#modes button{background:var(--gl)!important;border:1px solid var(--gb)!important;-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);box-shadow:var(--gs)!important;color:#fff!important;border-radius:14px!important;min-height:52px!important;padding:9px 16px 9px 18px!important;position:relative;overflow:hidden;transition:background .2s,border-color .2s,transform .12s;font-family:Outfit,system-ui,sans-serif}
-#modes button b{font:600 17px/1.15 Outfit,system-ui,sans-serif!important;letter-spacing:.01em}
-#modes button span{font:400 12.5px/1.3 Outfit,system-ui,sans-serif!important;opacity:.78;display:none}
-#modes button[aria-pressed=true]{background:linear-gradient(180deg,rgba(255,206,80,.26),rgba(255,170,20,.08))!important;border-color:rgba(255,206,80,.75)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 1px rgba(255,194,26,.25),0 10px 30px rgba(255,170,20,.18)!important}
-#modes button[aria-pressed=true]::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:2px;background:#ffc21a}
-#modes button[aria-pressed=true] span{display:block}
-#modes button:active{transform:scale(.985)}
-#menu footer{display:flex!important;flex-wrap:wrap;align-items:flex-end;gap:12px!important}
-#menu .picks{display:flex!important;flex-wrap:wrap!important;gap:6px!important;align-items:stretch;padding:6px;border-radius:16px;background:var(--gl);border:1px solid var(--gb);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);box-shadow:var(--gs);margin:0!important;grid-template-columns:none!important}
-#menu .picks .from{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;margin:0!important;padding:5px 10px 5px 12px!important;background:rgba(0,0,0,.18)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:11px!important;width:auto!important;min-width:0}
-#menu .picks .lb{display:block!important;font:600 9.5px/1 Outfit,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#ffc21a;opacity:.9}
-#menu .picks select{appearance:none;-webkit-appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23fff' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") right 2px center no-repeat!important;color:#fff!important;font:500 15px/1.2 Outfit,system-ui,sans-serif!important;border:0!important;padding:2px 18px 2px 0!important;min-height:28px!important;max-width:150px!important;width:auto!important;cursor:pointer}
-#menu .picks select option{color:#1c1418;background:#fff}
-#menu #mdf,
-#menu #mdw{border:0!important;background:rgba(255,255,255,.08)!important;border-radius:9px!important;overflow:hidden;display:flex;margin-top:3px}
-#menu #mdf button,
-#menu #mdw button{font:500 13.5px/1 Outfit,system-ui,sans-serif!important;color:rgba(255,255,255,.8)!important;background:none!important;border:0!important;min-height:28px!important;padding:4px 11px!important;box-shadow:none!important}
-#menu #mdf button[aria-pressed=true],
-#menu #mdw button[aria-pressed=true]{background:#ffc21a!important;color:#1c1418!important;font-weight:700!important;border-radius:8px!important}
-#menu:not([data-m=dev]) .fdf,#menu[data-m=dev] .picks .nodev{display:none!important}#menu[data-m=dev] .fdf #mdf,#menu[data-m=dev] .fdf #mdw{display:flex!important}
-#menu .gorow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-#menu #start{font:700 19px/1.1 Outfit,system-ui,sans-serif!important;letter-spacing:.06em;text-transform:uppercase;min-height:58px!important;min-width:220px!important;width:auto!important;padding:10px 26px!important;border-radius:16px!important;color:#1c1418!important;background:linear-gradient(180deg,#ffe9a6 0,#ffc21a 46%,#e39a00 100%)!important;border:1px solid rgba(255,240,190,.9)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 30px rgba(255,170,20,.35),0 2px 0 #7a4c00!important;text-shadow:0 1px 0 rgba(255,255,255,.35)}
-#menu #start:disabled{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.08))!important;color:#fff!important;border-color:rgba(255,255,255,.25)!important;box-shadow:var(--gs)!important;text-transform:none;letter-spacing:.01em;font-size:16px!important;filter:none!important}
-#menu #start:not(:disabled):active{transform:translateY(1px) scale(.99)}
-#menu .keys{display:block!important;flex:0 1 300px;margin:0!important;padding:0!important;background:none!important;border:0!important;font:400 12.5px/1.4 Outfit,system-ui,sans-serif!important;letter-spacing:.03em;color:rgba(255,255,255,.62)!important;text-shadow:0 1px 6px rgba(0,0,0,.8)!important}
-.touch #menu .keys{display:none!important}
-#menu .kt{border-radius:16px!important;border:1px solid rgba(255,194,26,.75)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 28px rgba(0,0,0,.3)!important;min-height:58px}
-#menu .credit{font-family:Outfit,system-ui,sans-serif;background:rgba(0,0,0,.35)!important;color:rgba(255,255,255,.7)!important;border:0!important;border-radius:8px}#menu .credit a,#menu .credit button{color:#fff!important}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* wide screens: modes as a slim column */
-@media(min-width:701px){#modes{width:min(340px,40vw)!important;display:flex!important;flex-direction:column!important}}
+
 /* short landscape phones */
-@media(max-height:560px) and (min-width:701px){#menu{gap:6px!important;padding:10px max(14px,env(safe-area-inset-right)) 14px max(16px,env(safe-area-inset-left))!important}#menu h1{font-size:30px!important}#menu header{display:block!important}#menu header p#mtag{font-size:12.5px!important;margin-top:3px!important}#modes{gap:5px!important;width:250px!important}#modes button{min-height:40px!important;padding:6px 12px 6px 14px!important}#modes button b{font-size:15px!important}#modes button span{font-size:11px!important}
- #menu footer{flex-wrap:nowrap!important;gap:8px!important}#menu .picks{flex-wrap:nowrap!important;padding:4px;gap:4px!important}#menu .picks .from{padding:3px 8px!important}#menu .picks select{font-size:13.5px!important;max-width:96px!important;min-height:24px!important}#menu #mdf button,#menu #mdw button{padding:3px 7px!important;font-size:12.5px!important;min-height:24px!important}#menu .gorow{flex-wrap:nowrap;margin-left:auto}#menu #start{min-width:0!important;min-height:50px!important;font-size:13px!important;padding:8px 12px!important;letter-spacing:.02em;white-space:nowrap}#menu .credit{top:8px!important;bottom:auto!important;right:10px!important}#menu .picks select{max-width:90px!important}#menu .picks .lb{font-size:8.5px}#menu .kt{min-height:50px!important;padding:4px 10px 4px 42px!important}#menu .kt b{font-size:14px!important}#menu .kt span{font-size:12px!important}}
+
 /* tall phones */
-@media(max-width:700px){#menu{padding:max(14px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom))!important;gap:10px!important}#menu h1{font-size:38px!important}#modes{display:grid!important;grid-template-columns:1fr 1fr!important;gap:7px!important}#modes button{min-height:50px!important;padding:8px 12px!important}#modes button span{display:none!important}#modes button b{font-size:15.5px!important}
- #menu footer{flex-direction:column;align-items:stretch!important;gap:9px!important}#menu .picks{display:grid!important;grid-template-columns:1fr 1fr!important}#menu .picks .fdf{grid-column:1/-1}#menu .picks select{max-width:none!important;width:100%!important}#menu .gorow{display:grid;grid-template-columns:auto 1fr;gap:9px}#menu #start{min-width:0!important;font-size:16px!important}}
-@media(prefers-reduced-motion:reduce){#modes button{transition:none}}
+
+
 </style>
 <style>
 /* Katta Market button: a desi pistol mark, no face */
-#menu .kt{background:linear-gradient(180deg,rgba(60,38,16,.92),rgba(26,16,8,.94))!important;padding-left:62px!important}
-#menu .kt::before{background:radial-gradient(circle at 30px 50%,rgba(255,194,26,.18),rgba(255,194,26,0) 46px)!important}
-#menu .kt::after{left:9px!important;width:46px!important;height:30px!important;margin-top:-15px!important;border:0!important;border-radius:0!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffe9a6'/%3E%3Cstop offset='.55' stop-color='%23ffc21a'/%3E%3Cstop offset='1' stop-color='%23b8800a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M4 9h44l2-3h6v3h4v6H31l-2 2h-5l1 4c.3 1.3-.3 2.4-1.5 2.8L18 25.6 21 36c.3 1-.4 2-1.5 2H11c-.9 0-1.6-.6-1.9-1.4L5.5 22.4C5 20.8 4.6 19 4.6 17.3V15H4z'/%3E%3Cpath fill='none' stroke='%231c1418' stroke-width='1.6' d='M19 15v5.5c0 1.6 1.2 2.6 2.7 2.4M8 12h40'/%3E%3Ccircle cx='54' cy='12' r='1.4' fill='%231c1418'/%3E%3C/svg%3E") center/contain no-repeat!important;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+
+
+
 </style>
 <style>
 .call{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:12px;padding:9px 16px 9px 10px;border-radius:40px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 30px rgba(0,0,0,.35);color:#fff;font-family:Outfit,system-ui,sans-serif;animation:cin .35s ease-out}
@@ -606,12 +664,12 @@ html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
 .touch.easy #hud #pedals #cam{right:auto;left:calc(20px + env(safe-area-inset-left));bottom:auto;top:calc(var(--st,12px) + 150px)}
 @media(max-height:390px){.touch:not(.easy) #stick{width:128px;height:128px}.touch:not(.easy) #hud #pedals #nit{width:80px;height:80px}.touch:not(.easy) #hud #pedals #jan{bottom:116px;width:64px;height:64px}.touch:not(.easy) #hud #pedals #lat{bottom:98px;right:calc(104px + env(safe-area-inset-right));width:60px;height:60px}.touch:not(.easy) #hud #pedals #drf{right:calc(112px + env(safe-area-inset-right));width:68px;height:68px}.touch:not(.easy) #hud #pedals #horn{right:calc(194px + env(safe-area-inset-right));width:52px;height:52px}.touch #hud #pedals #cam{bottom:200px;width:46px;height:46px}}
 /* short landscape phones: modes as a slim column so the pickers stay on screen */
-@media(orientation:landscape) and (max-height:430px) and (max-width:700px){#menu{gap:6px!important;padding:8px max(12px,env(safe-area-inset-right)) 10px max(12px,env(safe-area-inset-left))!important;overflow-y:auto!important}#menu h1{font-size:26px!important}#menu header{display:block!important}#menu header p#mtag{font-size:12px!important;margin-top:2px!important}#modes{gap:5px!important;width:min(230px,38vw)!important;display:flex!important;flex-direction:column!important}#modes button{min-height:40px!important;padding:5px 12px!important}#modes button b{font-size:15px!important}#modes button span{display:none!important}#menu footer{display:flex!important;flex-wrap:wrap!important;gap:6px!important;align-items:center!important}#menu .picks{display:flex!important;flex-wrap:wrap!important;padding:4px!important;gap:4px!important;width:auto!important;max-width:100%!important}#menu footer{position:static!important;width:auto!important;max-width:100%!important;margin:0!important}#menu header .lk{margin-top:4px!important;min-height:30px!important}#menu .picks .lb{display:none!important}#menu .picks .from{padding:2px 6px!important;margin:0!important}#menu .picks select{font-size:13px!important;max-width:92px!important;min-height:36px!important}#menu #mdf button,#menu #mdw button{padding:3px 7px!important;font-size:12.5px!important;min-height:36px!important}#menu .gorow{flex-wrap:nowrap!important;position:fixed!important;right:max(12px,env(safe-area-inset-right))!important;top:52px!important;bottom:auto!important;margin:0!important;gap:8px!important}#menu header p#mtag{display:none!important}#menu #start{min-width:0!important;min-height:46px!important;font-size:13px!important;padding:6px 12px!important;white-space:nowrap}#menu .kt{min-height:46px!important}#menu .credit{top:6px!important;bottom:auto!important;right:8px!important;font-size:10px!important}#menu .keys{display:none!important}}
+
 .touch #hud #sys{display:flex!important;gap:8px;align-items:center}.touch #hud #sys #bfs:not([hidden]){display:grid;place-items:center;position:relative;width:36px;min-height:36px;height:36px;padding:0;border-radius:50%;background:var(--gl);border:1px solid var(--ln);color:#fff}.touch #hud #sys #bfs span{display:none}.touch #hud #sys #bfs svg{display:block;width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .touch:not(.easy) #hud #pedals #cam{right:calc(206px + env(safe-area-inset-right));bottom:96px}
 @media(max-height:390px){.touch:not(.easy) #hud #pedals #cam{right:calc(186px + env(safe-area-inset-right));bottom:84px}}
-.touch #paused .card{max-height:calc(100dvh - 20px);overflow-y:auto;-webkit-overflow-scrolling:touch}
-@media(max-height:430px){.touch #paused .card{padding:10px 14px!important}.touch #paused h2{font-size:18px!important}.touch #paused p{margin-bottom:6px!important}.touch #paused .row{gap:6px!important}.touch #paused button{min-height:40px!important;padding-top:4px!important;padding-bottom:4px!important}}
+
+
 .touch #radio{background:rgba(6,8,14,.30)!important;align-items:flex-start!important;padding-top:max(14px,env(safe-area-inset-top))!important}
 .touch #radio .card{width:min(360px,64vw)!important;max-width:360px!important;max-height:calc(100dvh - 28px)!important;overflow:auto!important;padding:12px 14px 12px!important;border-radius:18px!important;background:rgba(17,15,25,.9)!important;color:#fff!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:0 14px 40px rgba(0,0,0,.5)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .touch #radh{font:800 18px/1.1 "Baloo 2",system-ui,sans-serif!important;color:#ffcf4a!important;margin:0 0 8px!important;letter-spacing:.02em}
@@ -625,26 +683,22 @@ html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
 .touch #radio .my p{font-size:11px!important;line-height:1.3!important;color:#9aa4bd!important;margin:6px 0 0!important}
 .touch #rclose{width:100%!important;min-height:38px!important;border-radius:12px!important;font:800 15px "Baloo 2",system-ui,sans-serif!important;background:#ffc21a!important;color:#1b1300!important;border:0!important;box-shadow:none!important;margin:0!important}
 /* tap targets in the menu */
-.touch #menu select{min-height:44px}.touch #modes button{min-height:52px}.touch #menu .gorow button{min-height:48px}
+
 </style><style>
-#menu header .shm{margin-left:8px;background:#1f8f4e;border-color:#7be3a6}
-#menu header .shm i{font-size:15px}
-#paused .psh{background:#25d366;color:#05301a;border-color:#0d6b38;font-weight:800}
-.touch #paused .psh{background:#25d366!important;color:#05301a!important}
-</style><style>.qyf{position:fixed;inset:0;z-index:6;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(ellipse at 50% 40%,#141b2b 0%,#070a12 55%,#020306 100%)}.qyf.on{opacity:1}.qysk[hidden]{display:none}.qysk{z-index:9}</style><style>#mlhud[hidden],#mlring[hidden]{display:none}#mlbar{position:fixed;top:max(64px,calc(env(safe-area-inset-top) + 58px));left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:10px;align-items:center;padding:7px 16px;border-radius:22px;background:rgba(150,10,20,.82);color:#fff;font:600 15px Outfit,system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.35);pointer-events:none;white-space:nowrap}#mlhpw[hidden]{display:none}#mlhpw{width:90px;height:9px;border-radius:5px;background:rgba(0,0,0,.45);overflow:hidden;border:1px solid rgba(255,255,255,.5)}#mlhp{display:block;height:100%;background:linear-gradient(90deg,#ff5a3a,#ffd84a);transition:width .2s}#mlbar b{font-weight:800;letter-spacing:.06em;color:#ffd84a}#mlring{position:fixed;left:0;top:0;z-index:5;width:64px;height:64px;margin:-32px 0 0 -32px;pointer-events:none}#mlring svg{width:100%;height:100%;transform:rotate(-90deg)}#mlring circle{fill:none;stroke-width:5}#mlring .b{stroke:rgba(0,0,0,.4)}#mlring .f{stroke:#ff3b3b;stroke-dasharray:150.8;stroke-linecap:round;transition:stroke .2s}#mlring.near .f{stroke:#3dff7a}#mlring i{position:absolute;inset:0;display:grid;place-items:center;font:800 13px "Baloo 2",system-ui,sans-serif;color:#fff;text-shadow:0 1px 4px #000;font-style:normal}.touch #mlbar{top:max(46px,calc(env(safe-area-inset-top) + 40px));font-size:13px;padding:5px 12px}</style><style>@media(orientation:landscape) and (max-height:440px){#menu{padding:6px max(12px,env(safe-area-inset-right)) 6px max(12px,env(safe-area-inset-left))!important;gap:4px!important;justify-content:flex-start!important}#menu h1{font-size:22px!important}#menu header{display:block!important}#menu header p#mtag{display:none!important}#menu header button{min-height:28px!important;padding:2px 10px!important;font-size:13px!important;margin-top:2px!important}
-#modes{width:min(220px,33vw)!important;gap:4px!important;display:flex!important;flex-direction:column!important}#modes button,#modes button[aria-pressed=true]{min-height:34px!important;padding:3px 10px!important}#modes button b,#modes button[aria-pressed=true] b{font-size:14px!important}#modes button span{display:none!important}
-#menu footer{position:fixed!important;right:max(10px,env(safe-area-inset-right))!important;left:auto!important;top:auto!important;bottom:6px!important;width:calc(100vw - min(220px,33vw) - 44px)!important;max-width:none!important;display:flex!important;flex-direction:column!important;align-items:flex-end!important;gap:6px!important;margin:0!important}
-#menu .picks{display:flex!important;flex-wrap:wrap!important;justify-content:flex-end!important;padding:3px!important;gap:3px!important;width:auto!important;max-width:100%!important}#menu .picks .lb{display:none!important}#menu .picks .from{padding:2px 5px!important;margin:0!important}#menu .picks select{font-size:12.5px!important;max-width:92px!important;min-height:30px!important}#menu #mdf button,#menu #mdw button{min-height:30px!important;padding:2px 7px!important;font-size:12px!important}
-#menu .gorow{position:static!important;margin:0!important;gap:6px!important;flex-wrap:nowrap!important;display:flex!important}#menu #start{min-width:0!important;min-height:40px!important;font-size:13px!important;padding:4px 12px!important;white-space:nowrap}#menu .kt{min-height:40px!important;padding-block:2px!important}#menu .keys{display:none!important}#menu .credit{top:4px!important;bottom:auto!important;right:8px!important;font-size:9px!important}}</style><style>#dbars .dr::before{content:"DOOM RAJA";position:absolute;left:0;top:-19px;transform:translateX(-50%);font:800 12px "Baloo 2",system-ui,sans-serif;letter-spacing:.08em;color:#8dffae;text-shadow:0 1px 3px #000,0 0 6px #000;white-space:nowrap}#dbars .dr.kv::before{content:"DOOM RAJA \00B7  KAVACH"}#dbars .dr.kv b i{background:linear-gradient(90deg,#1fae55,#a8ffc4)}#dbars .dr.off::before{display:none}</style><style>
-#menu header .igm{margin-left:8px;text-decoration:none;color:#fff;background:linear-gradient(45deg,#f9a33b,#e6406a 45%,#9b3fd1);border-color:#ffb3cd}
-#menu header .igm i{font-size:15px}
-#paused .pig{display:block;text-align:center;text-decoration:none;color:#fff;font-weight:800;background:linear-gradient(45deg,#f9a33b,#e6406a 45%,#9b3fd1);border:1px solid #ffb3cd;border-radius:10px;padding:10px 14px;margin-top:8px}
+
+
+
+
+</style><style>.qyf{position:fixed;inset:0;z-index:6;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(ellipse at 50% 40%,#141b2b 0%,#070a12 55%,#020306 100%)}.qyf.on{opacity:1}.qysk[hidden]{display:none}.qysk{z-index:9}</style><style>#mlhud[hidden],#mlring[hidden]{display:none}#mlbar{position:fixed;top:max(64px,calc(env(safe-area-inset-top) + 58px));left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:10px;align-items:center;padding:7px 16px;border-radius:22px;background:rgba(150,10,20,.82);color:#fff;font:600 15px Outfit,system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.35);pointer-events:none;white-space:nowrap}#mlhpw[hidden]{display:none}#mlhpw{width:90px;height:9px;border-radius:5px;background:rgba(0,0,0,.45);overflow:hidden;border:1px solid rgba(255,255,255,.5)}#mlhp{display:block;height:100%;background:linear-gradient(90deg,#ff5a3a,#ffd84a);transition:width .2s}#mlbar b{font-weight:800;letter-spacing:.06em;color:#ffd84a}#mlring{position:fixed;left:0;top:0;z-index:5;width:64px;height:64px;margin:-32px 0 0 -32px;pointer-events:none}#mlring svg{width:100%;height:100%;transform:rotate(-90deg)}#mlring circle{fill:none;stroke-width:5}#mlring .b{stroke:rgba(0,0,0,.4)}#mlring .f{stroke:#ff3b3b;stroke-dasharray:150.8;stroke-linecap:round;transition:stroke .2s}#mlring.near .f{stroke:#3dff7a}#mlring i{position:absolute;inset:0;display:grid;place-items:center;font:800 13px "Baloo 2",system-ui,sans-serif;color:#fff;text-shadow:0 1px 4px #000;font-style:normal}.touch #mlbar{top:max(46px,calc(env(safe-area-inset-top) + 40px));font-size:13px;padding:5px 12px}</style><style></style><style>#dbars .dr::before{content:"DOOM RAJA";position:absolute;left:0;top:-19px;transform:translateX(-50%);font:800 12px "Baloo 2",system-ui,sans-serif;letter-spacing:.08em;color:#8dffae;text-shadow:0 1px 3px #000,0 0 6px #000;white-space:nowrap}#dbars .dr.kv::before{content:"DOOM RAJA \00B7  KAVACH"}#dbars .dr.kv b i{background:linear-gradient(90deg,#1fae55,#a8ffc4)}#dbars .dr.off::before{display:none}</style><style>
+
+
+
 </style><style>
 .csub{pointer-events:none}
-body.pzd #csub,body.pzd #call,body:has(#paused:not([hidden])) #csub,body:has(#paused:not([hidden])) #call{display:none!important}
+body.pzd #csub,body.pzd #call{display:none!important}
 </style><style>
-#menu .avb{cursor:pointer;text-align:left;font:inherit;color:inherit}
-#menu .avb b{display:block;font-weight:800;color:#ffc21a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:9em}
+
+
 #avs{z-index:40;background:rgba(10,8,14,.55)}
 #avs .avc{width:min(860px,96vw);max-height:94vh;overflow:auto;padding:16px 18px}
 #avs h2{margin:0 0 10px}
@@ -665,7 +719,7 @@ body.pzd #csub,body.pzd #call,body:has(#paused:not([hidden])) #csub,body:has(#pa
 @media (max-height:480px){#avs .avc{padding:10px 12px}#avs .avw{grid-template-columns:minmax(120px,28%) 1fr;gap:10px}#avs .avf{gap:6px}#avs .avrow .sw{width:26px;height:26px;max-height:26px}#avs h2{font-size:18px;margin-bottom:6px}}
 @media (max-width:560px){#avs .avw{grid-template-columns:1fr}#avs .avpw{position:relative}#avpv{max-height:38vh;margin:auto;height:38vh}}
 </style><style>
-#menu header .lk.mpb{margin-left:8px;color:#1b1200;background:linear-gradient(180deg,#ffd54a,#ffb300);border-color:#ffe28a;font-weight:800}#menu header .lk.mpb b{font-weight:800}
+
 #mps{z-index:40;background:rgba(10,8,14,.55)}
 #mps .mpc{width:min(440px,94vw);max-height:94vh;overflow:auto;padding:16px 18px}
 #mps h2{margin:0 0 8px}#mps .mph{margin:0 0 10px;font-size:14px;opacity:.8}
@@ -714,12 +768,11 @@ body.pzd #csub,body.pzd #call,body:has(#paused:not([hidden])) #csub,body:has(#pa
 @media (prefers-reduced-motion:reduce){#areab{transition:none;transform:translate(-50%,0)}}
 
 /* #71: text must fit on phones: the start/loading button wraps and shrinks instead of running off the screen; long choices end in … */
-#start{white-space:normal!important;overflow-wrap:anywhere;line-height:1.12;text-align:center;max-width:100%;overflow:hidden}
-#menu select{text-overflow:ellipsis;overflow:hidden}
-#menu #mdf button,
-#menu #mdw button{flex:1 0 auto;min-width:max-content}
-@media (max-height:440px){#start{min-width:0!important;font-size:clamp(14px,2.3vw,20px)!important;padding:8px 14px!important;min-height:48px!important}#menu .gorow{min-width:0;max-width:100%}}
-@media (max-width:380px){#start{font-size:clamp(15px,5vw,20px)!important}}
+
+
+
+
+
 
 /* live board (#42) */
 #hud #yb{position:absolute;right:112px;top:154px;width:212px;min-height:0;padding:6px 9px 7px;text-align:left;font:700 14px/1.25 "Baloo 2",system-ui,sans-serif;color:#fffdf6;background:rgba(20,14,24,.66);border:1.5px solid rgba(255,253,246,.28);border-radius:10px}
@@ -731,7 +784,7 @@ body.pzd #csub,body.pzd #call,body:has(#paused:not([hidden])) #csub,body:has(#pa
 .touch #hud #yb{right:var(--sr);top:calc(var(--st) + 90px);width:auto;min-height:30px;padding:3px 10px;font-size:13px}
 .touch #yb:not(.op) ol{display:none}.touch #hud #yb.op{right:calc(var(--sr) + 148px);top:calc(var(--st) + 68px);width:178px;z-index:2}#yb.op~#ybm{display:none}
 .touch #ybm{font-size:13px;top:calc(var(--st) + 68px)}
-#mdw,#menu[data-m=dev] .fdf #mdw{display:flex!important;gap:4px}#menu[data-m=dev][data-hl="1"] .nohl{display:none!important}
+
 #hlq,#hlqs,#hlup{display:none}.hall #hlq{display:block;position:absolute;right:332px;top:154px;width:40px;height:32px;min-height:0;padding:0;font-size:17px;line-height:1;background:rgba(20,14,24,.66);border:1.5px solid rgba(255,253,246,.28);border-radius:10px}
 .hall #hlqs:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:6px;position:absolute;right:332px;top:192px;width:236px;z-index:3}.touch.hall #hlq{right:112px;top:118px}.touch.hall #hlqs:not([hidden]){right:158px;top:118px;width:min(236px,calc(100vw - 172px))}#hlqs button{min-height:40px;padding:4px 8px;font:700 14px/1.2 "Baloo 2",system-ui,sans-serif;color:#fffdf6;background:rgba(20,14,24,.86);border:1.5px solid rgba(255,253,246,.34);border-radius:10px}
 .hall #hlup:not([hidden]){display:block;position:absolute;left:50%;bottom:24%;transform:translateX(-50%);min-width:150px;min-height:46px;padding:6px 18px;border-radius:999px;border:2px solid #fffdf6;color:#fffdf6;background:linear-gradient(90deg,#1c8a4e var(--n,0%),rgba(20,14,24,.8) var(--n,0%));font:800 16px/1.2 "Baloo 2",system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -805,7 +858,7 @@ const hemi=new T.HemisphereLight(0xdfe9f5,0x8d7f6c,.5),sun=new T.DirectionalLigh
 sun.castShadow=!coarse||TR.sh>0;sun.shadow.mapSize.set(coarse?TR.sh||1024:2048,coarse?TR.sh||1024:2048);const SB=coarse?42:62;Object.assign(sun.shadow.camera,{left:-SB,right:SB,top:SB,bottom:-SB,near:10,far:360});sun.shadow.bias=-.0004;sun.shadow.normalBias=.035;scene.add(hemi,sun,sun.target);
 function size(){const w=innerWidth,h=innerHeight;ren.setPixelRatio(Q.pr);ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 addEventListener('resize',size);
-function cinLab(){const b=$('bcin');if(b)b.textContent='Film look: '+(CIN.ok?CIN.on?'on':'off':'is phone par nahi')}
+function cinLab(){const b=$('bcin');if(!b)return;tgl('bcin',CIN.ok&&CIN.on);b.disabled=!CIN.ok;if(!CIN.ok)b.textContent='Yahan nahi'}
 /* pictures for the graphics card are unpacked beside the game, not in its way; where a browser can't, the plain way */const imT=u=>self.createImageBitmap?fetch(u).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>createImageBitmap(b,{premultiplyAlpha:'none',colorSpaceConversion:'none'})).catch(()=>img(u)):img(u);
 const img=u=>new Promise((a,b)=>{const i=new Image();i.onload=()=>i.decode?i.decode().then(()=>a(i),()=>a(i)):a(i);i.onerror=()=>b(new Error(u));i.src=u});
 const unpackSoon=async e=>{for(const[k,C]of[['p',Int16Array],['u',Int16Array],['N',Int8Array],['c',Uint8Array],['l',Uint8Array],['i',e.n>65535?Uint32Array:Uint16Array]]){e[k]=b64(e[k],C);await new Promise(r=>setTimeout(r,0))}return e}; // big buildings are opened bit by bit, not in one stuttering go
@@ -1443,20 +1496,17 @@ function ahead(d){if(!GPS||GPS.length<2)return navT()?navT().p:null;let L=0;for(
 
 /* ================= tuning ================= */
 const FEEL=[['top','Top speed',50,140,92,'km/h'],['acc','Pickup',2,16,7.2,''],['brk','Brake',5,30,12.5,''],['turn','Steering',.8,3.4,1.95,''],['smooth','Handling (zyada = tez)',2,14,7,''],['grip','Grip',1.5,12,7.5,''],['cam','Camera doori',3,10,5,'m'],['shake','Takkar ka jhatka',0,1,.6,'']];
+const FSAME=['top','acc','brk','turn','smooth','grip'];let FOWN=null;/* the player's own feel, put away while everybody rides the same */
 const F={};const saved=store.get('lr-feel')||{};for(const f of FEEL)F[f[0]]=typeof saved[f[0]]==='number'?clamp(saved[f[0]],f[2],f[3]):f[4];
-$('sliders').innerHTML=FEEL.map(f=>`<label id="l-${f[0]}" for="s-${f[0]}"><span>${f[1]}</span><output id="o-${f[0]}"></output><input id="s-${f[0]}" type="range" min="${f[2]}" max="${f[3]}" step="${f[3]>30?1:.05}"></label>`).join('');
-/* the settings bar: one slider at a time, over the running game, and it steps back when it isn't touched */
-const FTN={top:'Speed',acc:'Pickup',brk:'Brake',turn:'Steering',smooth:'Handling',grip:'Grip',cam:'Camera',shake:'Jhatka'};
-$('ftabs').innerHTML=FEEL.map(f=>`<button data-k="${f[0]}" aria-pressed="false" title="${f[1]}">${FTN[f[0]]}</button>`).join('');
-const feelTab=k=>{for(const f of FEEL)$('l-'+f[0]).classList.toggle('on',f[0]===k);for(const b of $('ftabs').children)b.setAttribute('aria-pressed',b.dataset.k===k)};feelTab('top');
-let feelT=0;const feelWake=()=>{$('feel').classList.remove('dim');clearTimeout(feelT);feelT=setTimeout(()=>{if($('fmore').hidden)$('feel').classList.add('dim')},2600)},feelShow=v=>{$('feel').hidden=!v;if(v)feelWake()};
-$('ftabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)feelTab(b.dataset.k)});for(const n of['pointerdown','input','focusin'])$('feel').addEventListener(n,feelWake);
-$('fmo').addEventListener('click',()=>{const m=$('fmore');m.hidden=!m.hidden;$('fmo').setAttribute('aria-expanded',!m.hidden);feelWake()});
+const FTN={top:'Top speed',acc:'Pickup',brk:'Brake',turn:'Steering',smooth:'Handling',grip:'Grip',cam:'Camera doori',shake:'Jhatka'};
+$('sliders').innerHTML=FEEL.map(f=>`<label id="l-${f[0]}" for="s-${f[0]}"><span>${FTN[f[0]]}</span><output id="o-${f[0]}"></output><input id="s-${f[0]}" type="range" min="${f[2]}" max="${f[3]}" step="${f[3]>30?1:.05}"></label>`).join('');
 /* the FPS chip: on or off from the pause sheet; a tap on it adds the line with the details */
-const FPC={on:store.get('lr-fps')===1,more:false};function fpcUi(){$('fpc').hidden=!FPC.on;$('fps').hidden=!(FPC.on&&FPC.more);$('pfps').textContent=FPC.on?'FPS chhupao':'FPS dikhao'}
+/* a switch in the settings: Chalu or Band */
+function tgl(id,on){const b=$(id);if(!b)return;b.textContent=on?'Chalu':'Band';b.classList.toggle('on',!!on);b.setAttribute('aria-pressed',!!on)}
+const FPC={on:store.get('lr-fps')===1,more:false};function fpcUi(){$('fpc').hidden=!FPC.on;$('fps').hidden=!(FPC.on&&FPC.more);tgl('pfps',FPC.on)}
 $('fpc').addEventListener('click',()=>{FPC.more=!FPC.more;fpcUi();$('fpc').blur()});$('pfps').addEventListener('click',()=>{FPC.on=!FPC.on;store.set('lr-fps',FPC.on?1:0);fpcUi()});fpcUi();
-const showFeel=()=>FEEL.forEach(f=>{$('s-'+f[0]).value=F[f[0]];$('o-'+f[0]).textContent=(+F[f[0]].toFixed(2))+' '+f[5]});showFeel();
-FEEL.forEach(f=>$('s-'+f[0]).addEventListener('input',e=>{F[f[0]]=+e.target.value;showFeel();store.set('lr-feel',F)}));
+const showFeel=()=>FEEL.forEach(f=>{const F_=FOWN||F;$('s-'+f[0]).value=F_[f[0]];$('o-'+f[0]).textContent=(+F_[f[0]].toFixed(2))+' '+f[5]});showFeel();
+FEEL.forEach(f=>$('s-'+f[0]).addEventListener('input',e=>{const v=+e.target.value;if(FOWN)FOWN[f[0]]=v;if(!FOWN||!FSAME.includes(f[0]))F[f[0]]=v;showFeel();store.set('lr-feel',FOWN||F)}));
 
 /* ================= state ================= */
 const P={x:0,z:0,h:0,v:0,vx:0,vz:0,y:0,vy:0,lean:0,lv:0,steer:0,thr:0,brk:0,pitch:0,pv:0,heave:0,hv:0,spin:0,yaw:0},S0={},S1={};
@@ -1504,13 +1554,13 @@ function begin(kind){RLV.on=kind==='race'&&RLV.q&&MP.on?1:0;RLV.q=0;if(!RLV.on&&
 function begin2(kind){MN.id++;$('mfade').classList.remove('on');needFight().catch(()=>{});if(ME.f)ME.f.hp=100;$('again').textContent='Ek aur round';joltLoad();goTo(kind==='dev'&&HAL.on?HAL.pl:+$('place').value);if(kind==='race'&&RLV.on){raceWay(RLV.i);const q=raceAt(RLV.i);if(q){Object.assign(P,{x:q[0],z:q[1],h:q[2],yaw:q[2]});snap(S0);snap(S1)}}pend=()=>{shot('estart',.65);Object.assign(G,{mode:'play',life:4,falls:0,safe:1.5,kind,time:120,elapsed:0,cash:0,bk:0,drops:0,ord:0,bad:0,chain:0,cmax:0,two:0,ot:'',way:0,hr:0,miss:0,hits:0,fines:0,heat:100,hitCd:1,shake:0,low:0,tour:0,area:''});for(const id of['menu','over','paused','radio','bmap'])$(id).hidden=true;setWP(null);FL.on=0;sndInit();if(kind==='dev'&&!HAL.on)qyRadio();else if(!RAD.live)setTimeout(()=>{if(!RAD.live&&G.kind!=='dev')tune(RAD.st,true)},2600);$('hud').hidden=false;lifeHud();$('time').hidden=$('job').hidden=kind==='free'||kind==='dev';$('cash').hidden=kind!=='play'&&kind!=='race'&&kind!=='dev';document.body.classList.toggle('mission',kind!=='free'&&kind!=='dev');
     if(kind==='play')nextPick();else if(kind==='tour'){TORD=LMN.concat((W&&W.poi||[]).filter(o=>o.kind==='heritage'&&!LMN.some(l=>l[0]===o.id)).map(o=>[o.id,o.n,o.at[0],o.at[1],o.road,o.f]));G.tourN=TORD.length;nextSee()}else if(kind==='race'&&RLV.on)rlGrid();else if(kind==='race'){raceSeek();AKO.t=AKO.ses||!store.get('lr-race')?-1:3.5;AKO.n=0}else setJob(null);if(kind==='dev')tnBegin();else faceRoute();warm();window.focus();if(kind==='dev'&&HAL.on);else if(kind==='dev')toast('Abhi sab shaant hai… talwar taiyaar rakho',false,2600);else toast(CTL==='easy'&&!store.get('lr-seen')?(store.set('lr-seen',1),document.body.classList.contains('touch')?'Baayein-daayein dabao, race apne aap!':'Left-Right se mudo, race apne aap!'):kind==='play'?'Chalo, kebab uthao!':kind==='tour'?'Chalo, Lucknow ghumate hain':kind==='race'?'Gulabi gole tak jao, dost wahan hain':'Aaram se ghoomo');hud(true)};audioOn();settle()}
 function settle(){const t0=performance.now(),run=()=>{if(!pend)return;if(ready()||performance.now()-t0>15000){const f=pend;pend=null;f()}else{stream(P.x,P.z,2);setTimeout(run,30)}};for(let i=0;i<9;i++)stream(P.x,P.z,9);run()}
-function menu(){if(RLV.on){RLV.on=0;for(const p of MP.peers.values())rlDrop(p)}hlLeave();bank();$('call').hidden=true;AKO.on=0;AKO.t=-1;ktJeb();raceOff();tnOff();G.mode='menu';MN.s='';setJob(null);setWP(null);$('hud').hidden=$('over').hidden=$('paused').hidden=$('feel').hidden=true;$('menu').hidden=false;goTo(+$('place').value);settle();mnUi();mnScene()}
+function menu(){if(RLV.on){RLV.on=0;for(const p of MP.peers.values())rlDrop(p)}hlLeave();bank();$('call').hidden=true;AKO.on=0;AKO.t=-1;ktJeb();raceOff();tnOff();G.mode='menu';MN.s='';setJob(null);setWP(null);$('hud').hidden=$('over').hidden=$('paused').hidden=$('set').hidden=true;$('menu').hidden=false;goTo(+$('place').value);settle();mnUi();mnScene()}
 function pause(on){if(on&&G.mode==='play'){G.mode='pause';$('paused').hidden=false;$('resume').focus()}else if(!on&&G.mode==='pause'){G.mode='play';$('paused').hidden=$('radio').hidden=$('bmap').hidden=true;window.focus()}for(const k in keys)keys[k]=false;touch.gas=touch.brk=touch.drift=false;touch.dx=0}
 function finish(){bank();G.mode='over';setWP(null);clearCops();const tour=G.kind==='tour',best=Math.max(store.get('lr-best')||0,G.cash),rec=!tour&&G.kind==='play'&&G.cash>0&&G.cash>(store.get('lr-best')||0);if(G.kind==='play'){store.set('lr-best',best);if(G.cmax>(store.get('lr-chain')||0))store.set('lr-chain',G.cmax)}
   const dead=G.life<=0,fr=G.kind==='free'||G.kind==='race'||G.kind==='dev';$('oh').textContent=dead?'Life khatam!':tour?'Darshan poore!':rec?'Naya record!':G.kind==='play'?'Teen order kharaab':'Time khatam';$('big').textContent=tour?G.tour+' jagah':fr?Math.floor(G.elapsed/60)+':'+String(Math.floor(G.elapsed%60)).padStart(2,'0'):'₹'+G.cash;const mm=Math.floor(G.elapsed/60)+' min '+Math.floor(G.elapsed%60)+' sec';$('stats').innerHTML=(tour||fr?[['Samay',mm],['Takkar',G.hits],['Gire',G.falls]]:[['Delivery',G.drops],['Lambi chain',G.cmax+(G.cmax>=(store.get('lr-chain')||0)&&G.cmax>1?' (best!)':' · best '+(store.get('lr-chain')||0))],['Bal-bal bache',G.miss],['Takkar',G.hits],['Gire',G.falls],['Chalaan',G.fines],['Best kamaai','₹'+best]]).map(r=>`<li><span>${r[0]}</span><b>${r[1]}</b></li>`).join('');if(G.kind==='dev')tnEnd();$('over').hidden=false;ovxUi();$('again').focus();sfx(rec||tour||TN.won&&G.kind==='dev'?'powerup':'menu',1,rec||tour?1:.75)}
 
 /* ================= sound ================= */
-let LIM,AC,eng,eng2,engG,engF,mute=false,hornCd=0;
+let LIM,AC,eng,eng2,engG,engF,mute=store.get('lr-mute')===1,hornCd=0;
 let OUT,REV; // everything meets in one bus: a gentle limiter, and a street echo for the loud things
 function audioOn(){try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();OUT=AC.createDynamicsCompressor();OUT.threshold.value=-13;OUT.knee.value=14;OUT.ratio.value=5;OUT.attack.value=.004;OUT.release.value=.2;const v=AC.createGain();v.gain.value=1.15;const z=LIM=AC.createDynamicsCompressor(),w=AC.createGain();z.threshold.value=-4;z.knee.value=4;z.ratio.value=20;z.attack.value=.002;z.release.value=.12;w.gain.value=.74;OUT.connect(v);v.connect(z);z.connect(w);w.connect(AC.destination);
     const r=AC.sampleRate,n=Math.floor(r*1.1),b=AC.createBuffer(2,n,r);for(let c=0;c<2;c++){const o=b.getChannelData(c);let l=0;for(let i=0;i<n;i++){const t=i/r;l+=(Math.random()*2-1-l)*(.5-.38*t);o[i]=t<.014?0:l*Math.exp(-t*5.2)*.5}for(const[t,a]of c?[[.031,.5],[.067,.34],[.118,.2]]:[[.023,.5],[.079,.3],[.104,.22]])for(let k=0;k<60;k++)o[Math.floor(t*r)+k]+=a*(Math.random()*2-1)*(1-k/60)}REV=AC.createConvolver();REV.buffer=b;const g=AC.createGain();g.gain.value=.55;REV.connect(g);g.connect(OUT);engG=AC.createGain()}AC.resume();decode();needEng(BK)}catch{}}
@@ -2306,13 +2356,13 @@ let hudT=0;function hud(now,dt=0){hudT-=dt;if(hudT>0&&!now)return;hudT=.1;if(TCH
 
 /* ================= controls ================= */
 const GAME=new Set(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space','KeyW','KeyA','KeyS','KeyD','KeyH','KeyF','KeyC','KeyN','ShiftLeft','ShiftRight']);
-addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey)return;if(e.target.type==='range'||e.target.tagName==='SELECT')return;if(RC.st==='bet'){if(e.code==='Escape')raceNo();return}if((e.code==='KeyP'||e.code==='Escape')&&!e.repeat){if($('feel').hidden)pause(G.mode==='play');else $('feel').hidden=true;return}if(e.code==='KeyR'&&!e.repeat&&G.mode==='play'){radNext();return}if(e.code==='KeyM'&&!e.repeat){if(G.mode==='play'){mapOpen();return}if(!$('bmap').hidden){pause(false);return}}if(e.code==='Space'&&!e.repeat&&bachGo()){e.preventDefault();return}/* keys by how often they're used: Q/E taps next to WASD for weapon/kick (mouse buttons too; Z/J, X/K still work), F = horn, or Paul's shop when stopped beside him */if(G.mode==='play'&&/^Key[JKZXQE]$/.test(e.code)){if(!e.repeat)hitBtn(e.code==='KeyK'||e.code==='KeyX'||e.code==='KeyE'?'kick':'arm');return}if(G.mode!=='play'||!GAME.has(e.code))return;e.preventDefault();keys[e.code]=true;if(e.repeat)return;if(e.code==='KeyH'||e.code==='KeyF'&&!(KM.near&&Math.abs(P.v)<2))honk();if(e.code==='KeyN'||e.code.startsWith('Shift'))nitro();if(e.code==='KeyC'){camMode=(camMode+1)%3;camSnap=true}});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey)return;if(e.target.type==='range'||e.target.tagName==='SELECT')return;if(RC.st==='bet'){if(e.code==='Escape')raceNo();return}if((e.code==='KeyP'||e.code==='Escape')&&!e.repeat){if(!$('set').hidden)setClose();else pause(G.mode==='play');return}if(e.code==='KeyR'&&!e.repeat&&G.mode==='play'){radNext();return}if(e.code==='KeyM'&&!e.repeat){if(G.mode==='play'){mapOpen();return}if(!$('bmap').hidden){pause(false);return}}if(e.code==='Space'&&!e.repeat&&bachGo()){e.preventDefault();return}/* keys by how often they're used: Q/E taps next to WASD for weapon/kick (mouse buttons too; Z/J, X/K still work), F = horn, or Paul's shop when stopped beside him */if(G.mode==='play'&&/^Key[JKZXQE]$/.test(e.code)){if(!e.repeat)hitBtn(e.code==='KeyK'||e.code==='KeyX'||e.code==='KeyE'?'kick':'arm');return}if(G.mode!=='play'||!GAME.has(e.code))return;e.preventDefault();keys[e.code]=true;if(e.repeat)return;if(e.code==='KeyH'||e.code==='KeyF'&&!(KM.near&&Math.abs(P.v)<2))honk();if(e.code==='KeyN'||e.code.startsWith('Shift'))nitro();if(e.code==='KeyC'){camMode=(camMode+1)%3;camSnap=true}});
 addEventListener('keyup',e=>{keys[e.code]=false;if(e.code==='KeyH'||e.code==='KeyF')hornOff()});addEventListener('blur',()=>{hornOff();for(const k in keys)keys[k]=false});document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(true)});
 /* a name above a head */
 function nameTag(x,n,c){x.font='700 56px "Baloo 2",system-ui,sans-serif';x.textBaseline='middle';const w=Math.min(440,x.measureText(n).width),l=256-(w+36)/2;x.shadowColor='rgba(0,0,0,.85)';x.shadowBlur=10;x.shadowOffsetY=2;x.fillStyle=c;x.beginPath();x.arc(l+11,56,11,0,7);x.fill();x.fillStyle='#fff';x.textAlign='left';for(let i=0;i<2;i++)x.fillText(n,l+36,59,440)}
 const TCH=()=>document.body.classList.contains('touch');
 function useTouch(){document.body.classList.add('touch');$('touch').hidden=false;setCtl(CTL)}
-function setCtl(c){CTL=c;setTimeout(()=>lyApply(),0);store.set('lr-ctl2',c);const t=document.body.classList.contains('touch'),e=c==='easy';document.body.classList.toggle('easy',e);$('ctl').value=c;$('bctl').textContent='Control: '+(e?'Automatic':'Manual');touch.x=0;touch.gas=touch.brk=false;A.tick=0;A.off=0;
+function setCtl(c){CTL=c;setTimeout(()=>lyApply(),0);store.set('lr-ctl2',c);const t=document.body.classList.contains('touch'),e=c==='easy';document.body.classList.toggle('easy',e);$('ctl').value=c;touch.x=0;touch.gas=touch.brk=false;A.tick=0;A.off=0;
   $('keys').textContent=e?(t?'Race apne aap hogi. Screen ka baayan ya daayan hissa dabao to mudega. Drift daba kar ungli baayein-daayein khiskao to phisal kar mudega. Nitro se udo! Koi uchhal kar maare to laal "Bacho!" turant dabao.':'Race apne aap hogi. Left aur Right arrow se mudo, mod par Space daba kar rakho to drift, Down se brake, Shift se Nitro, F horn (Paul ke paas ruk kar F = dukaan), M naqsha, R radio, C camera, P pause. Koi uchhal kar maare to turant Space = Bacho! Maarna: left click ya Q se hathiyaar, right click ya E se laat (Z/X bhi chalte hain).'):(t?'Baayein angootha ghumao, daayein se Race aur Brake. Horn bajao to gaay hatti hai. Koi uchhal kar maare to laal "Bacho!" turant dabao.':'W A S D ya arrow keys se chalao. Space drift, Shift nitro, H horn, C camera, M naqsha, R radio, P pause. Z hathiyaar, X laat. Koi uchhal kar maare to turant Space = Bacho!')}
 if(coarse)useTouch();addEventListener('touchstart',useTouch,{once:true,passive:true});
 {const pad=$('pad'),nub=$('stick').firstElementChild;let id=null,ox=0;let oy=0;const stk=$('stick'),J=()=>!document.body.classList.contains('easy'),mv=e=>{if(e.pointerId!==id)return;const R=J()?52:52;let dx=(e.clientX-ox)/R,dy=(e.clientY-oy)/R;const m=Math.hypot(dx,dy);if(J()&&m>1){dx/=m;dy/=m}const d=clamp(dx,-1,1);touch.x=Math.abs(d)<.06?0:Math.sign(d)*Math.pow(Math.abs(d),1.35);if(J()){touch.jg=dy<-.28;touch.jb=dy>.34;touch.gas=touch.jg;touch.brk=touch.jb;nub.style.transform=`translate(${d*44}px,${clamp(dy,-1,1)*44}px)`}else nub.style.transform=`translateX(${d*42}px)`},up=e=>{if(e.pointerId!==id)return;id=null;touch.x=0;if(touch.jg||touch.jb){touch.gas=touch.brk=false;touch.jg=touch.jb=false}nub.style.transform='';stk.classList.remove('on');stk.style.left=stk.style.bottom=''};
@@ -2326,13 +2376,13 @@ if(coarse)useTouch();addEventListener('touchstart',useTouch,{once:true,passive:t
 const on=(id,f)=>$(id).addEventListener('click',e=>{audioOn();sfx('menu',.7);f(e);e.currentTarget.blur()});
 $('sounds').innerHTML=Object.entries(BIKES).map(([k,b])=>`<button data-e="${k}">${b.name} engine</button><button data-h="${k}">${b.name} horn</button>`).join('')+'<button data-n="1">Nitro</button>';
 $('sounds').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;audioOn();const{e:k,h,n}=b.dataset;if(h){hornOff();hornOn(h);setTimeout(hornOff,650)}if(n){const a=shot('n_start',.95,1,null,0,.16);if(a)shot('n_end',.75,1,null,2.2)}if(k){EN.dm=k;EN.ds=0}});
-$('ctl').addEventListener('change',()=>{audioOn();sfx('menu');setCtl($('ctl').value);$('ctl').blur()});$('bctl').addEventListener('click',()=>{sfx('menu',.7);setCtl(CTL==='easy'?'manual':'easy');$('bctl').blur()});setCtl(CTL);
+$('ctl').addEventListener('change',()=>{audioOn();sfx('menu');setCtl($('ctl').value);$('ctl').blur()});setCtl(CTL);
 $('rider').innerHTML=Object.entries(RIDERS).map(([k,n])=>`<option value="${k}">${n}</option>`).join('');$('rider').value=RD;$('rider').addEventListener('change',()=>{audioOn();sfx('menu');const k=$('rider').value;$('rider').blur();setRider(k).then(()=>{if(MN.k==='dev')mnScene(1)}).catch(()=>{$('rider').value=RD;toast('Rider load nahi hua, net dekho',true)})});$('bike').innerHTML=Object.entries(BIKES).filter(([k])=>bOwn(k)).map(([k,b])=>`<option value="${k}">${b.name}</option>`).join('');$('bike').value=BK;$('bike').addEventListener('change',()=>{audioOn();sfx('menu');const k=$('bike').value;$('bike').blur();if(MD.kbox)needBike(k).then(()=>rdOn?.hero?heroBike(rdOn,k):0).then(()=>{if($('bike').value===k)setBike(k)}).catch(()=>{$('bike').value=BK;toast('Bike load nahi hui, net dekho',true)})});
 $('tod').innerHTML='<option value="live">Asli samay</option>'+Object.entries(TODS).map(([k,o])=>`<option value="${k}">${o.n}</option>`).join('');$('tod').value=TODS[store.get('lr-tod')]?store.get('lr-tod'):'live';$('tod').addEventListener('change',()=>{audioOn();sfx('menu');const k=$('tod').value;$('tod').blur();if(k==='live'){store.set('lr-tod',k);todMode(MN.k);return}LIVE.on=0;if(U.ta.value)setTod(k).then(()=>store.set(MN.k==='dev'?'lr-todd':'lr-tod',k)).catch(()=>{$('tod').value=todKey()})});
 for(const k of['play','tour','dev','race'])on(k,()=>{if(MN.k===k&&MN.s===k)return;mnSet(k)});on('start',()=>begin(MN.k));on('again',()=>{if(G.kind==='race'&&RC.st==='done')raceAgain();else begin(G.kind)});on('tomenu',menu);on('quit',menu);on('resume',()=>pause(false));on('bpause',()=>pause(true));
 const baraatNight=v=>{if(+v===BI&&TOD!=='raat'&&U.ta.value){LIVE.on=0;$('tod').value='raat';setTod('raat').then(()=>{lastF=[1e9,1e9]}).catch(()=>{})}};$('place').addEventListener('change',()=>{baraatNight($('place').value);mnClear();goTo(+$('place').value);settle();$('jump').value=$('place').value;mnScene(1)});$('jump').addEventListener('change',()=>{baraatNight($('jump').value);goTo(+$('jump').value);pend=()=>pause(false);settle()});
 on('bcred',()=>{$('cred').hidden=false;$('ccred').focus()});on('ccred',()=>{$('cred').hidden=true});
-on('bsound',()=>{mute=!mute;$('bsound').textContent=$('psnd').textContent=mute?'Sound off':'Sound on'});
+on('bsound',()=>{mute=!mute;store.set('lr-mute',mute?1:0);tgl('bsound',!mute)});tgl('bsound',!mute);
 /* ---- your own button places: pause, Buttons khiskao, drag, Save. One layout per control kind and per screen shape */
 const LY={on:0,d:null,old:null};
 const lyIds=()=>TN.on?['dtt','dta','dtx','dtg']:['horn','lat','jan','nit','brk','drf','gas'];
@@ -2346,7 +2396,7 @@ addEventListener('pointerdown',e=>{if(!LY.on)return;const b=e.target.closest&&e.
 addEventListener('pointermove',e=>{const d=LY.d;if(!LY.on||!d||e.pointerId!==d.id)return;e.preventDefault();e.stopImmediatePropagation();const r=d.b.getBoundingClientRect(),m=8;lyPut(d.b.id,[clamp(e.clientX-d.dx,r.width/2+m,innerWidth-r.width/2-m)/innerWidth,clamp(e.clientY-d.dy,r.height/2+m,innerHeight-r.height/2-m)/innerHeight])},true);
 for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{const d=LY.d;if(!LY.on||!d||e.pointerId!==d.id)return;e.stopImmediatePropagation();d.b.classList.remove('drag');LY.d=null},true);
 addEventListener('click',e=>{if(LY.on&&e.target.closest&&e.target.closest('.mv')){e.preventDefault();e.stopImmediatePropagation()}},true);
-on('play2',lyOpen);on('lyok',()=>lyClose(1));on('lyno',()=>lyClose(0));on('lyrs',()=>{store.set(lyKey(),null);lyApply()});
+on('play2',()=>{$('set').hidden=true;lyOpen()});on('lyok',()=>lyClose(1));on('lyno',()=>lyClose(0));on('lyrs',()=>{store.set(lyKey(),null);lyApply()});
 addEventListener('resize',()=>setTimeout(lyApply,60));
 
 /* ---- Paul's Katta Market: money from Delivery/Darshan/Race buys swords, belt, taar, gas */
@@ -2481,14 +2531,20 @@ function tipStep(dt){TIP.cd=Math.max(0,TIP.cd-dt);if(TIP.on){TIP.t+=dt;const c=$
   if(TN.hp<35&&akTip('hp','Bhai sambhal! Thoda door ho ja, saans le.'))return;
   if(TN.gas<.05&&akTip('gas','Gas khatam! Zameen pe daud, gas bhar jaayegi.'))return}
 function akWin(){if(!TN.on)return;TIP.on=0;TIP.cd=0;TN.call=0;AK.gift=1;AKS();akTip('win','Gazab bhai! Meri dukaan pe pahuncho\u2026 ek surprise hai.',1)}
-on('psnd',()=>$('bsound').click());on('pfeel',()=>{pause(false);feelShow(true)});on('bfeel',()=>feelShow($('feel').hidden));const radOpen=()=>{myLoad();radUi();pause(true);$('paused').hidden=true;$('radio').hidden=false;$('rclose').focus()};on('brad',radOpen);on('prad',radOpen);on('rclose',()=>pause(false));
+/* one page for all settings, from the menu and from the pause; it goes back to where it came from */
+const SET={k:'drive'};
+function setTab(k){SET.k=k;for(const b of $('sett').children)b.setAttribute('aria-selected',b.dataset.s===k);for(const e of $('setp').children)e.hidden=e.dataset.s!==k;$('setp').scrollTop=0}
+function setOpen(k){audioOn();sfx('menu');SET.from=G.mode==='menu'?'':'paused';if(SET.from)$('paused').hidden=true;$('lyrow').hidden=!SET.from||!document.body.classList.contains('touch');$('fsrow').hidden=!FSOK;$('setfs').textContent=fsEl()?'Wapas chhoti':'Karo';showFeel();setTab(k||SET.k);$('set').hidden=false;$('setx').focus({preventScroll:true})}
+function setClose(){$('set').hidden=true;hornOff();if(SET.from&&G.mode==='pause'){$('paused').hidden=false;$('resume').focus({preventScroll:true})}}
+on('msetb',()=>setOpen());on('pset',()=>setOpen());on('setx',()=>{sfx('menu',.6);setClose()});on('setfs',()=>{goFS(!fsEl());setTimeout(()=>$('setfs').textContent=fsEl()?'Wapas chhoti':'Karo',400)});$('sett').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sfx('menu',.6);setTab(b.dataset.s)}});$('set').addEventListener('click',e=>{if(e.target.id==='set')setClose()});
+const radOpen=()=>{myLoad();radUi();pause(true);$('paused').hidden=true;$('radio').hidden=false;$('rclose').focus()};on('brad',radOpen);on('prad',radOpen);on('rclose',()=>pause(false));
 $('radst').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;audioOn();tune(b.dataset.r);$('radst').querySelector('[aria-pressed=true]')?.focus()});
 $('radv').value=RAD.vol;$('radv').addEventListener('input',()=>{RAD.vol=+$('radv').value;store.set('lr-radv',RAD.vol)});
 on('mypick',()=>$('myfile').click());$('myfile').addEventListener('change',()=>{const L=[...$('myfile').files].filter(f=>/^audio|^video\/mp4/.test(f.type)||/\.(mp3|m4a|aac|ogg|opus|wav|flac)$/i.test(f.name));$('myfile').value='';if(!L.length)return;audioOn();RAD.my=L;RAD.i.m=0;tune('m');let z=0;const keep=L.filter(f=>(z+=f.size)<9e7);idb('readwrite',k=>k.put(keep,'gaane')).catch(()=>{})});
 on('mydel',()=>{RAD.my=[];idb('readwrite',k=>k.delete('gaane')).catch(()=>{});if(RAD.st==='m')tune('n');radUi()});radUi();
-on('fclose',()=>{$('feel').hidden=true;window.focus()});
-on('bkamp',()=>{QK.on=!QK.on;store.set('lr-kamp',QK.on);quakeLab();if(QK.on)quake(1)});mapInit();on('freset',()=>{FEEL.forEach(f=>F[f[0]]=f[4]);showFeel();store.set('lr-feel',F)});
-on('fcopy',async()=>{const t='Awadh Undercity feel: '+FEEL.map(f=>f[1]+' '+(+F[f[0]].toFixed(2))).join(', ');try{await navigator.clipboard.writeText(t);$('fcopy').textContent='Copy ho gaya'}catch{$('fcopy').textContent='Copy nahi hua'}setTimeout(()=>$('fcopy').textContent='Copy settings',1600)});
+
+on('bkamp',()=>{QK.on=!QK.on;store.set('lr-kamp',QK.on);quakeLab();if(QK.on)quake(1)});mapInit();on('freset',()=>{FEEL.forEach(f=>{F[f[0]]=f[4];if(FOWN)FOWN[f[0]]=f[4]});showFeel();store.set('lr-feel',FOWN||F)});
+on('fcopy',async()=>{const t='Awadh Undercity feel: '+FEEL.map(f=>f[1]+' '+(+F[f[0]].toFixed(2))).join(', ');try{await navigator.clipboard.writeText(t);$('fcopy').textContent='Copy ho gaya'}catch{$('fcopy').textContent='Copy nahi hua'}setTimeout(()=>$('fcopy').textContent='Copy',1600)});
 
 /* ================= Khandahar ke Dev: giants made of fallen havelis, walking round the edge of the city on moonlit nights (data/dev.json) ================= */
 const DEVB=[[0,82,0,-1],[0,12,0,0],[0,50,4,1],[42,36,0,1],[1,-34,0,3],[-42,36,0,1],[-1,-34,0,5],[13,-8,0,0],[0,-36,1,7],[0,-31,-1,8],[-13,-8,0,0],[0,-36,1,10],[0,-31,-1,11]]; // joint offset, parent
@@ -2698,7 +2754,7 @@ function merge(L){let n=0,m=0;for(const g of L){n+=g.attributes.position.count;m
 /* ================= the ground shakes under their feet, and a storm rolls in from where they stand ================= */
 const QK={a:0,on:store.get('lr-kamp')??!calm},TF={a:0,tg:0,t:0,x:0,z:1,q:[],m:null,s:null,wait:14,p:0};
 function quake(a){if(QK.on)QK.a=Math.max(QK.a,a)}
-function quakeLab(){const b=$('bkamp');if(b)b.textContent='Screen kaampna: '+(QK.on?'on':'off')}
+function quakeLab(){tgl('bkamp',QK.on)}
 function quakeCam(dt){if(QK.a<.01)return;const a=Math.min(1.5,QK.a)*Math.min(1.6,F.shake||1),t=clock;QK.a*=Math.exp(-(QK.a>.5?2.1:3.1)*dt);cam.position.x+=(Math.sin(t*47)+.6*Math.sin(t*83+1))*a*.075;cam.position.y=Math.max(.5,cam.position.y+(Math.sin(t*53+2)+.7*Math.sin(t*91))*a*.095);cam.position.z+=(Math.sin(t*43+4)+.6*Math.sin(t*79))*a*.075;cam.rotateX(Math.sin(t*59)*a*.011);cam.rotateZ((Math.sin(t*37)+.5*Math.sin(t*71))*a*.013)}
 function thump(v,at=0){if(!AC||mute||G.mode!=='play')return;const n=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain(),s=AC.createWaveShaper();if(!thump.c){const c=thump.c=new Float32Array(257);for(let i=0;i<257;i++)c[i]=Math.tanh((i/128-1)*2.6)}s.curve=thump.c;o.frequency.setValueAtTime(96,n);o.frequency.exponentialRampToValueAtTime(30,n+.34);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+.012);g.gain.exponentialRampToValueAtTime(.001,n+.95);o.connect(s);s.connect(g);g.connect(OUT);o.start(n);o.stop(n+1)}
 function toofan(d,v,len){const D=Math.hypot(d.x-P.x,d.z-P.z);TF.q.push({t:clock+D/210,x:(P.x-d.x)/D,z:(P.z-d.z)/D,v,len})}
@@ -2892,7 +2948,9 @@ function raceKit(){if(RC.M)return;const gate=s=>{const g=new T.Group(),pm=new T.
   RC.M={s:gate('RACE SHURU'),f:gate('FINISH'),circ}}
 const RCT={value:0};
 /* race with friends: the same speed, pickup and handling for everybody; the bike keeps its looks and sound */
-const bikeEq=on=>{BS=on?{...BIKES[BK],top:1.15,acc:1.15,hd:1}:BIKES[BK]};
+const feelStd=()=>FSAME.every(k=>F[k]===FEEL.find(f=>f[0]===k)[4]);
+function feelEq(on){if(on&&!FOWN){FOWN={...F};for(const k of FSAME)F[k]=FEEL.find(f=>f[0]===k)[4]}else if(!on&&FOWN){Object.assign(F,FOWN);FOWN=null}}
+const bikeEq=on=>{feelEq(on);BS=on?{...BIKES[BK],top:1.15,acc:1.15,hd:1}:BIKES[BK]};
 function raceOff(){bikeEq(0);RC.ust=false;podOff();clearInterval(RLV.nt);RC.st='off';RC.U.length=0;RC.W=null;RC.i=-1;RC.skip=-1;document.body.classList.remove('racing','racebet','racekind');$('bet').hidden=$('rpos').hidden=$('rcd').hidden=$('rnext').hidden=true;for(const p of[...PALS,AKP])if(p.g){p.g.visible=false;if(p.akl)p.akl.visible=false;if(p.lie)p.lie.visible=false}if(RC.M){RC.M.s.visible=RC.M.f.visible=false;for(const c of RC.M.circ)c.visible=false}}
 const raceAt=i=>{const q=RACES[i];if(q.W===undefined)return[q.a[0],q.a[1],0,0,7];const W=q.W;return W?wayPt(W,W.go*4-8,0):null};
 /* the exact place of a circle needs its road; one road every few steps, the nearest first. Far circles are not drawn */
@@ -3203,7 +3261,7 @@ setTimeout(()=>{if(navigator.share)$('shr2').hidden=false;
    What the phone needed is remembered for a week, so the next ride starts smooth */
 function autoSave(){if(coarse)store.set('lr-auto2',{v:6,g:GFX,t:Date.now(),p:Math.round(Q.pr*100)/100})}
 function liteOn(){U.uLt.value=1}
-const gfxSel=()=>{$('gfx').value=GFX;$('gfxp').textContent='Graphics: '+GTN[GFX]};
+const gfxSel=()=>{$('gfx').value=GFX};
 if(coarse){U.uLt.value=LITE?1:0;const a=store.get('lr-auto2');if(a&&a.v===6&&a.g===GFX&&Date.now()-a.t<6048e5&&a.p>.4)Q.pr=clamp(a.p,TR.lo,PRMAX);size()}
 const GLV={ultra:0,high:0,med:1,low:4};let GFXU=store.get('lr-gfxu')===1;if(GFXU&&GFX!=='low')PRMIN=Math.max(PRMIN,PRMAX*.8);
 function gfxStep(n){if(n===1){Q.trees=10;Q.men=Math.round(Q.men*.6);Q.cars=Math.round(Q.cars*.7);lastF=[1e9,1e9]}if(n===2){Q.ring=Math.max(1,Q.ring-1);scene.fog.density*=1.3}if(n===3){sun.shadow.mapSize.set(1024,1024);sun.shadow.map?.dispose();sun.shadow.map=null}if(n===4)sun.castShadow=false}
@@ -3212,7 +3270,7 @@ setTimeout(()=>{if(!coarse)gfxTo(GLV[GFX]);gfxSel();if(GCRASH)toast('Pichhli baa
 /* a ride that is still marked as running when the game opens again was cut off by the browser */
 if(coarse){const live=()=>store.set('lr-live',G.mode==='play'&&!document.hidden?{g:GFX,t:Date.now()}:null);setInterval(live,4000);document.addEventListener('visibilitychange',live);addEventListener('pagehide',()=>store.set('lr-live',null))}
 function gfxPick(v){if(coarse){tierTo(v);store.set('lr-gfx2',{g:v,u:1});warm();toast('Graphics: '+GTN[v]);return}GFX=v;store.set('lr-gfx',v);store.set('lr-gfxu',1);GFXU=true;const p=Math.min(devicePixelRatio||1,v==='ultra'?2:v==='high'?1.5:v==='med'?1.25:1);PRMAX=p;PRMIN=v==='low'?.55:Math.max(.7,p*.8);Q.pr=v==='low'?Math.min(Q.pr,p):p;U.uLt.value=0;size();gfxSel();const back=GLV[v]<level;gfxTo(GLV[v]);toast('Graphics '+GTN[v]+(back?': poora asar game dobara kholne pe':''))}
-$('gfx').addEventListener('change',()=>{gfxPick($('gfx').value);$('gfx').blur()});$('gfxp').addEventListener('click',()=>{gfxPick(GTS[(GTS.indexOf(GFX)+1)%4]);$('gfxp').blur()});
+$('gfx').addEventListener('change',()=>{gfxPick($('gfx').value);$('gfx').blur()});
 /* phones: fullscreen, turn the phone, no zoom gestures */
 const FSOK=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled),fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
 let FSW=false;function goFS(on){FSW=!!on;try{if(on&&!fsEl()){const d=document.documentElement,p=d.requestFullscreen?d.requestFullscreen({navigationUI:'hide'}):d.webkitRequestFullscreen&&d.webkitRequestFullscreen();Promise.resolve(p).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{})}else if(!on&&fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}}catch(e){}}
@@ -3225,7 +3283,7 @@ addEventListener('touchstart',()=>setTimeout(fsLab,0),{once:true,passive:true});
 document.addEventListener('gesturestart',e=>e.preventDefault());document.addEventListener('gesturechange',e=>e.preventDefault());
 document.addEventListener('dblclick',e=>{if(document.body.classList.contains('touch'))e.preventDefault()});
 document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
-{let lt=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lt<320&&e.target.closest&&!e.target.closest('select,input,textarea'))e.preventDefault();lt=n},{passive:false})}
+{let lt=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lt<320&&e.target.closest&&!e.target.closest('select,input,textarea,button,a'))e.preventDefault()/* no zoom by double tap; buttons take every tap */;lt=n},{passive:false})}
 document.addEventListener('contextmenu',e=>{if(document.body.classList.contains('touch'))e.preventDefault()});
 /* camera button */
 {const c=$('cam');c.addEventListener('pointerdown',e=>{e.preventDefault();c.classList.add('dn');camMode=(camMode+1)%3;camSnap=true});for(const n of['pointerup','pointercancel'])c.addEventListener(n,()=>c.classList.remove('dn'))}
@@ -3812,7 +3870,7 @@ function dmCam(dt){const g=QYS.dm,E=QYS.E,r=QYS.ft-QYS.off,t=r-QYT.dm,tall=cam.a
   cam.updateProjectionMatrix();TN.fv=cam.fov}
 setTimeout(()=>{Object.assign(window.LR,{DMR,DMRT,drLoad,tnSpawn,WAVES,tnHurt,qyApex,LMK,QYC})},0);
 
-setTimeout(()=>{for(const[i,k]of[['igm','insta_menu'],['pig','insta_pause']]){const e=$(i);if(e)e.addEventListener('click',()=>{sfx('menu');trk('insta');trk(k)})}},0);
+setTimeout(()=>{for(const[i,k]of[['igm','insta_menu']]){const e=$(i);if(e)e.addEventListener('click',()=>{sfx('menu');trk('insta');trk(k)})}},0);
 setTimeout(()=>{const P=$('paused');if(P){const f=()=>document.body.classList.toggle('pzd',!P.hidden);new MutationObserver(f).observe(P,{attributes:true,attributeFilter:['hidden']});f()}},0);
 /* ---- Apna Rider: your name, your rider, and what he wears: 15 shirts and jackets, 12 lowers, 12 topis, 8 chashmas, 8 gamchhas (cut from Ricky's own catalogue sheets) */
 const AV=Object.assign({n:'',tp:-1,pt:-1,ht:-1,gl:-1,gm:-1},store.get('lr-av2')||{});AV.open=0;AV.ver=1;const AVD={};
@@ -4732,7 +4790,7 @@ for(const id of['dbt','dtt']){const el=$(id);el.addEventListener('pointerdown',e
  let dg=null,lx=0,ly=0;const V_=$('view'),dn=e=>{if(!TN.on||G.mode!=='play')return;e.stopImmediatePropagation();if(dg===null){dg=e.pointerId;lx=e.clientX;ly=e.clientY;try{e.currentTarget.setPointerCapture(dg)}catch{}}TN.tp=[e.clientX,e.clientY,performance.now()];if(e.pointerType==='mouse'&&e.button!==1){if(e.button===2)tnBtn('x');else{const a=TN.aim,s=tnSel(e.clientX,e.clientY,70);if(s)tnLock(s.g,s.k);if(TN.me.at||s&&TN.me.p.distanceTo(s.g.pos[s.k])<75||a&&!s&&TN.me.p.distanceTo(a.g.pos[a.k])<30)setTimeout(()=>tnBtn('a'),0);else if(!s)tnPoint(e.clientX,e.clientY)}}},mm=e=>{if(TN.on&&e.pointerType==='mouse')TN.ms={x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2};if(e.pointerId!==dg)return;const k=e.pointerType==='mouse'?.0045:.0075;TN.cy=wrap(TN.cy-(e.clientX-lx)*k);TN.cp=clamp(TN.cp+(e.clientY-ly)*k*.7,-.7,.9);if(Math.abs(e.clientX-lx)+Math.abs(e.clientY-ly)>1)TN.lk=1.6;lx=e.clientX;ly=e.clientY},uu=e=>{if(e.pointerId!==dg)return;dg=null;const q=TN.tp;if(e.type==='pointerup'&&e.pointerType!=='mouse'&&q&&performance.now()-q[2]<260&&Math.hypot(e.clientX-q[0],e.clientY-q[1])<14)tnPoint(e.clientX,e.clientY)};V_.addEventListener('pointerleave',()=>{TN.ms=null});for(const el of[V_,$('dzr')]){el.addEventListener('pointerdown',dn,true);el.addEventListener('pointermove',mm);for(const n of['pointerup','pointercancel','lostpointercapture'])el.addEventListener(n,uu)}}
 
 /* ================= menu: choose a mode and its own stage comes alive behind the cards ================= */
-const MNM={play:{n:'Delivery',t:'Garam order. Tang galiyan. Ghadi chalu.',go:'Start Delivery'},race:{n:'Race',t:'Shart lagao. Gali jeeto.',go:'Start Race'},dev:{n:'Raat-e-Qayamat',t:'Aaj raat Lucknow tumhare bharose hai.',go:'Start Battle'},tour:{n:'Lucknow darshan',t:'Nawabon ka shehar, aaram se.',go:'Start Tour'}};
+const MNM={play:{n:'Delivery',t:'Garam order. Tang galiyan. Ghadi chalu.',go:'Khelo'},race:{n:'Race',t:'Shart lagao. Gali jeeto.',go:'Khelo'},dev:{n:'Raat-e-Qayamat',t:'Aaj raat Lucknow tumhare bharose hai.',go:'Khelo'},tour:{n:'Lucknow darshan',t:'Nawabon ka shehar, aaram se.',go:'Khelo'}};
 const MN={k:MNM[store.get('lr-mode')]?store.get('lr-mode'):'dev',s:'',id:0,t:0,g:null,ok:0};
 function mnClear(){if(RC.st==='menu')raceOff();if(MN.s==='dev'&&G.mode==='menu')tnOff();MN.s='';MN.g=null}
 function mnUi(){for(const k in MNM){const e=$(k);e.setAttribute('aria-pressed',k===MN.k)}$('mtag').textContent=MNM[MN.k].t;$('menu').dataset.m=MN.k;if(MN.ok&&!TN.busy){$('start').textContent=MNM[MN.k].go;hlGo()}for(const b of $('mdf').querySelectorAll('button'))b.setAttribute('aria-pressed',+b.dataset.d===TN.df);$('keys').textContent=MN.k==='dev'?'WASD Run · Space Fly · Z Sword · X Spin · Shift Gas · Q Next target':'WASD / Arrows Ride · Space Drift · H Horn · C Camera · P Pause'}
@@ -4951,7 +5009,7 @@ function ydLook(){try{avSave()}catch(e){}ydPaint();ydSave()}
 function ydPick(t,i){const h=YC[t][i][2];if(!ydHas(t,i)){if(!h.c){toast((h.e?'Tyohaar mein khel kar milega':'Milega: '+ydHow(h)),false,1800);return}if(CN.n<h.c){toast(h.c-CN.n+' sikke aur chahiye',true,1600);return}CN.n=CN.n-h.c;cnHud();YD.own.push(t+i);sfx('coin')}YD[t]=i;sfx('menu',.6);ydLook();ydUi();clearTimeout(YV.st);YV.st=setTimeout(ydSync,1500)}
 /* ---- the sheet */
 const YTAB=[['aaj','Aaj',ydAaj],['mera','Mera',ydMera]];
-function ydBtn(){const b=$('ydb');if(!b)return;const s=ydS();b.querySelector('i').textContent=evNow()?'🎆':s?'🔥':'🗡️';b.querySelector('b').textContent=(s?s+' din · ':'')+YT[ydTi()];b.classList.toggle('new',!!YD.res||ydMs().g.some(g=>!g)&&YD.nb>0&&YD.d!==ydDay())}
+function ydBtn(){const b=$('ydb');if(!b)return;const s=ydS();b.querySelector('i').textContent=evNow()?'🎆':s?'🔥':'🗡️';b.querySelector('b').textContent=(s?s+' din · ':'')+YT[ydTi()];{const L=ydMl(),S=ydMs(),i=S.g.findIndex(g=>!g);$('mmis').textContent=i<0?'Aaj ke mission poore ✓':'Aaj: '+L[i].t+(L[i].n>1?' · '+Math.min(S.p[i],L[i].n)+'/'+L[i].n:'')}b.classList.toggle('new',!!YD.res||ydMs().g.some(g=>!g)&&YD.nb>0&&YD.d!==ydDay())}
 function ydOpen(tab){if(tab)YV.tab=tab;else if(YD.res)YV.tab='league';$('yod').hidden=false;ydUi();if(!YV.at||Date.now()-YV.at>2e4){YV.at=Date.now();ydSync().then(()=>{if(!$('yod').hidden)ydUi()})}}
 function ydUi(){$('ydt').innerHTML=YTAB.map(([k,n])=>`<button type="button" role="tab" data-t="${k}" aria-selected="${k===YV.tab}">${n}</button>`).join('');const e=$('ydc'),T_=YTAB.find(t=>t[0]===YV.tab)||YTAB[0];e.innerHTML='';T_[2](e)}
 const ydBar=(a,b)=>`<i class="yb"><u style="width:${Math.min(100,a/b*100)}%"></u></i>`;
@@ -5031,7 +5089,7 @@ function rgNow(){if(RC.ak||RLV.on||RG.i!==RC.i)return[];const o=[],k=RC.t/.25;fo
 function rgDraw(dt){const on=(RC.st==='go'||RC.st==='count')&&!RC.ak&&!RLV.on&&RG.i===RC.i;RG.M.forEach((M,i)=>{const q=RG.L[i];if(!on||!q){M.m.visible=M.s.visible=false;return}const k=RC.t/.25,j=Math.floor(k),n=q.R.length/2;if(j>=n-1&&k>n+12){M.m.visible=M.s.visible=false;return}const a=Math.min(j,n-1),b=Math.min(a+1,n-1),f=b>a?k-j:0,x=lerp(q.R[a*2],q.R[b*2],f),z=lerp(q.R[a*2+1],q.R[b*2+1],f),e=Math.min(a+3,n-1),dx=q.R[e*2]-q.R[a*2],dz=q.R[e*2+1]-q.R[a*2+1];if(dx*dx+dz*dz>.6){const h=Math.atan2(dx,dz),w=wrap(h-M.h);M.h+=RC.t<.3?w:w*Math.min(1,dt*7);M.r=damp(M.r,clamp(-w*1.6,-.5,.5),5,dt)}else if(RC.t<.3)M.h=RC.hold?RC.hold[2]:0;
     const D=Math.hypot(x-cam.position.x,z-cam.position.z);M.m.visible=D<260;M.s.visible=D>6&&D<150;M.m.position.set(x,Math.max(0,ground(x,z)),z);M.m.rotation.set(0,M.h,M.r,'YXZ');M.m.material.uniforms.o.value=clamp((D-4)/9,.12,.62);const s=clamp(D*.05,.5,3)*(TCH()?.62:1);M.s.scale.set(s*2.4,s*.525,1);M.s.position.set(x,M.m.position.y+2.05+s*.3,z)})}
 /* after the finish: send the run, show the place */
-async function rgSend(i,t,R){const W=raceWay(i),li=document.createElement('li');li.innerHTML='<span>Aaj ki jagah</span><b>…</b>';$('stats').prepend(li);const q=R&&R.length>40?await ydApi('race',{i,ms:Math.round(t*1000),x:rgPack(W,R),n:AV.n||''}):null,b=li.lastChild;if(q&&q.today){RG.today=q.today;RG.best=q.best;b.textContent='#'+q.today.me+' / '+q.today.all+(q.best&&q.best.v>=Math.round(t*1000)?' · naya record!':'')}else b.textContent='net nahi mila'}
+async function rgSend(i,t,R){if(!feelStd()){const li=document.createElement('li');li.innerHTML='<span>Board</span><b>Bike feel badla hua, ginti nahi</b>';$('stats').prepend(li);return}const W=raceWay(i),li=document.createElement('li');li.innerHTML='<span>Aaj ki jagah</span><b>…</b>';$('stats').prepend(li);const q=R&&R.length>40?await ydApi('race',{i,ms:Math.round(t*1000),x:rgPack(W,R),n:AV.n||''}):null,b=li.lastChild;if(q&&q.today){RG.today=q.today;RG.best=q.best;b.textContent='#'+q.today.me+' / '+q.today.all+(q.best&&q.best.v>=Math.round(t*1000)?' · naya record!':'')}else b.textContent='net nahi mila'}
 async function rgBests(){if(Date.now()-RG.ba<3e5)return;RG.ba=Date.now();const q=await ydApi('bests',{});if(q)RG.B=q.L}
 
 /* ================= Live race with friends (#46): 2-4 in a friend room, no bets =================
