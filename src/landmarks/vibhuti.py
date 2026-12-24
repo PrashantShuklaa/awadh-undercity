@@ -254,7 +254,7 @@ def _median(k):
         x = a + 4; j = 0; step = 8 if rich else 15
         while x < b - 2:
             big = rich and j % 9 == 4 and (k == 3 or x < -20)
-            with m.at(x, H + .04, 0, s=.68 if rich and j % 3 != 2 and not big else 1):
+            with m.at(x, H + .04, 0, s=.68 if j % 3 != 2 and not big else 1):
                 if big: m.tree(0, 0, .72)
                 elif rich and j % 3 == 2 and k == 0 and x > -80 and j % 2:          # black solar lamp post
                     m.box(0, 0, .7, .55, 0, 1.6, PLAIN, 0x2c3036); m.box(0, 0, .34, .3, 1.6, 8.6, PLAIN, 0x23262b); limb(m, (0, 8.5, 0), (0, 9.2, 2), .07, .06, 0x23262b, 4); m.box(0, 2.1, .4, 1.1, 9.1, 9.25, PLAIN, 0xfff4d8, .97); [m.box(0, 0, .37, .33, 2.4 + i * 1.5, 2.46 + i * 1.5, PLAIN, 0x8a9096, roof=False) for i in range(4)]
