@@ -1,5 +1,5 @@
 import{Hall,Lobby,look}from'./hall.js';
-import{Player,Board,yodha}from'./yodha.js';
+import{Player,Board,yodha,RMIN}from'./yodha.js';
 export{Hall,Lobby,Player,Board};
 // Awadh Undercity: rooms for 2-4 friends. A room is a code; the Durable Object relays each player's state to the others.
 const OK=/^https:\/\/((?:sssricky97|prashantshuklaa)\.github\.io|[a-z0-9-]+\.claudeusercontent\.com|claude\.ai|localhost(:\d+)?)$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
@@ -8,7 +8,7 @@ const clean=s=>String(s||'').replace(/[<>&"'\\]/g,'').slice(0,12).trim();
 /* what friends may tell each other; hi, join, bye, full and pong only ever come from here. HOST: only from the one who started the room */
 const PASS=new Set(['s','g','hit','me','go','end','rgo','rdy','rcd','r','rf','call','kw','come']),HOST=new Set(['g','go','end','rgo','rcd']);
 export class Room{
-  constructor(ctx,env){this.ctx=ctx;this.C=new Map()}
+  constructor(ctx,env){this.ctx=ctx;this.C=new Map();this.P=new Map();ctx.blockConcurrencyWhile(async()=>{this.R=(await ctx.storage.get('race'))||null})}
   info(){return this.ctx.getWebSockets().map(w=>w.deserializeAttachment()).filter(Boolean)}
   host(){const L=this.info().map(a=>a.id);return L.length?Math.min(...L):0}
   cast(o,skip){const s=JSON.stringify(o);for(const w of this.ctx.getWebSockets())if(w!==skip)try{w.send(s)}catch(e){}}
@@ -39,10 +39,22 @@ export class Room{
     if(!PASS.has(o.t)||HOST.has(o.t)&&a.id!==this.host())return;
     if(o.t==='go')await this.ctx.storage.put('go',o);
     if(o.t==='end')await this.ctx.storage.delete('go');
+    if(o.t==='rgo'){this.R={n:o.n,i:o.r|0,t0:0,fin:{}};this.P.clear();await this.save()}
+    /* the clock of a race runs here, so a pause or a slow phone cannot stretch it: the start is 3 s after the countdown is passed on */
+    if(o.t==='rcd'){if(!this.R||o.n!==this.R.n||this.R.t0)return;this.R.t0=now+3000;await this.save()}
+    if(o.t==='r'&&Array.isArray(o.p)){this.P.set(a.id,{t:now,rem:+o.p[6]||0});if(this.R&&this.R.t1&&now>this.R.t1)await this.over(1)}
+    if(o.t==='rf')return this.finish(a.id,o.n,now);
     this.cast(o,ws)}
-  async webSocketClose(ws){this.left(ws)}
-  async webSocketError(ws){this.left(ws)}
-  left(ws){const a=ws.deserializeAttachment();if(!a)return;this.C.delete(a.id);ws.serializeAttachment(null);try{ws.close(1000,'bye')}catch(e){}this.cast({t:'bye',i:a.id,host:this.host()},ws)}
+  save(){return this.ctx.storage.put('race',this.R)}
+  async finish(id,n,now){const R=this.R,p=this.P.get(id),tm=R&&R.t0?Math.round((now-R.t0)/10)/100:0;
+    if(!R||R.end||n!==R.n||R.fin[id]||tm<(RMIN[R.i]||10)||!p||now-p.t>3000||p.rem>250)return;
+    const first=!Object.keys(R.fin).length;R.fin[id]=tm;if(first)R.t1=now+20e3;await this.save();/* the alarm is for a room where nobody rides any more */if(first)await this.ctx.storage.setAlarm(R.t1+500);this.cast({t:'rf',i:id,n,tm,first:first?20:0});await this.over()}
+  /* the race is over when everybody is in, or 20 s after the first */
+  async over(late){const R=this.R,L=this.info().map(a=>a.id);if(!R||!R.t0||R.end||!L.length||!late&&!L.every(i=>R.fin[i]))return;R.end=1;await this.save();await this.ctx.storage.deleteAlarm();this.cast({t:'rend',n:R.n,L:L.map(i=>[i,R.fin[i]||0,Math.round(this.P.get(i)?.rem??1e5)])})}
+  async alarm(){await this.over(1)}
+  async webSocketClose(ws){await this.left(ws)}
+  async webSocketError(ws){await this.left(ws)}
+  async left(ws){const a=ws.deserializeAttachment();if(!a)return;this.C.delete(a.id);ws.serializeAttachment(null);try{ws.close(1000,'bye')}catch(e){}this.cast({t:'bye',i:a.id,host:this.host()},ws);await this.over()}
 }
 export default{async fetch(req,env){
   const u=new URL(req.url),o=req.headers.get('Origin');
