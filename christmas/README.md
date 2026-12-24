@@ -25,3 +25,6 @@ K.update(dt, world); X.update(dt, world); K.strike(dt, K.foes); X.strike(dt, [K]
 ```
 `tier`: `{ fur: 0..1, furShadow, msaa, plain }`. On Low the whole arena draws about 143k triangles in 16 calls, on High about 330k in 26.
 A player needs `pos, y, r, alive, touched(point, r), damage(n, dir, strike, from, at)`.
+
+## Khooni Christmas (stage in the game)
+`Game/xmas.js` is loaded by `src/game.js` (`xmLoad()`) only when the mode `xmas` is chosen. The fight is the one of Raat-e-Qayamat: every Krampus is a giant `g` of `TN.L` with `g.kx`, so the hero's strings, blades and camera are untouched. `Game/clips.js` holds the extra moves; `*_lod.glb` are the light models used here.

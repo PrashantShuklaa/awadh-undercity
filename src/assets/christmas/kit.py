@@ -1,7 +1,8 @@
 # sculpting kit: signed distance shapes -> mesh -> unwrap -> baked colour, roughness and normal pictures -> skinned GLB
 import numpy as np, numba as nb, json, struct, math, io
 from skimage.measure import marching_cubes
-import fast_simplification, xatlas, cv2
+import fast_simplification, xatlas, cv2, os
+LOD=float(os.environ.get('LOD','1'));HAIR=float(os.environ.get('HAIR','1'));TEX=int(os.environ.get('TEX','2048'))   # lighter copies of the same sculpture for crowds and phones
 J=nb.njit
 @J(fastmath=True)
 def h3(x,y,z):
@@ -74,6 +75,7 @@ class Shape:
         n=len(s.r); f(s,1); f(s,-1); return s
     def __call__(s,P): return _sdf(np.ascontiguousarray(P,np.float64),np.array(s.r,np.float64))
 def mesh(f,lo,hi,step,tris):
+    tris=int(tris*LOD)
     lo=np.array(lo,float);hi=np.array(hi,float);n=np.ceil((hi-lo)/step).astype(int)+1
     ax=[lo[i]+np.arange(n[i])*step for i in range(3)];V=np.empty(n,np.float32)
     for i in range(0,n[0],24):
@@ -221,6 +223,7 @@ def geo(ps,SW,mt=None):
             m=np.array([q,1,1]);o['v'].append(p.v*m);o['n'].append(p.n*m);o['uv'].append(p.uv);o['t'].append((p.t if q>0 else p.t[:,::-1])+n);o['ji'].append(p.ji if q>0 else SW[p.ji]);o['jw'].append(p.jw);n+=len(p.v)
     return {k:np.concatenate(x) for k,x in o.items()}
 def grow(rng,p,N_,dens,length,flow,col,wid,segs=3,droop=.4,curl=.25,jit=.13,tilt=.5,lo=.30):
+    N_=int(N_*HAIR);w0=wid;wid=lambda P:w0(P)*HAIR**-.42
     v,t,n,ji,jw=p.v,p.t,p.n,p.ji,p.jw;a=np.linalg.norm(np.cross(v[t[:,1]]-v[t[:,0]],v[t[:,2]]-v[t[:,0]]),axis=1)/2;w=a*np.maximum(dens(v[t].mean(1),n[t].mean(1)),0);m=v[t].mean(1);cell=np.floor(m/.045).astype(int);od=np.lexsort((m[:,0],cell[:,0]+(cell[:,2]%2)*0,cell[:,2],cell[:,1]));cw=np.cumsum(w[od])/w.sum();f=od[np.minimum(np.searchsorted(cw,(np.arange(N_)+rng.random(N_))/N_),len(t)-1)];b=rng.dirichlet((1,1,1),N_);P=(v[t[f]]*b[...,None]).sum(1);q=(n[t[f]]*b[...,None]).sum(1);q/=np.linalg.norm(q,axis=1,keepdims=True)
     r=t[f][np.arange(N_),b.argmax(1)];D=flow(P,q);D=D/np.linalg.norm(D,axis=1,keepdims=True)+rng.normal(0,jit,(N_,3));return tufts(P,q,D,length(P,q)*rng.uniform(.72,1.25,N_),wid(P)*rng.uniform(.8,1.25,N_),col(P,q)*rng.uniform(.74,1.2,(N_,1)),ji[r],jw[r],rng,segs,droop,4,curl,tilt,lo)
 def flip(g,SW): r=dict(g);m=np.array([-1,1,1]);r['v']=g['v']*m;r['n']=g['n']*m;r['ji']=SW[g['ji']];r['t']=g['t'][:,::-1];return r

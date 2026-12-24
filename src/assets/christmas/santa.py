@@ -151,7 +151,7 @@ def beltf(P): d=np.maximum(np.abs(tor0(P)-.026)-.017,np.abs(P[:,1]-2.09)-.080);f
 def beltp(P,n):
     q=fbm(P,(50,50,50),4);b=fbm(P,11,3);g=sm(.004,.0005,buck(P));c=np.tile(LEA*.95,(len(P),1))*(.6+.85*b)[:,None];ed=sm(.062,.070,np.abs(P[:,1]-2.09));c=mix(c,C('#4b3a2c'),ed*.35+sm(.85,.98,ridge(P,(19,19,19),3))*.35);st=(np.abs(np.abs(P[:,1]-2.09)-.062)<.004)*(.5+.5*np.sin(np.arctan2(P[:,0],P[:,2])*150)>.4);c=mix(c,C('#5d4933'),st*.6);gc=mix(np.tile(GOLD,(len(P),1)),C('#4a2f10'),sm(.45,.75,fbm(P,30,4,4.))*.8)*(.75+.5*q)[:,None];return mix(c,gc,g),(.55+.25*q)*(1-g)+(.34+.3*q)*g,lambda p:.0018*fbm(p,70,3),g*.85
 v,t=mesh(beltf,(-.56,1.96,-.46),(.56,2.22,.52),.0085,4600);o=np.zeros((len(v),NB));a=sm(1.98,2.2,v[:,1]);o[:,IX['pelvis']]=1-a*.6-.2;o[:,IX['spine']]=a*.6+.2;ji,jw=top4(o);parts.append(Part('belt',v,t,ji,jw,beltp,beltf,1.15));print('belt',len(t))
-S_=2048;unwrap(parts,S_);print('bake');CO,RO,NO,ME=bake(parts,S_)
+S_=TEX;unwrap(parts,S_);print('bake');CO,RO,NO,ME=bake(parts,S_)
 G=geo(parts,SW);print('mesh',len(G['v']),len(G['t']))
 eye=[]
 for q in(1,-1):
@@ -178,5 +178,5 @@ FU.append(grow(rng,fp,300,ebd,full(.060),lambda P,n:np.stack([np.sign(P[:,0])*.9
 gs=coat(FU);al,br=strands(512,4,9,54,.7,.36)
 X=GLB();tc=X.tex(img(CO,q=88));tr=X.tex(img(np.stack([np.ones_like(RO),RO,ME[...,0]],-1),q=84));tn=X.tex(img(NO*.5+.5,q=88));th=X.tex(img(np.stack([br,br,br,al],-1),q=90))
 X.mt=[{'name':'santa_skin','pbrMetallicRoughness':{'baseColorTexture':{'index':tc},'metallicRoughnessTexture':{'index':tr}},'normalTexture':{'index':tn}},{'name':'santa_hair','doubleSided':True,'alphaMode':'MASK','alphaCutoff':.42,'pbrMetallicRoughness':{'baseColorTexture':{'index':th},'metallicFactor':0,'roughnessFactor':.85}},{'name':'santa_eyes','emissiveFactor':[1,.86,.6],'pbrMetallicRoughness':{'baseColorFactor':[1,.9,.7,1]}}]
-X.save('out/santa.glb',[('santa_body',X.prim(G,0)),('santa_hair',X.prim(gs,1)),('santa_eyes',X.prim(E_,2))],BN,{'height':3.4},'DarkSanta')
+X.save(os.environ.get('OUT','out/santa.glb'),[('santa_body',X.prim(G,0)),('santa_hair',X.prim(gs,1)),('santa_eyes',X.prim(E_,2))],BN,{'height':3.4},'DarkSanta')
 cv2.imwrite('out/s_col.png',(CO[...,::-1]*255).astype(np.uint8)[::2,::2])

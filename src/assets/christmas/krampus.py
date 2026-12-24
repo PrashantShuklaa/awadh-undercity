@@ -1,3 +1,4 @@
+import os
 from kit import *
 rng=np.random.default_rng(7)
 A=np.array
@@ -127,7 +128,7 @@ def hornu(P): D=np.linalg.norm(P[:,None]-hp[None],axis=2) if len(P)<=4000 else N
 def hornpaint(P,n):
     u=hornu(P);q=fbm(P,(60,60,60),4);w=fbm(P,(20,110,20),3,4.);c=mix(np.tile(C('#1a1512'),(len(P),1)),C('#5d4d3f'),sm(.5,.8,q)*.65);rr=.5+.5*np.sin(u*150+3*fbm(P,14,2));c*=(.55+.75*rr*(1-u*.6)*w+.2)[:,None];c=mix(c,C('#6b5b4a'),sm(.90,.99,ridge(P,(60,30,60),2))*.5);c=mix(c,C('#0c0a09'),sm(.75,1,u)*.6);return c,.42+.35*q,lambda p:.0035*(fbm(p,(48,120,48),3))+.003*sm(.8,1,ridge(p,(26,80,26),2))
 parts.append(Part('hornL',v,t,ji,jw,hornpaint,None,1.25,True))
-S_=2048
+S_=TEX
 unwrap(parts,S_);print('bake');CO,RO,NO,_=bake(parts,S_)
 # ---------------- put together, right side from the left
 def geo(ps):
@@ -140,6 +141,7 @@ G=geo(parts);print('skin mesh',len(G['v']),len(G['t']))
 # ---------------- fur
 bp=parts[0];fp=[p for p in parts if p.name in('footL','handL')];FU=[]
 def grow(v,t,n,ji,jw,N_,dens,length,flow,col,wid,segs=3,droop=.55):
+    N_=int(N_*HAIR);w0=wid;wid=lambda P:w0(P)*HAIR**-.42
     a=np.linalg.norm(np.cross(v[t[:,1]]-v[t[:,0]],v[t[:,2]]-v[t[:,0]]),axis=1)/2;w=a*dens(v[t].mean(1),n[t].mean(1));f=rng.choice(len(t),N_,p=w/w.sum());b=rng.dirichlet((1,1,1),N_);P=(v[t[f]]*b[...,None]).sum(1);n_=(n[t[f]]*b[...,None]).sum(1);n_/=np.linalg.norm(n_,axis=1,keepdims=True);k=b.argmax(1);r=t[f][np.arange(N_),k];L_=length(P,n_)*rng.uniform(.72,1.25,N_);D=flow(P,n_)+rng.normal(0,.13,(N_,3));c=col(P,n_)*rng.uniform(.68,1.32,(N_,1))
     return tufts(P,n_,D,L_,wid(P)*rng.uniform(.8,1.25,N_),c,ji[r],jw[r],rng,segs,droop)
 seg=[(Sh,El),(El,Wr),(Hp,Kn),(Kn,Ho),(Ho,Ba)]
@@ -178,11 +180,11 @@ for g in FU:
     m=len(g['v']);per=8 if (g is FU[0] or g is FU[1]) else 6;cid[n:n+m]=c+np.arange(m)//per;n+=m;c+=m//per
 key=np.random.default_rng(1).random(c)[cid[q[:,0]]];gs['t']=q[np.argsort(key,kind='stable')]
 print('fur',c,'cards',len(gs['t']),'triangles')
-al,br=strands(512,4,3);
+al,br=strands(512 if TEX>1024 else 256,4,3);
 if __name__=='__main__':
     X=GLB();tc=X.tex(img(CO,q=88));
     ao=np.ones_like(RO);tr=X.tex(img(np.stack([ao,RO,np.zeros_like(RO)],-1),q=80));tn=X.tex(img(NO*.5+.5,q=88));tf_=X.tex(img(np.stack([br,br,br,al],-1),q=90))
     X.mt=[{'name':'krampus_skin','pbrMetallicRoughness':{'baseColorTexture':{'index':tc},'metallicRoughnessTexture':{'index':tr},'metallicFactor':0},'normalTexture':{'index':tn}},{'name':'krampus_fur','doubleSided':True,'alphaMode':'MASK','alphaCutoff':.42,'pbrMetallicRoughness':{'baseColorTexture':{'index':tf_},'metallicFactor':0,'roughnessFactor':.82}}]
     import os;os.makedirs('out',exist_ok=True)
-    X.save('out/krampus.glb',[('krampus_body',X.prim(G,0)),('krampus_fur',X.prim(gs,1))],BN,{'height':3.1,'joints':[b[0] for b in BN]},'Krampus')
+    X.save(os.environ.get('OUT','out/krampus.glb'),[('krampus_body',X.prim(G,0)),('krampus_fur',X.prim(gs,1))],BN,{'height':3.1,'joints':[b[0] for b in BN]},'Krampus')
     cv2.imwrite('out/k_col.png',(CO[...,::-1]*255).astype(np.uint8)[::2,::2])
