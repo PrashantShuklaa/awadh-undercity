@@ -53,10 +53,10 @@ def width(tags, c, oneway):
 def road_name(tags, pts):
     """The name in OSM, or ours where the city's main roads have none there."""
     n = tags.get('name', tags.get('ref', ''))
-    if n in ('', 'polytechnic road'):       # Vibhuti Khand's main road from Shaheed Path to the flyover: OSM names only its west end
+    if n in ('', 'polytechnic road'):       # Vibhuti Khand's main road from Shaheed Path to the flyover: OSM names only its west end (Mandi Parishad Road)
         g = [to_game(lat, lon) for lon, lat in pts]
         if all(6590 < x < 8300 and -1735 < z < -1640 for x, z in g) and abs(g[-1][0] - g[0][0]) > 4 * abs(g[-1][1] - g[0][1]):
-            return 'Vibhuti Khand Road'
+            return 'Mandi Parishad Road'
     return n
 
 
