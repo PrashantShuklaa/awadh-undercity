@@ -8,7 +8,7 @@ Famous buildings of Lucknow as short recipes, so each is recognisable from far, 
 | `heritage.py` | Heritage buildings (real names) |
 | `hazratganj.py` | Puts the buildings of Ricky's Hazratganj street models on their real plots (sides and metres from OpenStreetMap, order from a drive through the street). The plan is the `NEW` list |
 | `ganj.py` | Next to that street: gate of Imambara Sibtainabad, the white arch with Gandhi ji's statue, the mouth of the metro tunnel at the west end |
-| `vibhuti.py` | Vibhuti Khand below the flyover: office row with shops, round apartment towers on their real outlines (`vibhuti.json`), pink median with tubs and tricolour lamp posts |
+| `vibhuti.py` | Vibhuti Khand, both sides of the main road from Shaheed Path to the painted flyover: offices, hotel, campus, hospital, towers, round apartments on their real outlines (`vibhuti.json`), the median. Plots and lanes from OSM, order from a ride along the road |
 | `modern.py` | Malls, stadium, court (malls carry the game's own names, no logos), on their real outlines (`outlines.json`, from OSM) |
 | `build.py` | Where each stands, which way it looks, its fact line, and how much is kept clear in front. Writes `data/lm_<id>.json` and `data/places3d.json` and reports any wall that would block a road |
 

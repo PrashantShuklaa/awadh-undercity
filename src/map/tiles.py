@@ -131,7 +131,9 @@ def main():
             if l.geom_type == 'LineString' and l.length > 1:
                 pieces.append((l, w, c, not o, 0))
     land_use = json.load(open(os.path.join(HERE, 'cache', 'landuse.json')))
-    parks = [Polygon(l['p']).buffer(0) for l in land_use if l['k'] in ('leisure:park', 'leisure:garden', 'leisure:playground', 'natural:wood') and len(l['p']) >= 4]
+    parks = [Polygon(l['p']).buffer(0) for l in land_use if l['k'] in ('leisure:park', 'leisure:garden', 'leisure:playground', 'natural:wood', 'amenity:hospital', 'amenity:college', 'amenity:university') and len(l['p']) >= 4]
+    from buildings import OPEN
+    parks += [Polygon(p) for p in OPEN]
     ptree = STRtree(parks)
     lines = [p[0] for p in pieces]
     ltree = STRtree(lines)

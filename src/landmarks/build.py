@@ -47,13 +47,21 @@ SITES = [
     ('hset', 'Hanuman Setu', H.hset, *H.SETU, 'Gomti par bana pul, University aur Hazratganj ke beech', 0),
     ('sibtain', 'Imambara Sibtainabad', G.sibtain, *G.GATE, 'Hazratganj ka purana imambara, Nawab Wajid Ali Shah ke zamane ka', 2),
     ('bapu', 'Gandhi Pratima, Hazratganj', G.bapu, *G.BAPU, 'Hazratganj chauraha ki safed mehraab', 75),
-    ('vkoffice', 'Awadh Heights, Vibhuti Khand', V.office, *V.ROW, 'Vibhuti Khand ke daftar, dukaanein aur chhat wale cafe', 10),
+    ('vkoffice', 'Vibhuti Khand', V.office, *V.OFFICE, '', 8),
+    ('vkhotel', 'Vibhuti Khand', V.hotel, *V.HOTEL, '', 8),
+    ('vkcampus', 'Vibhuti Khand', V.campus, *V.CAMPUS, '', 60),
+    ('vkfluted', 'Vibhuti Khand', V.fluted, *V.FLUTED, '', 24),
+    ('vkhosp', 'Lohia Hospital', V.hospital, *V.HOSPITAL, 'Vibhuti Khand ka bada sarkari hospital', 10),
+    ('vktower', 'Vibhuti Khand', V.tower, *V.TOWER, '', 12),
+    ('vkgrey', 'Vibhuti Khand', V.grey, *V.GREY, '', 8),
     ('vkflats', 'Vibhuti Khand', V.flats, *V.FLATS, '', 0),
-    ('vkmedian', 'Vibhuti Khand', V.median, *V.MEDIAN, '', 0),
+    ('vkmedian', 'Vibhuti Khand', V.median_east, *V.EAST, '', 0),
+    ('vkmedian2', 'Vibhuti Khand', V.median_west, *V.WEST, '', 0),
+    ('vkmedian3', 'Vibhuti Khand', V.median_west2, *V.WEST2, '', 0),
     ('ganjwall', 'Hazratganj', G.ramp, *G.RAMP, '', 0),
 ]
-PART = {'resmain', 'ganjwall', 'vkflats', 'vkmedian'}
-LANE = {'vkoffice', 'vkflats', 'vkmedian'}     # stand on a smaller street: you stop right in front of them          # belongs to a place that already has a name in the game
+PART = {'resmain', 'ganjwall', 'vkoffice', 'vkhotel', 'vkcampus', 'vkfluted', 'vktower', 'vkgrey', 'vkflats', 'vkmedian', 'vkmedian2', 'vkmedian3'}
+LANE = {'vkoffice', 'vkhotel', 'vkcampus', 'vkfluted', 'vkhosp', 'vktower', 'vkgrey', 'vkflats', 'vkmedian', 'vkmedian2', 'vkmedian3'}     # you stop right in front of them, nothing is cleared for a view          # belongs to a place that already has a name in the game
 # shops kept away from older landmarks that could not be seen from the road: x, z, direction, half length, half width
 VIEW = [[735, -1084, 0, 1, 36, 66], [829, -1140, .97, -.24, 40, 52],      # Lucknow University: lawn in front, side to the road
         [654, -238, 1, 0, 28, 62], [758, -160, 0, 1, 26, 52],
