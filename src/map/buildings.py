@@ -30,6 +30,7 @@ from shapely.ops import unary_union
 from shapely.strtree import STRtree
 
 from proj import BOX, CORE, TILE
+from streets import PLANNED
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, '..', '..', 'data')
@@ -40,13 +41,16 @@ YARD = 3.0
 FULL = {'Sushant Golf City': .5, 'Gomti Nagar Extension': .5, 'Jankipuram Extension': .66, 'Vrindavan Colony': .74, 'Basant Kunj': .6,
         'IIM Lucknow (Prabandh Nagar)': .6, 'Cantonment (Sadar)': .3, 'Dilkusha': .3, 'Amausi': .4, 'Malhaur': .4, 'Matiyari': .55, 'Dubagga': .5, 'Telibagh': .6}
 TOWERS = {'Sushant Golf City': .035, 'Gomti Nagar Extension': .06, 'Gomti Nagar': .008, 'Vrindavan Colony': .008, 'Jankipuram Extension': .004}
+# plots kept open although OSM calls them commercial land: conference centre and its grounds in Vibhuti Khand
+OPEN = [[(7668, -1716), (8080, -1694), (8095, -1966), (7702, -1924)]]
+MODERN = [(236, 238, 240), (205, 210, 214), (120, 128, 138), (178, 96, 72), (214, 190, 160), (92, 116, 140), (232, 222, 206), (70, 78, 88)]
 PALE = [(238, 226, 200), (244, 236, 222), (232, 214, 186), (226, 232, 226), (240, 214, 196), (222, 230, 238), (246, 232, 190), (232, 222, 232), (214, 226, 210), (242, 242, 238)]
 CELL = 25.0
 BUSY = {'landuse:residential', 'landuse:commercial', 'landuse:retail', 'landuse:industrial', 'landuse:institutional'}
 NOGO = {'leisure:park', 'leisure:garden', 'leisure:golf_course', 'leisure:stadium', 'leisure:pitch', 'leisure:sports_centre',
         'leisure:nature_reserve', 'leisure:playground', 'landuse:farmland', 'landuse:meadow', 'landuse:forest', 'landuse:grass',
         'landuse:cemetery', 'landuse:orchard', 'landuse:railway', 'landuse:military', 'landuse:recreation_ground',
-        'landuse:village_green', 'natural:wood', 'natural:wetland', 'natural:scrub', 'natural:grassland', 'amenity:parking'}
+        'landuse:village_green', 'amenity:hospital', 'amenity:college', 'amenity:university', 'amenity:conference_centre', 'natural:wood', 'natural:wetland', 'natural:scrub', 'natural:grassland', 'amenity:parking'}
 
 
 def core_rows():
@@ -89,8 +93,10 @@ def main():
     road_polys = [l.buffer(w / 2 + (WALK if c <= 1 else 0) + 0.4, quad_segs=4) for l, w, c in pieces + [q[:3] for q in lanes]]   # round ends keep junction corners clear
     road_tree = STRtree(road_polys)
 
+    apoly = [(a['n'], unary_union([Polygon(list(zip(q[0::2], q[1::2]))).buffer(0) for part in a['parts'] for q in part[:1]])) for a in areas['areas'] if a['lv'] == 1]
+    atree = STRtree([g for _, g in apoly])
     # places nothing may be built
-    nogo = [Polygon(l['p']).buffer(0) for l in land if l['k'] in NOGO and len(l['p']) >= 4]
+    nogo = [Polygon(p) for p in OPEN] + [Polygon(l['p']).buffer(0) for l in land if l['k'] in NOGO and len(l['p']) >= 4]
     for part in water['river']:
         nogo.append(Polygon(list(zip(part[0][0::2], part[0][1::2]))).buffer(3))
     for l in water['lakes']:
@@ -193,6 +199,7 @@ def main():
         dens = 1.0 if busy_here or dc < 1300 else (.75 if dc < 2500 else (.35 if dc < 4000 else .12))
         if c >= 3:
             dens *= .9
+        hit = atree.query(mid, 'intersects'); modern = len(hit) and apoly[hit[0]][0] in PLANNED      # main roads of planned colonies: showrooms and offices, houses with yards in between
         setback = w / 2 + (WALK if c <= 1 else 0) + 0.8
         for side in (-1, 1):
             d = rnd.uniform(2, 8)
@@ -203,6 +210,12 @@ def main():
                 st, gf, cr, cg, cb, lv = look(c, busy_here)
                 bw = min(14.0, max(5.5, rnd.gauss(9.2, 2.2)))
                 bd = min(15.0, max(7.0, rnd.gauss(10.5, 2.0)))
+                fr = 1
+                if modern:
+                    if rnd.random() < (.9 if c <= 1 else .62):
+                        fr, bw, bd = 3, min(17.0, max(8.0, rnd.gauss(11.5, 2.4))), min(15.0, max(9.0, rnd.gauss(12, 1.6))); lv, gf = rnd.choice((1, 2, 2, 3, 3, 4)), rnd.choice((10, 11, 12)); cr, cg, cb = rnd.choice(MODERN)
+                    else:
+                        fr, bw, bd, lv, st, gf = 2, max(9.0, bw), 13.5, rnd.choice((1, 1, 2)), 8, 15; cr, cg, cb = rnd.choice(PALE)
                 a = line.interpolate(d + bw / 2)
                 b2 = line.interpolate(min(line.length, d + bw / 2 + 1))
                 tx, tz = b2.x - a.x, b2.y - a.y
@@ -214,7 +227,7 @@ def main():
                 ca, sa = math.cos(ang), math.sin(ang)
                 fp = Polygon([(cx + ca * u - sa * v, cz + sa * u + ca * v) for u, v in ((-bw / 2, -bd / 2), (bw / 2, -bd / 2), (bw / 2, bd / 2), (-bw / 2, bd / 2))])
                 if free(fp):
-                    out.append((cx, cz, ang % (2 * math.pi), bw, bd, lv, st, gf, cr, cg, cb, rnd.randrange(65535), 1))
+                    out.append((cx, cz, ang % (2 * math.pi), bw, bd, lv, st, gf, cr, cg, cb, rnd.randrange(65535), fr))
                     keep(fp)
                     n_gen += 1
                     d += bw + (rnd.uniform(0, 1.5) if dens >= .75 else rnd.uniform(1, 8))
@@ -222,9 +235,7 @@ def main():
                     d += 4
 
     # 3. houses along the smaller streets
-    apoly = [(a['n'], unary_union([Polygon(list(zip(q[0::2], q[1::2]))).buffer(0) for part in a['parts'] for q in part[:1]])) for a in areas['areas'] if a['lv'] == 1]
     acent = [(a['n'], a['c']) for a in areas['areas'] if a['lv'] == 1]
-    atree = STRtree([g for _, g in apoly])
     mtree = STRtree([l for l, _, _ in pieces])
     n_lane = defaultdict(int)
     for line, w, c, look, na, nb in lanes:

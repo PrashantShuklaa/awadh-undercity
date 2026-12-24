@@ -281,10 +281,16 @@ def sub_shapes(subs, by_id):
                 if len(hit):
                     groups.setdefault(lab[hit[0]], []).append(cell)
             cells = {k: unary_union(v) for k, v in groups.items()}
+        drawn = unary_union([sb['ring'] for sb in mine if sb.get('ring')] or [Point(0, 0).buffer(0)])
         for k, sb in enumerate(mine):
-            if k not in cells:
+            if sb.get('ring'):          # drawn by hand: all of it, except the outlines OSM knows inside
+                g = sb['ring'].intersection(parent).difference(unary_union([o['g'] for o in subs if o is not sb and o['src'] == 'osm']))
+            elif k not in cells:
                 continue
-            g = cells[k].buffer(0).intersection(sb['g'].buffer(SUB_PAD)).intersection(parent)
+            else:
+                g = cells[k].buffer(0).intersection(sb['g'].buffer(SUB_PAD)).intersection(parent)
+                if g.intersects(drawn):
+                    g = g.difference(drawn.difference(sb['g']))
             parts = geom_out(g)
             if not parts:
                 continue
@@ -432,8 +438,11 @@ def main():
     # 3b. sub-areas (#9): gather them, then let an area claim the ones its spec names (an
     # approximate line that put Gomti Nagar's khands in Chinhat is moved to take them in)
     taken = {s.get('osm', '').lower() for s in spec} | {a['n'].lower() for a in A}
-    subs = sub_cores(places, taken, frame) + [dict(n=x['n'], hi=x.get('hi', ''), src='point', g=Point(x['at']).buffer(SUB_POINT - SUB_PAD))
-                                             for x in json.load(open(os.path.join(HERE, 'areas_list.json'))).get('subs', [])]
+    mine = json.load(open(os.path.join(HERE, 'areas_list.json'))).get('subs', [])      # at = only a point, ring = an outline drawn by hand
+    shape = lambda x: Polygon(list(zip(x['ring'][0::2], x['ring'][1::2])))
+    subs = [s for s in sub_cores(places, taken, frame) if s['n'] not in {x['n'] for x in mine if 'ring' in x}] + \
+           [dict(n=x['n'], hi=x.get('hi', ''), src='approx' if 'ring' in x else 'point',
+                 g=shape(x).buffer(-SUB_PAD) if 'ring' in x else Point(x['at']).buffer(SUB_POINT - SUB_PAD), ring=shape(x) if 'ring' in x else None) for x in mine]
     by_id = {a['id']: a for a in A}
     claims = [(re.compile(s['claims']), s['id']) for s in spec if s.get('claims')]
     theirs = lambda pid: unary_union([Point(e['x'], e['z']).buffer(250) for e in ev['train'] if e['a'] != pid] or [Point(0, 0).buffer(0)])
