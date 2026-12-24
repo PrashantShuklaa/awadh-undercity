@@ -13,17 +13,21 @@ export class Room{
   host(){const L=this.info().map(a=>a.id);return L.length?Math.min(...L):0}
   cast(o,skip){const s=JSON.stringify(o);for(const w of this.ctx.getWebSockets())if(w!==skip)try{w.send(s)}catch(e){}}
   async fetch(req){
-    const u=new URL(req.url),pair=new WebSocketPair(),[c,s]=Object.values(pair),now=this.info();
-    this.ctx.acceptWebSocket(s);
+    const u=new URL(req.url),pair=new WebSocketPair(),[c,s]=Object.values(pair),uid=String(u.searchParams.get('u')||'').replace(/[^\w-]/g,'').slice(0,24);
+    /* the same phone again: its old connection is dead, it keeps its number */
+    const old=uid&&this.ctx.getWebSockets().find(w=>w.deserializeAttachment()?.u===uid),mine=old&&old.deserializeAttachment();
+    if(mine){old.serializeAttachment(null);try{old.close(4003,'again')}catch(e){}this.cast({t:'bye',i:mine.id,host:this.host()||mine.id})}
+    const now=this.info();this.ctx.acceptWebSocket(s);
     if(now.length>=MAX){s.serializeAttachment(null);s.send(JSON.stringify({t:'full'}));s.close(4001,'full');return new Response(null,{status:101,webSocket:c})}
-    const used=new Set(now.map(a=>a.id));let id=1;while(used.has(id))id++;
+    /* a number is never given twice, so the lowest one is always the longest here: the host */
+    const nx=now.length||mine?Math.max(+(await this.ctx.storage.get('nx'))||1,...now.map(a=>a.id+1)):1,id=mine?mine.id:nx;if(!mine)await this.ctx.storage.put('nx',nx+1);
     const av=look(u.searchParams.get('av'));
-    const me={id,n:clean(u.searchParams.get('n'))||('Rider '+id),k:KEYS.includes(u.searchParams.get('k'))?u.searchParams.get('k'):'hero',av};
-    s.serializeAttachment(me);
+    const me={id,n:clean(u.searchParams.get('n'))||('Rider '+id),k:KEYS.includes(u.searchParams.get('k'))?u.searchParams.get('k'):'hero',av},pub=a=>({id:a.id,n:a.n,k:a.k,av:a.av});
+    s.serializeAttachment({...me,u:uid});const host=this.host();
     const st=(await this.ctx.storage.get('go'))||null;
-    s.send(JSON.stringify({t:'hi',id,host:Math.min(id,...now.map(a=>a.id)),peers:now,go:now.length?st:null}));
+    s.send(JSON.stringify({t:'hi',id,host,peers:now.map(pub),go:now.length?st:null}));
     if(!now.length)await this.ctx.storage.delete('go');
-    this.cast({t:'join',p:me},s);
+    this.cast({t:'join',p:me,host},s);
     return new Response(null,{status:101,webSocket:c})}
   async webSocketMessage(ws,msg){
     if(typeof msg!=='string'||msg.length>6000)return;const a=ws.deserializeAttachment();if(!a)return;
