@@ -15,6 +15,7 @@ const b64 = s => { const b = Buffer.from(s, 'base64'); return new Uint8Array(b.b
 // Lighter versions for far away: only another triangle list over the same points (a few kB).
 // Points of one texture layer and facing that share a cell become one, then flat areas are thinned.
 const LODS = [.6, 1.6];   // cell in metres: mid distance, far
+const RAILS = new Set(['vkpark', 'vkwall']);   // thin railings: at middle distance the bars must stay bars, not melt into a slab
 // Colours are kept apart as well, or a black sign board would melt into its gold frame; lit letters (alpha above .87) get cells
 // small enough to stay readable.
 // Raised letters that don't glow count as well: small flat pieces of plain colour with more corners than a box.
@@ -73,7 +74,7 @@ for (const f of fs.readdirSync(DATA).filter(f => /^lm_.*\.json$/.test(f) && (!ON
   const encI = MeshoptEncoder.encodeIndexBuffer(new Uint8Array(I.buffer), I.length, 4);
   const at = (k, C, w, st) => { const src = b64(e[k]), t = new C(src.buffer.slice(src.byteOffset, src.byteOffset + src.length)), o = new C(m * w); for (let v = 0; v < n; v++) if (remap[v] !== 0xffffffff) for (let j = 0; j < w; j++) o[remap[v] * w + j] = t[v * w + j]; return o };
   const P = Float32Array.from(at('p', Int16Array, 3), v => v / (e.q || 50)), N = at('N', Int8Array, 3), L = at('l', Uint8Array, 1), Co = at('c', Uint8Array, 4), lod = [], encL = [];
-  if (I.length > 3000 * 3) for (const c of LODS) { const l = (e.uq || 64) > 9999 && I.length > 150000 && c < 1 ? photo(P, at('u', Int16Array, 2), N, I, e.uq) : lighter(P, N, L, I, c, Co), x = MeshoptEncoder.encodeIndexBuffer(new Uint8Array(l.buffer, l.byteOffset, l.byteLength), l.length, 4); lod.push([l.length, x.length]); encL.push(Buffer.from(x)) }
+  if (I.length > 3000 * 3) for (const c of LODS) { const l = (e.uq || 64) > 9999 && I.length > 150000 && c < 1 ? photo(P, at('u', Int16Array, 2), N, I, e.uq) : lighter(P, N, L, I, c < 1 && RAILS.has(f.slice(3, -5)) ? .04 : c, Co), x = MeshoptEncoder.encodeIndexBuffer(new Uint8Array(l.buffer, l.byteOffset, l.byteLength), l.length, 4); lod.push([l.length, x.length]); encL.push(Buffer.from(x)) }
   const head = Buffer.from(JSON.stringify({ n: m, ni: I.length, il: encI.length, lod, s, sol: e.sol, lg: e.lg, mat: e.mat, q: e.q || 50, uq: e.uq || 64, x: e.x, z: e.z, h: e.h }));
   const pre = Buffer.alloc(8); pre.write('LMB1', 0, 'latin1'); pre.writeUInt32LE(head.length, 4);
   const gz = zlib.gzipSync(Buffer.concat([pre, head, ...parts.map(p => Buffer.from(p)), Buffer.from(encI), ...encL]), { level: 9 });
