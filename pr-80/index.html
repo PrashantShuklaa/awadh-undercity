@@ -83,30 +83,13 @@ button.go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 </head>
 <body><div id="ld" role="status" aria-label="Lucknow load ho raha hai">
 <style>
-/* loading screen: the game's own models in layers (danav, Rumi Darwaza, the yodhas). A slow camera moves each layer by its depth. Only transform and opacity move, so it stays smooth while the city is being built */
-#ld{--gd:#ffc21a;--w:max(100vw,200vh);position:fixed;inset:0;z-index:90;color:#fff;background:#120a18;overflow:hidden;transition:opacity .8s ease-in .1s;font-family:Outfit,system-ui,sans-serif}
+/* loading screen: a ten second film from the game's own engine (Doom Raja behind Rumi Darwaza). The picture is there at once, the film takes over when it has come; the phone's video chip plays it, so it stays smooth while the city is being built */
+#ld{--gd:#ffc21a;position:fixed;inset:0;z-index:90;color:#fff;background:linear-gradient(#0a0818,#2f1740 55%,#6b2a48);overflow:hidden;transition:opacity .8s ease-in .1s;font-family:Outfit,system-ui,sans-serif}
 #ld.off{opacity:0;pointer-events:none}
-.ldk{position:absolute;left:50%;bottom:min(0px,calc(100vh - var(--w)/2));/* a very wide phone loses ground, never the crown */width:var(--w);height:calc(var(--w)/2);margin-left:calc(var(--w)/-2);transform-origin:54% 66%;transition:transform .9s ease-in}
-#ld.off .ldk{transform:scale(2.3)}
-.ldk div,.ldk i{position:absolute}.lrj .up{inset:0}.ldk img{display:block;width:100%;height:auto;opacity:0;transition:opacity .5s}.ldk img.in{opacity:1}
-/* sky, moon, clouds, a far flash */
-.lsk{inset:-60vh -4% 0;background:radial-gradient(1.5px 1.5px at 12% 38%,#fff,transparent),radial-gradient(1.5px 1.5px at 24% 52%,#ffe,transparent),radial-gradient(1px 1px at 33% 40%,#fff,transparent),radial-gradient(1.5px 1.5px at 71% 44%,#fff,transparent),radial-gradient(1px 1px at 82% 36%,#fff,transparent),radial-gradient(1.5px 1.5px at 91% 50%,#ffe,transparent),linear-gradient(#0a0818 0,#140f2c 36%,#2f1740 56%,#6b2a48 70%,#b5523c 82%,#e98b44 94%)}
-.lmn{left:54%;top:-6%;width:27%;height:54%;margin-left:-13.5%;border-radius:50%;background:radial-gradient(circle,#ffe7b0 0,#ffb259 38%,rgba(240,110,50,.75) 58%,rgba(240,90,40,.22) 64%,transparent 70%);animation:lpu 5s ease-in-out infinite alternate}
-.lcl{left:-30%;top:6%;width:160%;height:52%;background:radial-gradient(18% 16% at 16% 40%,rgba(24,12,34,.9),transparent),radial-gradient(24% 13% at 34% 66%,rgba(40,16,44,.8),transparent),radial-gradient(20% 12% at 58% 74%,rgba(50,18,44,.7),transparent),radial-gradient(22% 16% at 80% 36%,rgba(24,12,34,.9),transparent),radial-gradient(16% 10% at 66% 14%,rgba(24,12,34,.7),transparent);animation:lcl 26s linear infinite alternate}
-.lfl{inset:-60vh 0 30%;background:radial-gradient(40% 50% at 82% 60%,rgba(205,190,255,.85),transparent 70%);opacity:0;animation:lfl 8s linear infinite}
-/* depth: --d is how far a layer slides, --z how much it grows */
-.ldp{animation:lsw 9s ease-in-out infinite alternate}.ldp>div{inset:0;transform-origin:50% 60%;animation:lzm 16s cubic-bezier(.2,.6,.3,1) both}
-.lrj{--d:.5;--z:1.1;left:29%;top:5%;width:50%;height:50%}.lrj .up{animation:lri 2.6s cubic-bezier(.2,.8,.3,1) both}
-.leye{left:38%;top:9%;width:24%;height:42%;background:radial-gradient(22% 14% at 34% 28%,rgba(255,214,120,.95),transparent),radial-gradient(22% 14% at 65% 28%,rgba(255,214,120,.95),transparent),radial-gradient(28% 18% at 50% 70%,rgba(255,170,70,.9),transparent),radial-gradient(60% 60% at 50% 45%,rgba(255,120,30,.55),transparent);mix-blend-mode:screen;animation:lpu 1.7s ease-in-out infinite alternate}
-.lgt{--d:-.4;--z:1.08;left:-5%;top:21%;width:112%;height:112%}
-.lgl{left:42%;top:26%;width:18%;height:44%;background:radial-gradient(closest-side,rgba(255,176,60,.5),transparent);animation:lpu 3.3s ease-in-out infinite alternate}
-.lfg{left:-20%;bottom:4%;width:140%;height:26%;background:radial-gradient(30% 50% at 20% 60%,rgba(255,150,90,.20),transparent),radial-gradient(34% 44% at 55% 70%,rgba(190,120,170,.22),transparent),radial-gradient(28% 50% at 85% 60%,rgba(255,150,90,.18),transparent);animation:lcl 15s ease-in-out infinite alternate-reverse}
-.lyo{--d:-1.3;--z:1.12;left:24%;bottom:-9%;width:60%;height:56%}
-.lem i{width:4px;height:4px;border-radius:50%;background:#ffb84a;box-shadow:0 0 8px 2px rgba(255,130,30,.8);opacity:0;animation:lem 5s linear infinite}
-.lem i:nth-child(1){left:30%;top:80%}.lem i:nth-child(2){left:38%;top:86%;animation-delay:.7s;animation-duration:6s}.lem i:nth-child(3){left:46%;top:78%;animation-delay:1.9s}.lem i:nth-child(4){left:53%;top:84%;animation-delay:3.1s;animation-duration:4.2s}.lem i:nth-child(5){left:61%;top:80%;animation-delay:.3s;animation-duration:5.6s}.lem i:nth-child(6){left:68%;top:86%;animation-delay:2.4s}.lem i:nth-child(7){left:75%;top:78%;animation-delay:1.2s;animation-duration:6.4s}.lem i:nth-child(8){left:57%;top:70%;animation-delay:4s}.lem i:nth-child(9){left:42%;top:72%;animation-delay:2.9s;animation-duration:4.6s}.lem i:nth-child(10){left:82%;top:84%;animation-delay:3.6s}
-@keyframes lsw{from{transform:translateX(calc(var(--d)*-1%))}to{transform:translateX(calc(var(--d)*1%))}}@keyframes lzm{from{transform:scale(1)}to{transform:scale(var(--z))}}@keyframes lri{from{transform:translateY(34%)}to{transform:none}}@keyframes lpu{from{opacity:.62}to{opacity:1}}@keyframes lcl{from{transform:translateX(-6%)}to{transform:translateX(6%)}}@keyframes lfl{0%,61%,72%,100%{opacity:0}63%{opacity:.7}65%{opacity:.25}67%{opacity:.6}}@keyframes lem{0%{opacity:0;transform:none}12%{opacity:1}100%{opacity:0;transform:translate(26px,-46vh) scale(.4)}}
+.ldk{position:absolute;inset:0;transform-origin:53% 66%;transition:transform .9s ease-in}#ld.off .ldk{transform:scale(2.2)}
+.ldk img,.ldk video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:53% 25%;opacity:0;transition:opacity .6s}.ldk .in{opacity:1}.ldk img{animation:lzm 14s ease-in-out infinite alternate}@keyframes lzm{to{transform:scale(1.06)}}
 /* words: the same title as the start page, at the same spot */
-.ldv{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,6,18,.72) 0,transparent 42%),linear-gradient(0deg,rgba(10,5,14,.96) 0,rgba(10,5,14,.55) 17%,transparent 36%)}
+.ldv{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,6,18,.72) 0,transparent 42%),linear-gradient(0deg,rgba(10,5,14,.92) 0,rgba(10,5,14,.42) 15%,transparent 27%)}
 .ldt0{position:absolute;left:max(16px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));text-align:left;max-width:min(46vw,620px)}
 .ldn0{font:900 clamp(26px,min(5.6vw,9.5vh),76px)/.95 Cinzel,Georgia,serif;letter-spacing:.04em;text-transform:uppercase;color:#dfe5ec;background:linear-gradient(180deg,#fff 0,#dfe5ec 38%,#8d97a3 52%,#e3e8ee 70%,#a9b2bd 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 rgba(0,0,0,.55))}.ldn0 span{display:block;font-size:.34em;font-weight:700;letter-spacing:.6em;margin-bottom:.2em;background:linear-gradient(180deg,#ffe9a6,#ffc21a 55%,#b8800a);-webkit-background-clip:text;background-clip:text}
 #ld h2{margin:.55em 0 0;font:800 clamp(17px,min(2.9vw,5.6vh),32px)/1.25 "Baloo 2",system-ui,sans-serif;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.7)}#ld h2 b{color:var(--gd);font-weight:800}
@@ -121,25 +104,22 @@ button.go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 #ldn{font:800 clamp(20px,3vw,32px)/1 Outfit,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--gd);min-width:2.7em;text-align:right;text-shadow:0 2px 6px #000}
 #ldt{grid-column:1/-1;min-height:1.4em;font:500 clamp(13px,min(1.9vw,3.9vh),18px)/1.35 Outfit,system-ui,sans-serif;color:rgba(255,255,255,.9);text-shadow:0 1px 3px #000}
 #ld button{pointer-events:auto;min-height:46px;padding:0 22px;border:0;border-radius:13px;background:linear-gradient(180deg,#ffd75e,#ffb414);color:#1c1418;font:700 17px Outfit,system-ui,sans-serif}
-@media(orientation:portrait){#ld{--w:max(100vw,132vh)}.ldk{bottom:7vh}.ldt0{max-width:88vw}.ldn0{font-size:clamp(34px,11vw,64px)}#ld h2{font-size:clamp(20px,6vw,34px)}.ldv{background:linear-gradient(180deg,rgba(12,6,18,.8) 0,transparent 34%),linear-gradient(0deg,rgba(10,5,14,.98) 6%,rgba(10,5,14,.6) 17%,transparent 34%)}}
-@media(prefers-reduced-motion:reduce){#ld *,#ld *:before,#ld *:after{animation:none!important}.lfl,.lem{display:none}#ld.off .ldk{transform:none}}
+@media(orientation:portrait){.ldt0{max-width:88vw}.ldn0{font-size:clamp(34px,11vw,64px)}#ld h2{font-size:clamp(20px,6vw,34px)}.ldv{background:linear-gradient(180deg,rgba(12,6,18,.8) 0,transparent 34%),linear-gradient(0deg,rgba(10,5,14,.98) 6%,rgba(10,5,14,.6) 17%,transparent 34%)}}
+@media(prefers-reduced-motion:reduce){#ld *,#ld *:before,#ld *:after{animation:none!important}#ld.off .ldk{transform:none}}
 </style>
-<div class="ldk" aria-hidden="true"><div class="lsk"></div><div class="lmn"></div><div class="lcl"></div><div class="lfl"></div>
-<div class="ldp lrj"><div><div class="up"><img src="data/ld_raja.webp" width="900" height="451" alt="" fetchpriority="high" onload="this.className='in'"><div class="leye"></div></div></div></div>
-<div class="ldp lgt"><div><img src="data/ld_gate.webp" width="1500" height="750" alt="" fetchpriority="high" onload="this.className='in'"><div class="lgl"></div></div></div>
-<div class="lfg"></div><div class="ldp lyo"><div><img src="data/ld_yodha.webp" width="1200" height="560" alt="" fetchpriority="high" onload="this.className='in'"></div></div>
-<div class="lem"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="ldk" id="ldk" aria-hidden="true"><img src="data/ld_poster.webp" width="1280" height="640" alt="" fetchpriority="high" onload="this.className='in'"></div>
 <div class="ldv"></div>
 <div class="ldt0"><div class="ldn0" aria-hidden="true"><span>Awadh</span>Undercity</div><h2 lang="hi" id="ldh">मुस्कुराइए, <b>आप लखनऊ में हैं</b></h2><p lang="hi" id="lds">लखनऊ आपका स्वागत करता है</p></div>
 <div class="ldf"><div id="ldb" role="progressbar" aria-label="Kitna load hua" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i><u></u></div><p id="ldn">0%</p><p id="ldt" aria-live="off"></p></div>
 </div>
 <script>
 {const g=i=>document.getElementById(i),ph=matchMedia('(pointer:coarse)').matches,L=['Rumi Darwaza 1784 mein bana tha, 18 metre ooncha.','Bara Imambara ke bade hall ki chhat bina khambon ke khadi hai.','Husainabad ka Ghanta Ghar 67 metre ooncha hai.','Lucknow Metro ab game mein bhi chalti hai. Upar dekho!','Residency ki deewaron par 1857 ki ladaai ke nishaan aaj bhi hain.','Naqsha kholo, jahan jaana ho wahan ka raasta mil jaayega.','Danav ki gardan par vaar karo, wahi kamzor jagah hai.','Combo tootne mat do, inaam badhta jaata hai.','La Martiniere, Dilkusha, Charbagh… poora Lucknow asli naqshe par bana hai.',ph?'Phone ko aada pakdo, shehar poora dikhega.':'Q se hathiyar, E se laat. Space dabao aur drift karo.'];
+{const n=navigator.connection||{};if(!n.saveData&&!/2g|3g/.test(n.effectiveType||'')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const v=document.createElement('video');v.muted=v.defaultMuted=v.loop=v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.disableRemotePlayback=true;v.preload='auto';v.addEventListener('playing',()=>{v.className='in'},{once:true});v.src='data/ld_film.mp4';g('ldk').append(v);const q=v.play();if(q)q.catch(()=>v.remove())}}
 let i=Math.random()*L.length|0;const t=()=>{g('ldt').textContent=L[i++%L.length]};t();
 const T=window.LDC={t0:performance.now(),iv:setInterval(t,3600),slow:setTimeout(()=>{if(T.done)return;if(!window.THREE&&document.readyState==='complete')return T.fail();g('lds').textContent='नेट थोड़ा धीमा है, ज़रा रुकिए'},22000),
 set(q){g('ldb').firstElementChild.style.width=Math.max(3,q)+'%';g('ldb').setAttribute('aria-valuenow',q);g('ldn').textContent=q+'%'},
 fail(){clearInterval(T.iv);T.done=1;g('lds').textContent='लोड नहीं हुआ';g('ldt').innerHTML='<button type="button" onclick="location.reload()">Phir se koshish karo</button>'},
-off(){if(T.done)return;T.done=1;T.ms=Math.round(performance.now()-T.t0);clearInterval(T.iv);clearTimeout(T.slow);T.set(100);const e=g('ld');e.classList.add('off');setTimeout(()=>e.remove(),950)}};
+off(){if(T.done)return;T.done=1;T.ms=Math.round(performance.now()-T.t0);clearInterval(T.iv);clearTimeout(T.slow);T.set(100);const e=g('ld');e.classList.add('off');setTimeout(()=>{const v=e.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}e.remove()},950)}};
 try{if(localStorage.getItem('lr-been')){g('ldh').innerHTML='वापस स्वागत है! <b>लखनऊ तैयार हो रहा है</b>'}localStorage.setItem('lr-been','1')}catch{}}
 </script>
 <div id="rot" role="alert"><div class="rc"><svg class="rph" viewBox="0 0 64 64" aria-hidden="true"><rect class="ph" x="22" y="10" width="20" height="36" rx="4"/><circle cx="32" cy="41" r="1.6"/><path class="ar" d="M50 40a20 20 0 0 1-14 14m0 0 5 1m-5-1 2-5"/></svg><b>Rotate your phone</b><span>Landscape mein khelo</span><button id="rotgo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>Full screen<small>Recommended</small></button></div></div>
