@@ -35,7 +35,9 @@ A player needs `pos, y, r, alive, touched(point, r), damage(n, dir, strike, from
 - When Santa has no strength left the Krampus carry him up: kill the ones that hold him, or the stage is lost.
 - `data/tops.json` (`src/map/tops.py`): heights of the street sections, so nobody flies through the houses of Hazratganj. Run it again after changing a `lm_hz*`, `lm_vm*` ... model.
 
-## Geerate, the last round
-- `Game/geerate.js`: the boss of round 6. No recorded moves: body on springs, eight hands with goals of their own, cloth, hair, bells and smoke tail lag behind. States: hover, claws, vanish/gone, grab/hold, rise/fall/stuck, blast, mines, aim/rush, rage, down, dead. His entrance is the small film at the end of the file.
-- `Characters/Geerate/*.glb` come from `src/assets/christmas/geerate.py`, his voice from `sound.py`.
+## The Winter Colossus, the last round
+- `Game/colossus.js`: the boss of round 6. Santa's clips and own ones on the same rig; cloak, rags, beard and bells hang behind. States: stalk, punch, pound, slam, stomp (ice), grab/hold/smash, paw/charge, leap/crater, mist, up/hover/glide/high/dive, swat, rage, dazed, down, dead. His entrance is the small film at the end of the file.
+- `Characters/Colossus/*.glb` come from `src/assets/christmas/colossus.py` (options in its header), his voice from `sound.py`.
+- Merry Santa: `merry()` in `Game/xmas.js`, `X.joy` 1 = merry, 0 = dark. The opening film turns it off when the Krampus attack; it comes back when you win.
+- Geerate, the smoke demon with eight arms, was the last boss before: commit 8407bd2.
 - `Church/stand.js`: the bike stand outside the gate, piece by piece.
