@@ -28,3 +28,9 @@ A player needs `pos, y, r, alive, touched(point, r), damage(n, dir, strike, from
 
 ## Khooni Christmas (stage in the game)
 `Game/xmas.js` is loaded by `src/game.js` (`xmLoad()`) only when the mode `xmas` is chosen. The fight is the one of Raat-e-Qayamat: every Krampus is a giant `g` of `TN.L` with `g.kx`, so the hero's strings, blades and camera are untouched. `Game/clips.js` holds the extra moves; `*_lod.glb` are the light models used here.
+
+### The story at the cathedral
+- `Church/church.js`: yard, lamps, crowd, parked bikes, walls; `Church/places.js` and `data/lm_xyard`, `data/xhall.json` come from `src/landmarks/churchyard.py`; the cathedral itself from `src/landmarks/cathedral.py`.
+- `Game/film.js`: the opening film (50 s, Skip button). `Audio/`: made by `src/assets/christmas/sound.py`.
+- When Santa has no strength left the Krampus carry him up: kill the ones that hold him, or the stage is lost.
+- `data/tops.json` (`src/map/tops.py`): heights of the street sections, so nobody flies through the houses of Hazratganj. Run it again after changing a `lm_hz*`, `lm_vm*` ... model.
