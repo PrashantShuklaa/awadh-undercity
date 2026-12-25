@@ -3667,7 +3667,7 @@ const xmLoad=()=>XMP||(XMP=import(new URL('christmas/Game/xmas.js',document.base
 const xmT=t=>TN.xm?t.replace(/Danav/g,'Krampus').replace(/danav/g,'Krampus'):t,tnWN=()=>TN.xm?XM.rounds:WAVES.length;
 
 /* ================= menu: choose a mode and its own stage comes alive behind the cards ================= */
-const MNM={play:{n:'Delivery',t:'Garam order. Tang galiyan. Ghadi chalu.',go:'Start Delivery'},race:{n:'Race',t:'Shart lagao. Gali jeeto.',go:'Start Race'},dev:{n:'Raat-e-Qayamat',t:'Aaj raat Lucknow tumhare bharose hai.',go:'Start Battle'},tour:{n:'Lucknow darshan',t:'Nawabon ka shehar, aaram se.',go:'Start Tour'},xmas:{n:'Khooni Christmas',t:'Aasmaan se barf ke saath kuch aur bhi gir raha hai.',go:'Start Christmas'}};
+const MNM={play:{n:'Delivery',t:'Garam order. Tang galiyan. Ghadi chalu.',go:'Start Delivery'},race:{n:'Race',t:'Shart lagao. Gali jeeto.',go:'Start Race'},dev:{n:'Raat-e-Qayamat',t:'Aaj raat Lucknow tumhare bharose hai.',go:'Start Battle'},tour:{n:'Lucknow darshan',t:'Nawabon ka shehar, aaram se.',go:'Start Tour'},xmas:{n:'Attack on Christmas',t:'Aasmaan se barf ke saath kuch aur bhi gir raha hai.',go:'Start Christmas'}};
 const mdK=k=>k==='xmas'?'dev':k;
 const MN={k:MNM[store.get('lr-mode')]?store.get('lr-mode'):'dev',s:'',id:0,t:0,g:null,ok:0};
 function mnClear(){if(RC.st==='menu')raceOff();if(MN.s==='dev'&&G.mode==='menu')tnOff();MN.s='';MN.g=null}

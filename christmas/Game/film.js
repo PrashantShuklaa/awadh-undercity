@@ -16,7 +16,7 @@ export function makeFilm(c) {
   const eye = (x, y, z, tx, ty, tz, fov, k = 1) => { const t = Fm.t, h = calm ? 0 : .02 * k; const a = W3(x, y, z), b = W3(tx, ty, tz); pos.copy(a); look.copy(b); pos.x += h * Math.sin(t * 1.3) + h * .6 * Math.sin(t * 2.9 + 1); pos.y += h * Math.sin(t * 1.7 + 2); cam.position.copy(pos); cam.lookAt(look); const G = A.G; if (!calm && G.shake > 0) { const s = G.shake * G.shake * .16; cam.position.x += Math.sin(t * 71) * s; cam.position.y += Math.sin(t * 83) * s; cam.rotateZ(Math.sin(t * 47) * s * .05); } cam.fov = TN.fv = cam.aspect < .8 ? fov * 1.35 : fov; cam.updateProjectionMatrix(); };
   const put = (x, y, z, h) => { const w = C.W(x, z); X.x = w[0]; X.z = w[1]; X.y = y; X.h = A.wrap(C.FH + h); };
   /* the Krampus that come down into the yard: where, in church metres */
-  const LAND = [[-11, 47], [9, 44], [26, 48], [-27, 52], [1, 57]];
+  const LAND = [[-11, 47], [14.5, 60], [25, 45], [-27, 52], [1, 57]];
   function pack(n) { K = []; for (let i = 0; i < n; i++) { const w = C.W(LAND[i][0], LAND[i][1]), g = born([5.4, 5.8, 5.0, 4.8, 5.2][i], w[0], w[1], {}); g.y = 150 + i * 30; g.h = A.wrap(C.FH + Math.PI + rr(-.5, .5)); g.kx.to('film'); g.kx.play('air'); g.kx.fade(0); mark(w[0], 0, w[1], 8, 1.7 + i * .45); K.push({ g, i, v: 84 }); } }
   const drop = () => { for (const k of K) { k.g.off = 1; k.g.kx.host = null; k.g.m.visible = false; } K = []; };
   const SH = [
@@ -54,7 +54,7 @@ export function makeFilm(c) {
     C.LU.on.value = t > 26.2 && t < 28 ? (rnd() < .35 ? rr(.35, .8) : 1) : 1;
     if (t > 26.2 && once('wind')) { pack(coarse ? 4 : 5); track(1); A.tnSnd('warn', 1); A.qySnd && A.qySnd('qroar1', P.x, 60, P.z, .8, 1.35); say('Aasmaan se… Krampus aa gaye!', 3.2); C.look = null; }
     for (const k of K) { const g = k.g; if (k.fl) { k.vy -= 24 * dt; g.x += k.vx * dt; g.y += k.vy * dt; g.z += k.vz * dt; g.h += 7 * dt; if (g.y < 0 && k.vy < 0) g.m.visible = false; continue; }
-      if (!k.dn) { if (t < 26.7 + k.i * .5) continue; g.y -= k.v * dt; g.kx.trail(dt); if (g.y <= 0) { g.y = 0; k.dn = t; g.kx.play('land', { restart: 1, blend: .04 }); snowBurst(g.x, 0, g.z, 6, 18); tnRing(V(g.x, .4, g.z), 22, .7, 0xbcd8ff, 0); quake(1); thump(.9); devSnd('boom', .9, .5, 900, 0); C.near(g.x, g.z, 11); if (once('scare')) { C.scare(); A.at3 && A.at3('aah', P.x, P.z, 1, { ref: 30 }); A.at3 && A.at3('aahf', P.x + 6, P.z, 1, { ref: 30 }); } } }
+      if (!k.dn) { if (t < 26.7 + k.i * .5) continue; g.y -= k.v * dt; g.kx.trail(dt); if (g.y <= 0) { g.y = 0; k.dn = t; g.kx.play('land', { restart: 1, blend: .04 }); snowBurst(g.x, 0, g.z, 6, 18); tnRing(V(g.x, .4, g.z), 22, .7, 0xbcd8ff, 0); quake(1); thump(.9); devSnd('boom', .9, .5, 900, 0); C.near(g.x, g.z, 13); if (once('scare')) { C.scare(); A.at3 && A.at3('aah', P.x, P.z, 1, { ref: 30 }); A.at3 && A.at3('aahf', P.x + 6, P.z, 1, { ref: 30 }); } } }
       else if (t - k.dn > .9 && !k.sn) { k.sn = 1; g.kx.play(k.i % 2 ? 'snarl' : 'roar', { restart: 1, blend: .2 }); g.kx.ev('snarl'); } else if (t - k.dn > 3.2 && !k.cr) { k.cr = 1; g.kx.play('headcreep'); } }
     if (t > 32.3 && once('hush')) { X.an.play('idle', { blend: .3 }); for (let k = 0; k < 4; k++) devSnd('thud', .8, .6, 300, k * .85); } if (t > 32.6) X.rage = Math.max(X.rage, ss(32.8, 34, t)); if (t > 32.9 && once('red')) { play('santa_baari', 1.05); say('<b style="color:#ff6a4a">Santa:</b> Bahut ho gaya! Ab meri baari hai!', 4.4); A.tnSnd('perf', 1); }
     if (t > 35.4 && once('roar')) X.an.play('roar', { restart: 1, blend: .25, rate: 1.1 });
