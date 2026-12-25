@@ -17,7 +17,7 @@ def say(t, speed=1.0, pitch=.72, grit=.0):
     if grit: x = np.tanh(x * (1 + 6 * grit)) * (1 + .35 * grit * np.sin(2 * np.pi * 31 * np.arange(len(x)) / SR))
     return x / np.abs(x).max()
 gap = lambda s: np.zeros(int(SR * s))
-save(hall(np.concatenate([say('होह, होह, होह!', .8, .80), gap(.3), say('हैप्पी क्रिसमस, लखनऊ!', .85, .82)]), 2.4, .2), 'santa_happy')
+save(hall(np.concatenate([say('हो, हो, हो, हो!', 1.05, .92), gap(.22), say('हैप्पी क्रिसमस!', 1.0, .95), gap(.2), say('मेरी क्रिसमस, लखनऊ!', 1.0, .95), gap(.15), say('हो, हो, हो!', 1.1, .93)]), 2.2, .16), 'santa_happy')
 save(hall(say('अरे, छोड़ो मुझे! छोड़ो!', .9, .84, .06), 2.0, .2), 'santa_chhodo'); save(hall(np.concatenate([say('बहुत हो गया!', .82, .80, .12), gap(.25), say('अब मेरी बारी है!', .82, .79, .15)]), 2.2, .2), 'santa_baari')
 # organ and choir
 N = {'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11}; hz = lambda s: 440 * 2 ** ((N[s[0]] + (1 if '#' in s else 0) + 12 * (int(s[-1]) + 1) - 69) / 12)
@@ -38,3 +38,12 @@ for a, b, e, d in ch:
 save(hall(o / np.abs(o).max() * .7 + c / np.abs(c).max() * .8, 3.4, .5), 'carol', .85, '80k')
 # one big church bell
 n = int(4.5 * SR); t = np.arange(n) / SR; x = sum(a * np.exp(-t * d) * np.sin(2 * np.pi * 220 * r * t) for r, a, d in ((.5, .6, .5), (1, 1, .8), (1.19, .7, 1.1), (1.5, .4, 1.5), (2, .8, 1.6), (2.51, .35, 2.6), (3.0, .25, 3.2), (4.1, .16, 5))); save(hall(x, 2.5, .3), 'bell', .8, '64k')
+# the Winter Colossus: the same voice twice, as low as it goes, a fifth above it, breath on top and an echo that comes before the words
+def demon(t, speed=.8, p=.56, breath=.5, wet=.5):
+    a = say(t, speed, p, .4); b = say(t, speed, p * 1.12, .2); n = max(len(a), len(b)); x = np.zeros(n); x[:len(a)] += a; x[:len(b)] += .45 * b
+    e = np.convolve(np.abs(x), np.ones(900) / 900, 'same'); x += breath * bp(rng.standard_normal(n), 900, 4200) * e * 1.6; x += .9 * bp(x, 40, 160); y = hall(x, 2.8, wet, 90, 3400)
+    r = hall(x[::-1], 1.4, 1.0, 200, 3000)[::-1]; m = len(r) - n; o = np.zeros(m + len(y)); o[:len(r)] += r * np.linspace(.0, .5, len(r)) * .5; o[m:] += y; return o[int(m * .35):]
+def roar(d=3.2, f=52):
+    n = int(SR * d); t = np.arange(n) / SR; e = np.minimum(t / .18, 1) * np.clip((d - t) / 1.1, 0, 1) ** 1.3; fm = f * (1 + .5 * np.exp(-((t - .5) / .5) ** 2) - .12 * t / d) * (1 + .03 * np.sin(2 * np.pi * 7 * t)); ph = 2 * np.pi * np.cumsum(fm) / SR
+    x = sum(np.sin(k * ph + .5 * np.sin(ph * .5)) / k ** .75 for k in range(1, 34)); x *= 1 + .7 * np.sin(2 * np.pi * 27 * t + 2 * np.sin(2 * np.pi * 5 * t)); x = np.tanh(x * 1.4); w = rng.standard_normal(n); y = bp(x, 160, 420) * 1.3 + bp(x, 480, 900) + bp(x, 1100, 1900) * .5 + bp(x, 45, 130) * 1.6 + bp(w, 500, 3600) * .55 * (1 + .5 * np.sin(2 * np.pi * 27 * t)); return hall(np.tanh(y * 1.3) * e, 3.0, .45, 80, 3600)
+save(demon('क्रिसमस, ख़त्म!', .70, .56), 'colossus_aaya', .95); save(roar(), 'colossus_dahad', .95); save(demon('हा, हा, हा, हा!', .85, .55, .7), 'colossus_hasi', .9); save(demon('नहीं! नहीं!', .75, .58, .8, .8), 'colossus_ant', .95)

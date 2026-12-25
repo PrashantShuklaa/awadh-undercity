@@ -5,7 +5,7 @@ def r(a,b,n=1):
     global s
     c=s.count(a);assert c==n,(a[:90],c);s=s.replace(a,b)
 # ---- the mode
-r("tour:{n:'Lucknow darshan',t:'Nawabon ka shehar, aaram se.',go:'Start Tour'}};","tour:{n:'Lucknow darshan',t:'Nawabon ka shehar, aaram se.',go:'Start Tour'},xmas:{n:'Khooni Christmas',t:'Aasmaan se barf ke saath kuch aur bhi gir raha hai.',go:'Start Christmas'}};\nconst mdK=k=>k==='xmas'?'dev':k;")
+r("tour:{n:'Lucknow darshan',t:'Nawabon ka shehar, aaram se.',go:'Start Tour'}};","tour:{n:'Lucknow darshan',t:'Nawabon ka shehar, aaram se.',go:'Start Tour'},xmas:{n:'Attack on Christmas',t:'Aasmaan se barf ke saath kuch aur bhi gir raha hai.',go:'Start Christmas'}};\nconst mdK=k=>k==='xmas'?'dev':k;")
 r("$('keys').textContent=MN.k==='dev'?","$('keys').textContent=mdK(MN.k)==='dev'?")
 r("function mnSet(k){if(k===MN.k&&MN.s===k){return}MN.k=k;","function mnSet(k){if(k===MN.k&&MN.s===mdK(k)&&!TN.xm===(k!=='xmas')){return}if(k==='xmas'&&MN.k!=='xmas'&&+$('place').value!==2){$('place').value=$('jump').value=2;mnClear();goTo(2);settle()}MN.k=k;")
 r("function todMode(k){const dev=k==='dev',","function todMode(k){k=mdK(k);const dev=k==='dev',")
@@ -62,6 +62,6 @@ if(uSn>0.&&abs(L-31.)>.4&&(L<111.5||L>119.5)){float up=smoothstep(.45,.85,w.y),h
 """)
 open(f,'w').write(s)
 f='src/head.html';s=open(f).read()
-r('<button id="play" disabled aria-pressed="false">','<button id="xmas" disabled aria-pressed="false"><b>Khooni Christmas</b><span>Hazratganj mein barf, aasmaan se Krampus, saath mein Dark Santa</span></button><button id="play" disabled aria-pressed="false">')
+r('<button id="play" disabled aria-pressed="false">','<button id="xmas" disabled aria-pressed="false"><b>Attack on Christmas</b><span>Hazratganj mein barf, aasmaan se Krampus, saath mein Dark Santa</span></button><button id="play" disabled aria-pressed="false">')
 r("#modes #play,#modes #race,#modes #tour,#modes #dev{background:rgba(255,253,246,.93)}","#modes #play,#modes #race,#modes #tour,#modes #dev,#modes #xmas{background:rgba(255,253,246,.93)}#modes #xmas[aria-pressed=true]{background:#1f5f8b}")
 open(f,'w').write(s)
