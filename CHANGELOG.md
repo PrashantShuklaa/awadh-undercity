@@ -11,6 +11,7 @@ What each version brings. The plan for the coming ones is in the milestones on G
 - weather: rain, thunder, clouds, fog; real from Lucknow, by month and time, by hand or off (#243)
 - Lucknow Darshan is a guided tour: 29 stops in 5 parts, one loop back to the start, the camera flies round each building, a passport with stamps, food stops (#247)
 - one look for every page: dark cards, gold main button; the end of a round shows a medal and the numbers as tiles (#259)
+- Rishabh's Khooni Christmas night, with our health bars, prizes and result card (#261)
 
 ## v1.6 Roz Wapas (finished on the fork)
 - race of the week: one road, same bike for all, the run of whoever is just above you rides beside you (#215)
