@@ -104,7 +104,73 @@ def goods(m, kind, w):
         cyl(m, w / 2 + .45, 0, .9, .015, 2.7, 0xdddddd, 4)
 
 
-SHOPS = [('topi', 'सांता टोपी भंडार', [RED, 0xfaf6ee]), ('sitare', 'सितारा घर', [0x24539a, 0xfaf6ee]), ('cake', 'नवाबी केक', [0xd8567a, 0xfaf0e4]), ('chai', 'चाय और मोमो', [0xe07a1f, 0xfaf0dc]), ('tohfe', 'तोहफ़ा गली', [0x7a2f8a, 0xf6e6c4]),
+def fence(m, a, b, gap=None):
+    """wrought iron grille between stone posts; gap = (from, to) in metres left open"""
+    L = math.dist(a, b); t = math.degrees(math.atan2(-(b[1] - a[1]), b[0] - a[0])); IR, n = 0x20352b, max(1, round(L / 3.1))
+    with m.at((a[0] + b[0]) / 2, .04, (a[1] + b[1]) / 2, turn=t):
+        for i in range(n + 1):
+            x = -L / 2 + L * i / n
+            if gap and gap[0] + .3 < x + L / 2 < gap[1] - .3: continue
+            m.box(x, 0, .42, .42, 0, 2.05, STONE, 0xb9a08c, roof=False); m.box(x, 0, .56, .56, 2.05, 2.17, STONE, 0xe0d2c0); ball(m, x, 2.3, 0, .15, 0xfff0cc, lit, 7, 5) if i % 2 == 0 else cone(m, x, 2.17, 0, .2, .3, 0xb9a08c, 4)
+            if i == n or (gap and x + L / 2 + L / n > gap[0] + .1 and x + L / 2 < gap[1] - .1): continue
+            w = L / n; m.box(x + w / 2, 0, w - .4, .3, 0, .38, STONE, 0xb9a08c); k = 11
+            for y in (.52, 1.02, 1.78): m.box(x + w / 2, 0, w - .4, .05, y, y + .045, PLAIN, IR, .3)
+            for j in range(k):
+                X = x + .3 + (w - .6) * j / (k - 1)
+                for f in (0, 180):
+                    with m.at(X, 0, 0, turn=f): m.face([(-.017, .38, .012), (.017, .38, .012), (.017, 1.92, .012), (-.017, 1.92, .012)], PLAIN, IR, .3); m.face([(-.05, 1.9, .012), (.05, 1.9, .012), (0, 2.12, .012)], PLAIN, 0xd8b04a, .5)
+            for j in range(5):                      # lattice of diamonds between the lower bars
+                X = x + .2 + (w - .4) * (j + .5) / 5; r = (w - .4) / 10
+                for f in (0, 180):
+                    with m.at(X, .795, 0, turn=f):
+                        for u, v in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
+                            q = [(u * r, -.014, .014), (u * r, .014, .014), (0, v * .22 + .014, .014), (0, v * .22 - .014, .014)]; m.face(q if u * v < 0 or True else q, PLAIN, IR, .3); m.face(q[::-1], PLAIN, IR, .3)
+    if gap: return
+    block((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, L, .5, 2.2, turn=t)
+
+
+def candles(m, x, z, turn, k):
+    """small candle table with three steps under a striped umbrella"""
+    with m.at(x, .04, z, turn=turn):
+        for i in range(3): m.box(0, .32 - .32 * i, 2.1, .32, 0, .72 + .2 * i, PLAIN, [RED, 0x8e1a24, 0x24539a, GRN][(k + i) % 4]); m.box(0, .32 - .32 * i, 2.16, .34, .72 + .2 * i, .75 + .2 * i, PLAIN, 0xf4ead2)
+        for i in range(3):
+            for j in range(11):
+                X = -.95 + j * .19; h = .09 + .13 * ((j * 5 + i * 3 + k) % 4) / 3; y = .75 + .2 * i; zz = .32 - .32 * i; cyl(m, X, y, zz, .035, h, [0xfaf4e4, 0xd8313a, 0xf0c04a, 0x2f8a4a, 0xfaf4e4][(j + i + k) % 5], 6, .3)
+                if (j + i) % 2 == 0: cone(m, X, y + h, zz, .018, .08, 0xffb43a, 4, lit); c, s = math.cos(math.radians(turn)), math.sin(math.radians(turn)); CANDLE.append((x + X * c + zz * s, y + h + .1, z - X * s + zz * c))
+        cyl(m, 0, 0, -.62, .03, 2.5, 0xdddddd, 5)
+        with m.at(0, 2.15, -.25):
+            for i in range(10): a, b = TAU * i / 10, TAU * (i + 1) / 10; q = [(math.sin(a) * 1.5, 0, math.cos(a) * 1.5), (math.sin(b) * 1.5, 0, math.cos(b) * 1.5), (0, .5, 0)]; c = [[RED, 0xfaf6ee], [GRN, 0xfaf6ee], [0x24539a, 0xffe9a8]][k % 3][i % 2]; m.face(q, PLAIN, c); m.face(q[::-1], PLAIN, shade(c, .8), .6)
+        m.box(0, .5, 1.7, .04, .2, .6, PLAIN, 0xfff2cc, .4); hindi(m, 'मोमबत्ती ₹10', 0, .4, .53, .3, RED, .5)
+    block(x, z, 2.3, 1.5, 1.2, turn=turn)
+
+
+def dressing(m):
+    """wreaths, garlands, bells and flowers on the church itself"""
+    F, Y = ca.F, ca.Y0
+    for s in (-1, 1):
+        ring(m, s * 8.6, Y + 6.6, F + .42, 1.55, .36, GRN, 26, 7, .25, RED); bow(m, s * 8.6, Y + 5.0, F + .85, .95); star(m, s * 8.6, Y + 6.6, F + .3, .8, 0xffe07a, lit, 6)
+        for i in range(14): a = TAU * i / 14; ball(m, s * 8.6 + math.sin(a) * 1.55, Y + 6.6 + math.cos(a) * 1.55, F + .8, .15, [RED, GOLD, 0xf4f1ea][i % 3], .7, 7, 5)
+        for x in (4.6, 12.6): cone(m, s * x, Y + 3.7, F + .5, .62, 1.0, GOLD, 12, .6); ball(m, s * x, Y + 3.65, F + .5, .17, 0xb8862a, .6, 7, 5); bow(m, s * x, Y + 4.9, F + .55, .5)
+        for i in range(3):                          # podium: wreath over each window, garland along the terrace edge
+            x = s * (5.3 + (17.9 - 5.3) / 7 * (1.5 + 2 * i)); ring(m, x, 4.35, 14.32, .34, .12, GRN, 12, 5, .3, RED); bow(m, x, 4.0, 14.45, .22)
+        for i in range(9):
+            a, b = 5.5 + 1.55 * i, 5.5 + 1.55 * (i + 1)
+            for j in range(6):
+                u0, u1 = j / 6, (j + 1) / 6; f = lambda u: (s * (a + (b - a) * u), Y - .12 - .55 * 4 * u * (1 - u), 16.32); p, q = f(u0), f(u1); bar(m, p, q, .17, .17, shade(0x1f6a34, 1 + .2 * (j % 2)), PLAIN, .2)
+            ball(m, s * a, Y - .15, 16.42, .17, [RED, GOLD][i % 2], .7, 7, 5)
+        for i in range(9):                          # red flowers up the stairs
+            t = (i + .5) / 9; x = s * (5.0 + 3.2 * t - .75); z = 16.2 + 16.1 * t; y = Y * (1 - t) + .02; cyl(m, x, y, z, .17, .3, GOLD, 8, .4, .22); ball(m, x, y + .42, z, .26, 0x1f6a34, 0, 7, 5, .7); star(m, x, y + .58, z + .12, .24, 0xe0202a, .5, 7, .08, .5); star(m, x + .1, y + .5, z - .1, .18, 0xe0202a, .5, 7, .08, .5)
+        cyl(m, s * 5.9, Y, F + 2.2, .3, .5, GOLD, 10, .4)
+        for k in range(4): cone(m, s * 5.9, Y + .4 + .45 * k, F + 2.2, .62 - .13 * k, .75, shade(0x1d6a35, 1 + .1 * k), 10)
+        star(m, s * 5.9, Y + 2.75, F + 2.2, .26, 0xfff0b0, lit)
+    # garland round the canopy, wreath over the banner
+    for i in range(12):
+        a, b = -6.6 + 1.1 * i, -6.6 + 1.1 * (i + 1)
+        for j in range(5): u0, u1 = j / 5, (j + 1) / 5; f = lambda u: (a + (b - a) * u, Y + 3.18 - .4 * 4 * u * (1 - u), F + 3.12); bar(m, f(u0), f(u1), .14, .14, shade(0x1f6a34, 1 + .2 * (j % 2)), PLAIN, .2)
+        ball(m, a, Y + 3.15, F + 3.2, .14, [RED, GOLD][i % 2], .7, 7, 5)
+
+
+SHOPS = [('topi', 'सांता टोपी भंडार', [RED, 0xfaf6ee]), ('sitare', 'सितारा घर', [0x24539a, 0xfaf6ee]), ('cake', 'नवाबी केक', [0xd8567a, 0xfaf0e4]), ('mombatti', 'कैंडल घर', [0xe07a1f, 0xfaf0dc]), ('tohfe', 'तोहफ़ा गली', [0x7a2f8a, 0xf6e6c4]),
          ('ped', 'क्रिसमस पेड़', [GRN, 0xfaf6ee]), ('mombatti', 'मोमबत्ती वाले', [0xc23a2a, 0xf4cf6a]), ('khilona', 'खिलौना मेला', [0x1f8aa8, 0xffe9a8])]
 
 
@@ -328,6 +394,10 @@ def yard():
             for k in range(5): r0, y0 = h * .21 * (1 - k / 5.2), h * k / 5.6; m.lathe([(r0, y0 + .3), (r0 * .45, y0 + h * .3)], 14, PLAIN, shade(0x14552c, 1 + .1 * k)); m.lathe([(0, y0 + .5), (r0, y0 + .3)], 14, PLAIN, 0x0c3a1e)
             cyl(m, 0, 0, 0, .12, .5, WOOD, 6); star(m, 0, h * 1.03 + .25, 0, .5, 0xf4fbff, lit, 6)
         block(x, z, 2, 2, h)
+    for k, (x, z, t) in enumerate(((-21, 21.5, 25), (-18.5, 28, 40), (-17.5, 36, 90), (-17.5, 43, 90), (-17.5, 50, 90))): candles(m, x, z, t, k)
+    # the grille all round the yard; the old park wall closes the road side, the grille stands on its inner edge
+    for a, b in (((-40.4, 2), (-20.2, 2)), ((20.2, 2), (41, 2)), ((41, 2), (41, 50)), ((41, 50), (28.6, 78.5)), ((28.6, 78.5), (28.6, 84.3)), ((28.6, 84.3), (7.3, 80.6)), ((-7.3, 78.0), (-45, 71)), ((-45, 71), (-45, 62.2))): fence(m, a, b)
+    dressing(m)
     star(m, -10.3, 1.75, 35, 1.7, 0xf2f8ff, lit, 5, .3); m.box(-10.3, 35, 2.4, .8, 0, .3, PLAIN, 0x3a3d42)
     here = os.path.join(HERE, '..', '..'); n = m.save(here + '/data/lm_xyard.json', 1262, 300, math.atan2(-.515, .857)); print('yard', m.tris(), n, len(BIKES), 'bikes')
     with open(here + '/christmas/Church/places.js', 'w') as f:

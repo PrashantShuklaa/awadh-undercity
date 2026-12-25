@@ -17,7 +17,7 @@ def say(t, speed=1.0, pitch=.72, grit=.0):
     if grit: x = np.tanh(x * (1 + 6 * grit)) * (1 + .35 * grit * np.sin(2 * np.pi * 31 * np.arange(len(x)) / SR))
     return x / np.abs(x).max()
 gap = lambda s: np.zeros(int(SR * s))
-save(hall(np.concatenate([say('होह, होह, होह!', .8, .80), gap(.3), say('हैप्पी क्रिसमस, लखनऊ!', .85, .82)]), 2.4, .2), 'santa_happy')
+save(hall(np.concatenate([say('होह, होह, होह!', .8, .80), gap(.3), say('हैप्पी क्रिसमस!', .85, .82), gap(.25), say('मेरी क्रिसमस, लखनऊ!', .85, .82)]), 2.4, .2), 'santa_happy')
 save(hall(say('अरे, छोड़ो मुझे! छोड़ो!', .9, .84, .06), 2.0, .2), 'santa_chhodo'); save(hall(np.concatenate([say('बहुत हो गया!', .82, .80, .12), gap(.25), say('अब मेरी बारी है!', .82, .79, .15)]), 2.2, .2), 'santa_baari')
 # organ and choir
 N = {'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11}; hz = lambda s: 440 * 2 ** ((N[s[0]] + (1 if '#' in s else 0) + 12 * (int(s[-1]) + 1) - 69) / 12)

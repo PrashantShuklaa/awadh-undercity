@@ -31,6 +31,6 @@ A player needs `pos, y, r, alive, touched(point, r), damage(n, dir, strike, from
 
 ### The story at the cathedral
 - `Church/church.js`: yard, lamps, crowd, parked bikes, walls; `Church/places.js` and `data/lm_xyard`, `data/xhall.json` come from `src/landmarks/churchyard.py`; the cathedral itself from `src/landmarks/cathedral.py`.
-- `Game/film.js`: the opening film (50 s, Skip button). `Audio/`: made by `src/assets/christmas/sound.py`.
+- `Game/film.js`: the opening film (47 s, Skip button; the stage always starts at the cathedral). `Audio/`: made by `src/assets/christmas/sound.py`.
 - When Santa has no strength left the Krampus carry him up: kill the ones that hold him, or the stage is lost.
 - `data/tops.json` (`src/map/tops.py`): heights of the street sections, so nobody flies through the houses of Hazratganj. Run it again after changing a `lm_hz*`, `lm_vm*` ... model.
