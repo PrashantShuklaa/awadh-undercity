@@ -66,6 +66,6 @@ export function makeFilm(c) {
   };
   Fm.cam = () => { const i = Math.max(0, shot), s = SH[i], u = clamp((Fm.t - s[0]) / (s[1] - s[0]), 0, 1); s[2](Fm.t, u); };
   /* for the second film, the last round */
-  Object.assign(Fm, { say, sub, ttl, dark, tick(dt) { if (subT > 0 && (subT -= dt) <= 0) sub.className = ''; } });
+  Object.assign(Fm, { voice: play, say, sub, ttl, dark, tick(dt) { if (subT > 0 && (subT -= dt) <= 0) sub.className = ''; } });
   return Fm;
 }
