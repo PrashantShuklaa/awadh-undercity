@@ -34,3 +34,8 @@ A player needs `pos, y, r, alive, touched(point, r), damage(n, dir, strike, from
 - `Game/film.js`: the opening film (47 s, Skip button; the stage always starts at the cathedral). `Audio/`: made by `src/assets/christmas/sound.py`.
 - When Santa has no strength left the Krampus carry him up: kill the ones that hold him, or the stage is lost.
 - `data/tops.json` (`src/map/tops.py`): heights of the street sections, so nobody flies through the houses of Hazratganj. Run it again after changing a `lm_hz*`, `lm_vm*` ... model.
+
+## Geerate, the last round
+- `Game/geerate.js`: the boss of round 6. No recorded moves: body on springs, eight hands with goals of their own, cloth, hair, bells and smoke tail lag behind. States: hover, claws, vanish/gone, grab/hold, rise/fall/stuck, blast, mines, aim/rush, rage, down, dead. His entrance is the small film at the end of the file.
+- `Characters/Geerate/*.glb` come from `src/assets/christmas/geerate.py`, his voice from `sound.py`.
+- `Church/stand.js`: the bike stand outside the gate, piece by piece.

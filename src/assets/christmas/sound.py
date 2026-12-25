@@ -38,3 +38,13 @@ for a, b, e, d in ch:
 save(hall(o / np.abs(o).max() * .7 + c / np.abs(c).max() * .8, 3.4, .5), 'carol', .85, '80k')
 # one big church bell
 n = int(4.5 * SR); t = np.arange(n) / SR; x = sum(a * np.exp(-t * d) * np.sin(2 * np.pi * 220 * r * t) for r, a, d in ((.5, .6, .5), (1, 1, .8), (1.19, .7, 1.1), (1.5, .4, 1.5), (2, .8, 1.6), (2.51, .35, 2.6), (3.0, .25, 3.2), (4.1, .16, 5))); save(hall(x, 2.5, .3), 'bell', .8, '64k')
+# Geerate: the same voice twice, very low and a fifth above it, breath on top and an echo that comes before the words
+def demon(t, speed=.8, p=.60, breath=.5, wet=.55):
+    a = say(t, speed, p, .35); b = say(t, speed, p * 1.12, .2); n = max(len(a), len(b)); x = np.zeros(n); x[:len(a)] += a; x[:len(b)] += .45 * b
+    e = np.convolve(np.abs(x), np.ones(900) / 900, 'same'); x += breath * bp(rng.standard_normal(n), 1400, 5200) * e * 1.6; y = hall(x, 2.6, wet, 120, 3800)
+    r = hall(x[::-1], 1.4, 1.0, 200, 3000)[::-1]; m = len(r) - n; o = np.zeros(m + len(y)); o[:len(r)] += r * np.linspace(.0, .5, len(r)) * .5; o[m:] += y; return o[int(m * .35):]
+def whisper(t):
+    x = say(t, .8, .8); n = len(x); y = np.zeros(n); w = rng.standard_normal(n)
+    for a, b in ((250, 500), (500, 900), (900, 1500), (1500, 2400), (2400, 3600), (3600, 6000)): e = np.convolve(np.abs(bp(x, a, b)), np.ones(500) / 500, 'same'); y += bp(w, a, b) * e * (1 if a < 900 else 1.7)
+    return hall(y / np.abs(y).max(), 1.6, .35, 300, 6000)
+save(demon('अब, कोई नहीं बचेगा!', .72, .60), 'geerate_aaya', .95); save(whisper('पीछे देखो'), 'geerate_piche', .8); save(demon('हा, हा, हा, हा, हा!', .95, .58, .7), 'geerate_hasi', .9); save(demon('नहीं! नहीं!', .75, .62, .8, .8), 'geerate_ant', .95)

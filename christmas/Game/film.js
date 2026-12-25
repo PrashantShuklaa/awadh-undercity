@@ -65,5 +65,7 @@ export function makeFilm(c) {
     if (t > 40.4 && once('roar2')) X.an.play('roar', { restart: 1, blend: .4 }); if (t > 41.6 && once('ttl')) { ttl.firstChild.textContent = 'SANTA KO BACHAO'; ttl.lastChild.textContent = 'Krampus Santa ko uthane aaye hain. Church aur Santa, dono ko bachao.'; ttl.className = 'on'; A.tnSnd('ghanta'); devSnd('boom', .9, .4, 500, 0); } if (t > 45.9 && once('ttl2')) ttl.className = '';
   };
   Fm.cam = () => { const i = Math.max(0, shot), s = SH[i], u = clamp((Fm.t - s[0]) / (s[1] - s[0]), 0, 1); s[2](Fm.t, u); };
+  /* for the second film, the last round */
+  Object.assign(Fm, { say, sub, ttl, dark, tick(dt) { if (subT > 0 && (subT -= dt) <= 0) sub.className = ''; } });
   return Fm;
 }
