@@ -1,4 +1,4 @@
-/* Christmas at St Joseph's Cathedral: the yard with gate, stalls, crib, grotto and bike stand, thousands of small lamps,
+/* Christmas at Noor Cathedral: the yard with gate, stalls, crib, grotto and bike stand, thousands of small lamps,
    the hall inside for the film, and the people. Local metres: x right, z from the church towards the road. */
 import { BOX, BAYS, CANDLES, HALL } from './places.js';
 import { makeStand } from './stand.js';
