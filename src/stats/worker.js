@@ -65,13 +65,14 @@ var flag=function(c){return /^[A-Z]{2}$/.test(c)&&c!=='XX'?String.fromCodePoint.
 var K=function(v,l,c,d){return '<div class="card kpi" style="animation-delay:'+d+'ms"><div class="v '+c+'" data-n="'+v+'">0</div><div class="l">'+l+'</div></div>'};
 var R=function(p,l,s,col,d){var C=2*Math.PI*46;return '<div class="card ring" style="animation-delay:'+d+'ms"><div class="in"><svg viewBox="0 0 112 112"><circle class="bgc" cx="56" cy="56" r="46"/><circle class="fg" cx="56" cy="56" r="46" stroke="'+col+'" style="color:'+col+'" stroke-dasharray="'+C+'" stroke-dashoffset="'+C+'" data-p="'+p+'"/></svg><div class="pc" data-n="'+p+'" data-s="%">0%</div></div><div class="l">'+l+'</div><div class="s">'+s+'</div></div>'};
 var HB=function(name,n,tot,col){return '<div class="hb"><div class="t"><span style="margin:0;color:#dfe3ee;font-size:13.5px">'+name+'</span><b>'+f(n)+'<span>'+pc(n,tot)+'%</span></b></div><div class="track"><div class="fill" data-w="'+pc(n,tot)+'" style="background:'+col+';color:'+col+'"></div></div></div>'};
-var modes=[['Raat-e-Qayamat · Giant battle',g('m_dev'),'linear-gradient(90deg,#f472b6,#a855f7)'],['Street Race',g('m_race'),'linear-gradient(90deg,#ffd75e,#f59e0b)'],['Lucknow Tour',g('m_tour'),'linear-gradient(90deg,#2dd4bf,#0ea5e9)'],['Delivery',g('m_play'),'linear-gradient(90deg,#34d399,#16a34a)']].sort(function(a,b){return b[1]-a[1]});
+var modes=[['🎄 Attack on Christmas',g('m_xmas'),'linear-gradient(90deg,#ef4444,#22c55e)'],['Raat-e-Qayamat · Giant battle',g('m_dev'),'linear-gradient(90deg,#f472b6,#a855f7)'],['Street Race',g('m_race'),'linear-gradient(90deg,#ffd75e,#f59e0b)'],['Lucknow Tour',g('m_tour'),'linear-gradient(90deg,#2dd4bf,#0ea5e9)'],['Delivery',g('m_play'),'linear-gradient(90deg,#34d399,#16a34a)']].sort(function(a,b){return b[1]-a[1]});
 var mTot=modes.reduce(function(a,m){return a+m[1]},0);
 var upd=new Date(Date.now()+5.5*36e5).toISOString().slice(11,16);
 var h='<header><div class="brand"><small>AWADH UNDERCITY</small><h1>Player Analytics</h1></div><div class="live"><span class="dot"></span>Live · updated '+upd+' IST <button class="btn" onclick="location.reload()">Refresh</button></div></header>';
 h+='<div class="kpis">'+K(td.players||0,'Players today','gold',0)+K(D.all,'Total players','teal',60)+K(td.start||0,'Plays today','blue',120)+K(D.likes,'Likes','pink',180)+K(shares,'Shares','green',240)+K(D.all?(plays/D.all).toFixed(1):0,'Plays per player','',300)+'</div>';
 h+='<div class="rings">'+R(pc(phone,dev),'Mobile players',f(phone)+' of '+f(dev),'#60a5fa',350)+R(pc(india,ccTot),'From India',f(india)+' of '+f(ccTot),'#ffc21a',410)+R(pc(g('race_done'),g('m_race')),'Races finished',f(g('race_done'))+' of '+f(g('m_race'))+' started','#2dd4bf',470)+R(pc(D.likes,D.all),'Like rate',f(D.likes)+' likes','#f472b6',530)+'</div>';
 h+='<div class="card" style="margin-top:12px;animation-delay:560ms"><h2>Players · last 14 days <span>IST</span></h2><div class="chart">'+days.map(function(d){var v=(by[d]||{}).players||0;return '<div class="col"><div class="bar'+(d===D.today?'':' dim')+'" data-h="'+(v/mx*100)+'">'+(v?'<b>'+v+'</b>':'')+'</div><i>'+d.slice(8)+'</i></div>'}).join('')+'</div></div>';
+h+='<div class="card" style="margin-top:12px;animation-delay:590ms;border-color:rgba(239,68,68,.35)"><h2>🎄 Attack on Christmas · Hazratganj <span>from 25 Dec</span></h2><div class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr))">'+[[td.m_xmas||0,'Plays today','gold'],[g('m_xmas'),'Plays all time','green'],[D.xp||0,'Different players*','pink'],[pc(td.m_xmas||0,td.start||0),'% of today\\u2019s plays','blue']].map(function(k){return '<div class="kpi"><div class="v '+k[2]+'" data-n="'+k[0]+'">0</div><div class="l">'+k[1]+'</div></div>'}).join('')+'</div><p style="color:var(--mut);font-size:12px;margin:10px 0 0">* Counted from 25 Dec afternoon; earlier plays are only in Plays</p></div>';
 h+='<div class="grid2"><div class="card" style="animation-delay:620ms"><h2>Game modes <span>all time</span></h2>'+modes.map(function(m){return HB(m[0],m[1],mTot,m[2])}).join('')+'</div>';
 h+='<div class="card funnel" style="animation-delay:680ms"><h2>Races &amp; Paul <span>all time</span></h2>'+HB('Races started',g('m_race'),g('m_race'),'linear-gradient(90deg,#2dd4bf,#60a5fa)')+HB('Races finished',g('race_done'),g('m_race'),'linear-gradient(90deg,#2dd4bf,#60a5fa)')+HB('Races won',g('race_win'),g('m_race'),'linear-gradient(90deg,#ffd75e,#f59e0b)')+HB('Paul races',g('ak_race'),g('m_race'),'linear-gradient(90deg,#f472b6,#a855f7)')+HB('Green bike won',g('ak_ng'),Math.max(1,g('ak_race')),'linear-gradient(90deg,#34d399,#16a34a)')+'</div></div>';
 h+='<div class="card" style="margin-top:12px;animation-delay:710ms"><h2>👥 Multiplayer · Doston ke saath <span>today '+f(td.mp_join||0)+' joined · '+f(td.mp_go||0)+' played</span></h2>'+HB('Joined a room',g('mp_join'),g('mp_join'),'linear-gradient(90deg,#f472b6,#a855f7)')+HB('Played a battle together',g('mp_go'),g('mp_join'),'linear-gradient(90deg,#a855f7,#60a5fa)')+'<p style="color:var(--mut);font-size:12px;margin:6px 0 0">Counted once per player each time</p></div>';
@@ -116,7 +117,7 @@ export default{fetch:async function fetch(req,env){
   if(ev==='open'){const r=await db.prepare('INSERT OR IGNORE INTO vis(day,sid) VALUES(?1,?2)').bind(d,uid).run();
    if(r.meta.changes){await bump(db,d,'players');const cc=(req.cf&&req.cf.country||'XX').replace(/[^A-Z]/g,'').slice(0,2)||'XX';await bump(db,d,'cc_'+cc.toLowerCase());
     await bump(db,d,/Mobi|Android|iPhone/i.test(req.headers.get('User-Agent')||'')?'d_phone':'d_pc')}}
-  await bump(db,d,ev);return J({ok:1},h)}
+  await bump(db,d,ev);if(ev==='m_xmas')await db.prepare('INSERT OR IGNORE INTO uq(name,uid) VALUES(?1,?2)').bind(ev,uid).run();return J({ok:1},h)}
  if(u.pathname==='/fb'&&req.method==='POST'){
   if(!OK_ORIG.test(req.headers.get('Origin')||''))return J({ok:0},h,403);
   const b=await req.json().catch(()=>({}));const uid=id(b.u),t=clean(b.t);if(!uid||t.length<3)return J({ok:0},h,400);await fbTable(db);const d=day();
@@ -132,8 +133,9 @@ export default{fetch:async function fetch(req,env){
   const rows=(await db.prepare("SELECT day,name,n FROM ev WHERE day>=date('now','-30 day') ORDER BY day").all()).results;
   const tot=(await db.prepare('SELECT name,SUM(n) n FROM ev GROUP BY name').all()).results;
   const all=(await db.prepare('SELECT COUNT(DISTINCT sid) n FROM vis').first()).n;
+  const xp=(await db.prepare("SELECT COUNT(*) n FROM uq WHERE name='m_xmas'").first()).n;
   await fbTable(db);const fbt=(await db.prepare('SELECT at,k,t,p FROM fbt ORDER BY id DESC LIMIT 3000').all()).results;
-  return new Response(page({fbt,rows,tot,likes:await likes(db),all,today:day()}),{headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex'}})}
+  return new Response(page({fbt,rows,tot,xp,likes:await likes(db),all,today:day()}),{headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex'}})}
  return new Response('Awadh Undercity stats',{headers:h});
  }catch(e){return J({ok:0,err:String(e).slice(0,200)},h,500)}
 }};
