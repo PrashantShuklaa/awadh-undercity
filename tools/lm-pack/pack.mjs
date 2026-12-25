@@ -44,7 +44,7 @@ function photo(P, U, N, I, uq) {
   return l;
 }
 let before = 0, after = 0;
-for (const f of fs.readdirSync(DATA).filter(f => /^lm_.*\.json$/.test(f)).sort()) {
+for (const f of fs.readdirSync(DATA).filter(f => /^lm_.*\.json$/.test(f) && (process.argv.length < 3 || process.argv.slice(2).some(n => f === `lm_${n}.json`))).sort()) {
   const e = JSON.parse(fs.readFileSync(path.join(DATA, f)));
   if (e.w) { console.log('skip (skinned)', f); continue }
   const n = e.n, ib = b64(e.i);
@@ -73,7 +73,7 @@ for (const f of fs.readdirSync(DATA).filter(f => /^lm_.*\.json$/.test(f)).sort()
 console.log(`all: ${(before / 1e6).toFixed(1)} MB -> ${(after / 1e6).toFixed(1)} MB`);
 
 // The detailed rider's body is 32k triangles; phones get a quarter of that (same points, field "il" in the json).
-{
+if (process.argv.length < 3) {
   const f = path.join(DATA, 'rider_hero.json'), e = JSON.parse(fs.readFileSync(f)), src = b64(e.p), ib = b64(e.i), n = e.n;
   const P = Float32Array.from(new Int16Array(src.buffer.slice(src.byteOffset, src.byteOffset + src.length))), raw = ib.buffer.slice(ib.byteOffset, ib.byteOffset + ib.length);
   const I = Uint32Array.from(n > 65535 ? new Uint32Array(raw) : new Uint16Array(raw)), l = MeshoptSimplifier.simplify(I, P, 3, Math.floor(I.length / 12) * 3, 1, ['Prune'])[0];
