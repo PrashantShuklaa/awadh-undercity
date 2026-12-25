@@ -104,7 +104,73 @@ def goods(m, kind, w):
         cyl(m, w / 2 + .45, 0, .9, .015, 2.7, 0xdddddd, 4)
 
 
-SHOPS = [('topi', 'सांता टोपी भंडार', [RED, 0xfaf6ee]), ('sitare', 'सितारा घर', [0x24539a, 0xfaf6ee]), ('cake', 'नवाबी केक', [0xd8567a, 0xfaf0e4]), ('chai', 'चाय और मोमो', [0xe07a1f, 0xfaf0dc]), ('tohfe', 'तोहफ़ा गली', [0x7a2f8a, 0xf6e6c4]),
+def fence(m, a, b, gap=None):
+    """wrought iron grille between stone posts; gap = (from, to) in metres left open"""
+    L = math.dist(a, b); t = math.degrees(math.atan2(-(b[1] - a[1]), b[0] - a[0])); IR, n = 0x20352b, max(1, round(L / 3.1))
+    with m.at((a[0] + b[0]) / 2, .04, (a[1] + b[1]) / 2, turn=t):
+        for i in range(n + 1):
+            x = -L / 2 + L * i / n
+            if gap and gap[0] + .3 < x + L / 2 < gap[1] - .3: continue
+            m.box(x, 0, .42, .42, 0, 2.05, STONE, 0xb9a08c, roof=False); m.box(x, 0, .56, .56, 2.05, 2.17, STONE, 0xe0d2c0); ball(m, x, 2.3, 0, .15, 0xfff0cc, lit, 7, 5) if i % 2 == 0 else cone(m, x, 2.17, 0, .2, .3, 0xb9a08c, 4)
+            if i == n or (gap and x + L / 2 + L / n > gap[0] + .1 and x + L / 2 < gap[1] - .1): continue
+            w = L / n; m.box(x + w / 2, 0, w - .4, .3, 0, .38, STONE, 0xb9a08c); k = 11
+            for y in (.52, 1.02, 1.78): m.box(x + w / 2, 0, w - .4, .05, y, y + .045, PLAIN, IR, .3)
+            for j in range(k):
+                X = x + .3 + (w - .6) * j / (k - 1)
+                for f in (0, 180):
+                    with m.at(X, 0, 0, turn=f): m.face([(-.017, .38, .012), (.017, .38, .012), (.017, 1.92, .012), (-.017, 1.92, .012)], PLAIN, IR, .3); m.face([(-.05, 1.9, .012), (.05, 1.9, .012), (0, 2.12, .012)], PLAIN, 0xd8b04a, .5)
+            for j in range(5):                      # lattice of diamonds between the lower bars
+                X = x + .2 + (w - .4) * (j + .5) / 5; r = (w - .4) / 10
+                for f in (0, 180):
+                    with m.at(X, .795, 0, turn=f):
+                        for u, v in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
+                            q = [(u * r, -.014, .014), (u * r, .014, .014), (0, v * .22 + .014, .014), (0, v * .22 - .014, .014)]; m.face(q if u * v < 0 or True else q, PLAIN, IR, .3); m.face(q[::-1], PLAIN, IR, .3)
+    if gap: return
+    block((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, L, .5, 2.2, turn=t)
+
+
+def candles(m, x, z, turn, k):
+    """small candle table with three steps under a striped umbrella"""
+    with m.at(x, .04, z, turn=turn):
+        for i in range(3): m.box(0, .32 - .32 * i, 2.1, .32, 0, .72 + .2 * i, PLAIN, [RED, 0x8e1a24, 0x24539a, GRN][(k + i) % 4]); m.box(0, .32 - .32 * i, 2.16, .34, .72 + .2 * i, .75 + .2 * i, PLAIN, 0xf4ead2)
+        for i in range(3):
+            for j in range(11):
+                X = -.95 + j * .19; h = .09 + .13 * ((j * 5 + i * 3 + k) % 4) / 3; y = .75 + .2 * i; zz = .32 - .32 * i; cyl(m, X, y, zz, .035, h, [0xfaf4e4, 0xd8313a, 0xf0c04a, 0x2f8a4a, 0xfaf4e4][(j + i + k) % 5], 6, .3)
+                if (j + i) % 2 == 0: cone(m, X, y + h, zz, .018, .08, 0xffb43a, 4, lit); c, s = math.cos(math.radians(turn)), math.sin(math.radians(turn)); CANDLE.append((x + X * c + zz * s, y + h + .1, z - X * s + zz * c))
+        cyl(m, 0, 0, -.62, .03, 2.5, 0xdddddd, 5)
+        with m.at(0, 2.15, -.25):
+            for i in range(10): a, b = TAU * i / 10, TAU * (i + 1) / 10; q = [(math.sin(a) * 1.5, 0, math.cos(a) * 1.5), (math.sin(b) * 1.5, 0, math.cos(b) * 1.5), (0, .5, 0)]; c = [[RED, 0xfaf6ee], [GRN, 0xfaf6ee], [0x24539a, 0xffe9a8]][k % 3][i % 2]; m.face(q, PLAIN, c); m.face(q[::-1], PLAIN, shade(c, .8), .6)
+        m.box(0, .5, 1.7, .04, .2, .6, PLAIN, 0xfff2cc, .4); hindi(m, 'मोमबत्ती ₹10', 0, .4, .53, .3, RED, .5)
+    block(x, z, 2.3, 1.5, 1.2, turn=turn)
+
+
+def dressing(m):
+    """wreaths, garlands, bells and flowers on the church itself"""
+    F, Y = ca.F, ca.Y0
+    for s in (-1, 1):
+        ring(m, s * 8.6, Y + 6.6, F + .42, 1.55, .36, GRN, 26, 7, .25, RED); bow(m, s * 8.6, Y + 5.0, F + .85, .95); star(m, s * 8.6, Y + 6.6, F + .3, .8, 0xffe07a, lit, 6)
+        for i in range(14): a = TAU * i / 14; ball(m, s * 8.6 + math.sin(a) * 1.55, Y + 6.6 + math.cos(a) * 1.55, F + .8, .15, [RED, GOLD, 0xf4f1ea][i % 3], .7, 7, 5)
+        for x in (4.6, 12.6): cone(m, s * x, Y + 3.7, F + .5, .62, 1.0, GOLD, 12, .6); ball(m, s * x, Y + 3.65, F + .5, .17, 0xb8862a, .6, 7, 5); bow(m, s * x, Y + 4.9, F + .55, .5)
+        for i in range(3):                          # podium: wreath over each window, garland along the terrace edge
+            x = s * (5.3 + (17.9 - 5.3) / 7 * (1.5 + 2 * i)); ring(m, x, 4.35, 14.32, .34, .12, GRN, 12, 5, .3, RED); bow(m, x, 4.0, 14.45, .22)
+        for i in range(9):
+            a, b = 5.5 + 1.55 * i, 5.5 + 1.55 * (i + 1)
+            for j in range(6):
+                u0, u1 = j / 6, (j + 1) / 6; f = lambda u: (s * (a + (b - a) * u), Y - .12 - .55 * 4 * u * (1 - u), 16.32); p, q = f(u0), f(u1); bar(m, p, q, .17, .17, shade(0x1f6a34, 1 + .2 * (j % 2)), PLAIN, .2)
+            ball(m, s * a, Y - .15, 16.42, .17, [RED, GOLD][i % 2], .7, 7, 5)
+        for i in range(9):                          # red flowers up the stairs
+            t = (i + .5) / 9; x = s * (5.0 + 3.2 * t - .75); z = 16.2 + 16.1 * t; y = Y * (1 - t) + .02; cyl(m, x, y, z, .17, .3, GOLD, 8, .4, .22); ball(m, x, y + .42, z, .26, 0x1f6a34, 0, 7, 5, .7); star(m, x, y + .58, z + .12, .24, 0xe0202a, .5, 7, .08, .5); star(m, x + .1, y + .5, z - .1, .18, 0xe0202a, .5, 7, .08, .5)
+        cyl(m, s * 5.9, Y, F + 2.2, .3, .5, GOLD, 10, .4)
+        for k in range(4): cone(m, s * 5.9, Y + .4 + .45 * k, F + 2.2, .62 - .13 * k, .75, shade(0x1d6a35, 1 + .1 * k), 10)
+        star(m, s * 5.9, Y + 2.75, F + 2.2, .26, 0xfff0b0, lit)
+    # garland round the canopy, wreath over the banner
+    for i in range(12):
+        a, b = -6.6 + 1.1 * i, -6.6 + 1.1 * (i + 1)
+        for j in range(5): u0, u1 = j / 5, (j + 1) / 5; f = lambda u: (a + (b - a) * u, Y + 3.18 - .4 * 4 * u * (1 - u), F + 3.12); bar(m, f(u0), f(u1), .14, .14, shade(0x1f6a34, 1 + .2 * (j % 2)), PLAIN, .2)
+        ball(m, a, Y + 3.15, F + 3.2, .14, [RED, GOLD][i % 2], .7, 7, 5)
+
+
+SHOPS = [('topi', 'सांता टोपी भंडार', [RED, 0xfaf6ee]), ('sitare', 'सितारा घर', [0x24539a, 0xfaf6ee]), ('cake', 'नवाबी केक', [0xd8567a, 0xfaf0e4]), ('mombatti', 'कैंडल घर', [0xe07a1f, 0xfaf0dc]), ('tohfe', 'तोहफ़ा गली', [0x7a2f8a, 0xf6e6c4]),
          ('ped', 'क्रिसमस पेड़', [GRN, 0xfaf6ee]), ('mombatti', 'मोमबत्ती वाले', [0xc23a2a, 0xf4cf6a]), ('khilona', 'खिलौना मेला', [0x1f8aa8, 0xffe9a8])]
 
 
@@ -257,38 +323,71 @@ def crib(m, X, Z, turn):
     block(X, Z, W + .4, D + .4, 5, turn=turn)
 
 
-BIKES = []
+BIKES = []; BAYS = []
+BW, BD, BN = 6.3, 8.0, 6               # one roof of the stand: width, depth, bikes in a row
+STAND = [(12.9, 56.6), (19.5, 56.6), (26.1, 56.6), (12.9, 65.4), (19.5, 65.4), (26.1, 65.4), (12.9, 74.6), (19.5, 74.6)]
 
 
-def bikestand(m, X, Z, rows=3, n=16):
-    """big parking shed: tin roof, chain rails, a ticket table; the bikes themselves are the game's own models"""
-    W, D = n * .95 + 1.4, rows * 3.9 + .6
-    with m.at(X, .04, Z):
-        m.box(0, 0, W + 1, D + .6, 0, .05, CONCRETE, 0xb8b2a6)
-        for ix in range(4):
-            x = -W / 2 + W * ix / 3
-            for iz in range(rows + 1): z = -D / 2 + D * iz / rows; cyl(m, x, 0, z, .07, 3.3 + .5 * (iz / rows), 0x2f5f8a, 6)
-            bar(m, (x, 3.3, -D / 2 - .4), (x, 3.86, D / 2 + .4), .09, .1, 0x2f5f8a)
-        k = 26                                      # corrugated tin
-        for i in range(k):
-            a, b = -W / 2 - .5 + (W + 1) * i / k, -W / 2 - .5 + (W + 1) * (i + 1) / k; ya, yb = .07 * (i % 2), .07 * ((i + 1) % 2); q = [(a, 3.96 + ya, D / 2 + .5), (b, 3.96 + yb, D / 2 + .5), (b, 3.4 + yb, -D / 2 - .5), (a, 3.4 + ya, -D / 2 - .5)]
-            m.face(q, PLAIN, shade(0x9aa4aa, .92 + .1 * (i % 2)), .3); m.face([(p[0], p[1] - .02, p[2]) for p in q[::-1]], PLAIN, 0x7c868c, .5)
-        for x in np.linspace(-W / 2 + 2, W / 2 - 2, 4):
-            for z in np.linspace(-D / 2 + 2, D / 2 - 2, rows): m.box(float(x), float(z), 1.2, .1, 3.3, 3.36, PLAIN, 0xf4fbff, lit); m.face([(x - .6, 3.29, z - .05), (x + .6, 3.29, z - .05), (x + .6, 3.29, z + .05), (x - .6, 3.29, z + .05)], PLAIN, 0xf4fbff, lit)
-        for f, z in ((180, -D / 2 - .5), (0, D / 2 + .5)):
-            with m.at(0, 0, z, turn=f):
-                y = 3.95 if f == 0 else 3.4; m.box(0, .06, 8.4, .1, y, y + 1.05, PLAIN, 0x1d4f8a, .3); m.box(0, .12, 8.2, .05, y + .08, y + .97, PLAIN, 0x2462a6, .35); hindi(m, 'मोटरसाइकिल स्टैंड  ₹20', 0, y + .53, .16, .74, 0xfff0a8); [star(m, s * 4.6, y + .6, .12, .3, 0xffdf7a) for s in (-1, 1)]
-        for r_ in range(rows):
-            z = -D / 2 + D * (r_ + .5) / rows; m.box(0, z - 1.35, W - 1, .06, .42, .48, PLAIN, 0xd8c23a, .3)
-            for i in range(9): cyl(m, -W / 2 + .7 + i * (W - 1.4) / 8, 0, z - 1.35, .03, .45, 0xd8c23a, 5)
-            for i in range(n):
-                if R.random() > .06: BIKES.append((round(X - W / 2 + 1.2 + i * .95 + R.uniform(-.06, .06), 2), round(Z + z + R.uniform(-.12, .12), 2), round(math.pi * (r_ % 2) + R.uniform(-.08, .08), 3), R.randrange(4), R.randrange(8)))
-        x = -W / 2 - 1.6                            # ticket table under an umbrella
-        m.box(x, D / 2 - 1, 1.1, .6, .7, .76, PLAIN, 0x9a6a3a); [m.box(x + a, D / 2 - 1 + b, .05, .05, 0, .7, PLAIN, 0x6a4626) for a in (-.5, .5) for b in (-.25, .25)]; cyl(m, x - .8, 0, D / 2 - 1, .03, 2.5, 0xdddddd, 5)
-        with m.at(x - .8, 2.1, D / 2 - 1):
-            for i in range(8): a, b = TAU * i / 8, TAU * (i + 1) / 8; q = [(math.sin(a) * 1.4, 0, math.cos(a) * 1.4), (math.sin(b) * 1.4, 0, math.cos(b) * 1.4), (0, .5, 0)]; m.face(q, PLAIN, [RED, 0xfaf6ee][i % 2]); m.face(q[::-1], PLAIN, 0xc8a090)
-        hindi(m, 'पर्ची यहाँ लें', x, .5, D / 2 - .69, .2, 0xffffff, .5)
-    block(X, Z, W + 1, D + 1, 4.1, lo=3.2)
+def pipe(m, a, b, r, c, n=8):                       # round steel tube
+    a, b = np.array(a, float), np.array(b, float); d = (b - a) / np.linalg.norm(b - a); u = np.cross(d, (0, 1, 0) if abs(d[1]) < .9 else (1, 0, 0)); u /= np.linalg.norm(u); v = np.cross(d, u)
+    P = lambda p, t: tuple(p + (u * math.cos(t) + v * math.sin(t)) * r)
+    for i in range(n): t, w = TAU * i / n, TAU * (i + 1) / n; m.face([P(a, t), P(b, t), P(b, w), P(a, w)][::-1], PLAIN, shade(c, .85 + .3 * (i % 2)), .45)
+
+
+def bay():
+    """one roof of the bike stand, on its own feet: the giants throw it away as one piece (christmas/Church/stand.js)"""
+    m = Model(); W, D = BW, BD; BL, YE = 0x2f6fa8, 0xe0c83c; H = lambda z: 3.35 + .5 * (z + D / 2) / D
+    for x in (-W / 2 + .15, W / 2 - .15):
+        for z in (-D / 2 + .3, 0, D / 2 - .3): pipe(m, (x, 0, z), (x, H(z), z), .075, BL); cyl(m, x, 0, z, .17, .1, 0x6d7278, 8, .4); pipe(m, (x, H(z) - .65, z), (x * .72, H(z) - .02, z), .035, BL, 6)
+        pipe(m, (x, H(-D / 2 - .3) - .02, -D / 2 - .3), (x, H(D / 2 + .3) - .02, D / 2 + .3), .07, BL)
+    for z in (-D / 2 + .3, -D / 4, 0, D / 4, D / 2 - .3): pipe(m, (-W / 2, H(z) + .06, z), (W / 2, H(z) + .06, z), .045, BL, 6)
+    k, z0, z1 = 32, -D / 2 - .45, D / 2 + .45       # corrugated tin with real thickness, snow on it
+    wave = lambda i: .05 * math.cos(math.pi * i); X = lambda i: -W / 2 - .1 + (W + .2) * i / k
+    for i in range(k):
+        a, b, ya, yb = X(i), X(i + 1), wave(i) + .14, wave(i + 1) + .14; q = [(a, H(z1) + ya, z1), (b, H(z1) + yb, z1), (b, H(z0) + yb, z0), (a, H(z0) + ya, z0)]
+        m.face(q, PLAIN, shade(0xaab4ba, .9 + .14 * (i % 2)), .3); m.face([(p[0], p[1] - .04, p[2]) for p in q[::-1]], PLAIN, 0x77848c, .5)
+        for z, f in ((z1, 1), (z0, -1)): e = [(a, H(z) + ya - .04, z), (b, H(z) + yb - .04, z), (b, H(z) + yb, z), (a, H(z) + ya, z)]; m.face(e[::f], PLAIN, 0x8a969d, .4)
+    for z in (-D / 4, D / 4): y = H(z) - .1; m.box(0, z, 1.5, .14, y - .06, y + .05, PLAIN, 0xd8dde0); pipe(m, (-.7, y - .09, z), (.7, y - .09, z), .045, 0xf6fbff, 8); m.box(0, z, 1.36, .09, y - .14, y - .07, PLAIN, 0xf6fbff, lit)
+    for z in (-D / 4 - 1.3, D / 4 - 1.3):           # wheel stops
+        pipe(m, (-W / 2 + .3, .42, z), (W / 2 - .3, .42, z), .05, YE)
+        for i in range(BN + 1): x = -W / 2 + .35 + (W - .7) * i / BN; pipe(m, (x, 0, z), (x, .42, z), .035, YE, 6)
+    return m
+
+
+def standsign():
+    """the board over the way in, facing the road"""
+    m = Model(); W = 9.6
+    for x in (-W / 2 + .3, W / 2 - .3):
+        m.box(x, 0, .75, .75, 0, .8, STONE, 0xb9a08c); m.box(x, 0, .9, .9, .8, .92, STONE, 0xe0d2c0); cyl(m, x, .9, 0, .16, 4.6, 0x2f6fa8, 12, .4); ball(m, x, 5.68, 0, .26, 0xfff0cc, lit, 10, 7); ring(m, x, 2.6, .2, .42, .12, GRN, 14, 6, .25, RED); bow(m, x, 2.2, .35, .3)
+    m.box(0, 0, W - 1.2, .22, 3.7, 5.35, PLAIN, 0x1d4f8a, .35); m.box(0, 0, W - .9, .34, 3.58, 3.74, PLAIN, 0xe9b83c, .6); m.box(0, 0, W - .9, .34, 5.31, 5.47, PLAIN, 0xe9b83c, .6)
+    for f in (0, 180):
+        with m.at(0, 0, 0, turn=f):
+            m.box(0, .13, W - 1.5, .06, 3.86, 5.2, PLAIN, 0x2462a6, .35); hindi(m, 'मोटरसाइकिल स्टैंड', 0, 4.68, .18, .7, 0xfff0a8); hindi(m, 'दो पहिया ₹20    हेलमेट मुफ़्त', 0, 4.1, .18, .36, 0xffffff)
+            for s in (-1, 1): star(m, s * 3.95, 4.6, .24, .3, 0xffdf7a)
+            for i in range(17): ball(m, -4.2 + 8.4 * i / 16, 5.56, .05, .07, [RED, 0xffe08a, 0x38c060][i % 3], lit, 6, 4)
+    return m
+
+
+def ticket():
+    """ticket table under an umbrella"""
+    m = Model(); m.box(0, 0, 1.3, .7, .72, .8, PLAIN, 0x9a6a3a); [m.box(a, b, .07, .07, 0, .72, PLAIN, 0x6a4626) for a in (-.58, .58) for b in (-.28, .28)]
+    m.box(.3, 0, .34, .26, .8, .98, PLAIN, 0x2f6b45, .3); m.box(-.25, .05, .3, .2, .8, .84, PLAIN, 0xf6f0d8); pipe(m, (-.95, 0, 0), (-.95, 2.7, 0), .035, 0xdddddd)
+    with m.at(-.95, 2.1, 0):
+        for i in range(12): a, b = TAU * i / 12, TAU * (i + 1) / 12; q = [(math.sin(a) * 1.5, 0, math.cos(a) * 1.5), (math.sin(b) * 1.5, 0, math.cos(b) * 1.5), (0, .55, 0)]; m.face(q, PLAIN, [RED, 0xfaf6ee][i % 2]); m.face([(p[0], p[1] - .02, p[2]) for p in q[::-1]], PLAIN, 0xc8a090)
+    m.box(0, .36, 1.2, .04, .3, .66, PLAIN, 0xf4ead0); hindi(m, 'पर्ची यहाँ लें', 0, .48, .39, .2, 0xb02020, .5)
+    return m
+
+
+def bikestand():
+    """outside the gate, along the road: where the roofs and the bikes stand; the bikes are the game's own models"""
+    for X, Z in STAND:
+        BAYS.append((X, Z)); block(X, Z, BW + .2, BD + .9, 4.0, lo=3.2)
+        for k, z in enumerate((-BD / 4, BD / 4)):
+            for i in range(BN):
+                if R.random() > .05: BIKES.append((round(X - BW / 2 + .65 + i * (BW - 1.3) / (BN - 1) + R.uniform(-.05, .05), 2), round(Z + z + R.uniform(-.1, .1), 2), round(math.pi * k + R.uniform(-.08, .08), 3), R.randrange(4), R.randrange(8)))
+    for i in range(16):                             # more in the open, in a row at the side
+        if R.random() > .1: BIKES.append((round(32.4 + R.uniform(-.1, .1), 2), round(53.4 + i * .95 + R.uniform(-.06, .06), 2), round(-math.pi / 2 + R.uniform(-.1, .1), 3), R.randrange(4), R.randrange(8)))
+    R.shuffle(BIKES)                                # phones show the first part of the list: spread over the whole place
 
 
 def parish(m):
@@ -321,18 +420,24 @@ def yard():
             if abs(x) > edge or z > 78 + x * .19 + 1 or (abs(x) < 8.5 and z < 32): continue
             m.face([(x - 1.9, .035, z + 1.9), (x + 1.9, .035, z + 1.9), (x + 1.9, .035, z - 1.9), (x - 1.9, .035, z - 1.9)], PAVING, var(0xd2a088, .05))
             m.face([(x - 2, .03, z + 2), (x + 2, .03, z + 2), (x + 2, .03, z - 2), (x - 2, .03, z - 2)], PLAIN, 0xc9bfae)
-    gate(m); parish(m); grotto(m, -29, 12); crib(m, 28, 17, -38); bikestand(m, 21.5, 64.5)
+    gate(m); parish(m); grotto(m, -29, 12); crib(m, 28, 17, -38); bikestand()
     for k, s in enumerate(SHOPS): shop(m, *((-34.5, 24.5 + k * 7.6, 90) if k < 5 else (35.5, 31 + (k - 5) * 7.0, -90)), *s)
-    for x, z, h in ((-13, 21, 7.5), (13, 21, 7.5), (-9, 72, 5), (9.5, 73, 5)):      # light trees: dark cones, the bulbs come from church.js
+    for x, z, h in ((-13, 21, 7.5), (13, 21, 7.5), (-9, 72, 5), (5.9, 71, 5)):      # light trees: dark cones, the bulbs come from church.js
         with m.at(x, .04, z):
             for k in range(5): r0, y0 = h * .21 * (1 - k / 5.2), h * k / 5.6; m.lathe([(r0, y0 + .3), (r0 * .45, y0 + h * .3)], 14, PLAIN, shade(0x14552c, 1 + .1 * k)); m.lathe([(0, y0 + .5), (r0, y0 + .3)], 14, PLAIN, 0x0c3a1e)
             cyl(m, 0, 0, 0, .12, .5, WOOD, 6); star(m, 0, h * 1.03 + .25, 0, .5, 0xf4fbff, lit, 6)
         block(x, z, 2, 2, h)
+    for k, (x, z, t) in enumerate(((-21, 21.5, 25), (-18.5, 28, 40), (-17.5, 36, 90), (-17.5, 43, 90), (-17.5, 50, 90))): candles(m, x, z, t, k)
+    # the grille all round the yard; the old park wall closes the road side, the grille stands on its inner edge
+    for a, b in (((-40.4, 2), (-20.2, 2)), ((20.2, 2), (41, 2)), ((41, 2), (41, 51)), ((41, 51), (8.2, 51)), ((8.2, 51), (7.4, 80.2)), ((-7.3, 78.0), (-45, 71)), ((-45, 71), (-45, 62.2))): fence(m, a, b)
+    for z in (53, 61.6, 70.2): pipe(m, (8.1, 2.1, z), (8.1, 5.2, z), .06, 0x2a2f36); ball(m, 8.1, 5.3, z, .14, 0xffe9b0, lit, 8, 5)    # poles for the coloured wires
+    dressing(m)
     star(m, -10.3, 1.75, 35, 1.7, 0xf2f8ff, lit, 5, .3); m.box(-10.3, 35, 2.4, .8, 0, .3, PLAIN, 0x3a3d42)
     here = os.path.join(HERE, '..', '..'); n = m.save(here + '/data/lm_xyard.json', 1262, 300, math.atan2(-.515, .857)); print('yard', m.tris(), n, len(BIKES), 'bikes')
+    for k, f in (('xbay', bay), ('xsign', standsign), ('xtick', ticket)): q = f(); q.save(here + '/data/lm_%s.json' % k, 0, 0, 0); print(k, q.tris())
     with open(here + '/christmas/Church/places.js', 'w') as f:
         f.write('/* made by src/landmarks/churchyard.py: x, z are metres in front of the cathedral (right, towards the road) */\n')
-        f.write('export const BOX = ' + json.dumps(BOX) + ';\nexport const BIKES = ' + json.dumps(BIKES) + ';\nexport const CANDLES = ' + json.dumps([[round(v, 2) for v in c] for c in CANDLE]) + ';\nexport const HALL = ' + json.dumps(HALL) + ';\n')
+        f.write('export const BOX = ' + json.dumps(BOX) + ';\nexport const BAYS = ' + json.dumps(BAYS) + ';\nexport const BIKES = ' + json.dumps(BIKES) + ';\nexport const CANDLES = ' + json.dumps([[round(v, 2) for v in c] for c in CANDLE]) + ';\nexport const HALL = ' + json.dumps(HALL) + ';\n')
 
 
 HALL = {'lamps': [], 'candles': [], 'people': []}
