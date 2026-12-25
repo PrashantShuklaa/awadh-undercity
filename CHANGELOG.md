@@ -12,6 +12,7 @@ What each version brings. The plan for the coming ones is in the milestones on G
 - Lucknow Darshan is a guided tour: 29 stops in 5 parts, one loop back to the start, the camera flies round each building, a passport with stamps, food stops (#247)
 - one look for every page: dark cards, gold main button; the end of a round shows a medal and the numbers as tiles (#259)
 - Rishabh's Khooni Christmas night, with our health bars, prizes and result card (#261)
+- Rishabh's cathedral, its Christmas yard and the opening film (#271)
 - loading screen: a twelve second film from the game's own engine, the camera runs behind the yodhas from side to side; the bar is a road with the rider on it (#263, #267)
 - friend room: Khelo starts the race or the night for everybody, the race button is always in sight (#265)
 
