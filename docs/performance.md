@@ -93,3 +93,56 @@ Simulated phone (CPU 6× slower), all 13 spots of `tools/phone-test`:
 - Riding, parapets and pillars ask a 32 m grid (`flyNear`), at most a handful of pieces.
 - Heights and pillars are worked out before (`src/map/flyovers.py`), 63 kB.
 - Ride over the Lohia Path flyovers on a simulated phone (4x slower), same as before them: median 16.6 ms, 99% 22 ms, worst 30 ms.
+
+## Level by itself (#280, 26 Dec)
+Every Android phone starts on Low. `LU` in `game.js` moves it up, one level at a time, never above High.
+- **Proof while riding:** 20 s with calm frames, the picture at the full size of the level, and little of our own time in the frame (under 8.5 ms for Medium, 7.5 ms for High). At 60 pictures a second the frame time alone says nothing, so the graphics chip is asked: its own timer (`EXT_disjoint_timer_query_webgl2`), or a few pictures drawn and waited for in the pause where there is no timer.
+- **The change** happens after one quiet second in the menu, a pause of a free ride or delivery, or on a result card. Never in a race, a fight or a room with friends. Shaders are made there, then the new level is measured; over 12.5 ms a picture it goes straight back.
+- **Trial:** one minute of play. Four slow seconds and it goes back (in a race or fight: when that is over) and rests for 7 days (`lr-up`). Every step down, also after a crash (`lr-live`), starts the same 7 days.
+- **Not at all:** level chosen by hand, Thanda, `deviceMemory` 3 or less; without that number only with 8 cores or more.
+- Making the shaders of High stands still for up to 0.9 s once, while the pause card is open.
+
+## Start of the game (#285, 26 Dec)
+New player, phone, 10 Mbit/s and 60 ms, text files packed as Cloudflare does. Start is tapped 1.5 s after the menu, or 8 s after it.
+
+| | Before | After |
+|---|---|---|
+| Menu, new player | 17.4-18.6 s, 21.8-22.2 MB | 12.8-13.8 s, 15.8-16.1 MB |
+| Menu, player who last chose Delivery by day | 14.7 s, 18.2 MB | 11.6 s, 14.0 MB |
+| Menu, CPU 6 times slower | 24.4-26.6 s | 18.8-21.5 s |
+
+| Mode | Page to play, quick tap: before | after | Tap to play after 8 s in the menu: before | after | MB 20 s into play: before | after |
+|---|---|---|---|---|---|---|
+| Danav night | 21.2 s | 18.0 s | 1.9 s | 0.5 s | 32.6 | 30.8 |
+| Delivery | 19.6 s | 18.0 s | 0.5 s | 0.6 s | 30.0 | 29.0 |
+| Race | 19.8 s | 18.3 s | | | 31.7 | 30.7 |
+| Darshan | 19.5 s | 18.0 s | | | 29.9 | 29.0 |
+| Christmas | 37.0 s | 31.6 s | | | 49.9 | 46.0 |
+
+A very quick tap waits 3-4 s on the button ("Taiyaar ho rahe hain") for people, cars and rider, so nobody rides through an empty city. Before, that wait was in the loading card.
+
+What changed:
+- People, cars, animals and the rider on the bike come right after the menu (`lateGo`), then the sounds. The danav stage of the menu has its own fighters.
+- The road, the night, the bike and the first landmark are asked for when 12 of the 18 first files are here (`lateList`), so they fill the time in which those are unpacked.
+- The wardrobe pictures (1 MB) only come for somebody who wears something from it.
+- Far landmarks wait until people and cars are here.
+- The film of the loading card: 1.93 -> 1.09 MB (x264, crf 32, same size and length). No difference seen side by side.
+- Setting up people and cars is cut into short steps (`breath`): with the CPU 6 times slower at most one piece of 216-223 ms, mostly none over 150 ms. Uncut it was 430 ms.
+
+What a new player gets and when:
+
+| Asked for | Sum | Files, with kB sent |
+|---|---|---|
+| Before the menu | 16.6 MB | index.html 526, ld_poster.webp 100, manifest.webmanifest <1, ld_bike.webp 17, ld_film.mp4 1090, world.json 1, roads.jz 161, land.json 11, relocate.json 2, areas.jz 49, meshopt_decoder.js 7, road_names.json 4, poi.json 3, places3d.json 12, metro.json 8, flyovers.jz 7, road_state.json 1, bus_routes.json 5, city.jz 84, police.jz 95, photo5.webp 199, log.jz 218, photo4.webp 676, raat.jz 67, photo3.webp 465, photo2.webp 847, carts.jz 103, riders.jz 143, photo.webp 641, imp.jz 496, props.webp 299, raja.json 7, models.jz 554, color.webp 1409, normal.webp 465, events.json <1, sky.jpg 103, photo7.webp 538, road.webp 482, road_n.webp 61, favicon.png 5, icon192.png 70, photo6.webp 518, utsav.jz 88, sky_raat.jpg 82, rumi_raat.jpg 48, raja.webp 435, raja2.jz 183, rider_hero.webp 531, fly_hero.jz 463, dev.jz 262, lm_rumi.mbin 560, fly_jacket.jz 47, rider_jacket.webp 73, fly_didi.jz 55, rider_didi.webp 166, fly_uncle.jz 47, rider_uncle.webp 119, fly_aunty.jz 57, rider_aunty.webp 165, r_0_0.jz 166, o_0_0.json <1, lm_nadi.mbin 703, tops.jz 24, lm_husn.mbin 399, qroar1.mp3 73, qroar2.mp3 59, qtrailer.mp3 402, doomraja.mp3 127, yodha.mp3 145, rider_hero.jz 602, lm_gate.mbin 17 |
+| In the menu, right after it | 10.5 MB | lm_pulb.mbin 190, lm_asfi.mbin 527, rider_hero_raja.jz 344, sfx.jz 273, people.jz 442, photo8.webp 611, cars.jz 144, photo9.webp 677, park.jz 694, lm_imam.mbin 1167, yuddh.jz 636, lm_azad.mbin 983, awaaz.jz 1925, lm_clock.mbin 377, lm_bara.mbin 450, lm_chbag.mbin 200, lm_chhota.mbin 682, lm_kgmu.mbin 91, lm_jama.mbin 43 |
+| First 20 s of Delivery, Race, Danav night, Darshan, Christmas | 0.2 MB | eng_raja.jz 207, fight.json 2 |
+| First 20 s of Christmas | 20.0 MB | r_2_2.jz 155, r_2_1.jz 142, lm_metrocar.mbin 2, christmas/Game/xmas.js 27, lm_hzc.mbin 932, christmas/Characters/Shared/fighter.js 4, christmas/Characters/Shared/glb.js 2, christmas/Characters/Shared/materials.js 2, christmas/Characters/Shared/rig.js 5, christmas/Animations/Krampus/clips.js 5, christmas/Animations/DarkSanta/clips.js 4, christmas/Characters/DarkSanta/santa.js 3, christmas/Effects/Snowfall/snow.js 3, christmas/Testing/BattleArena/sound.js 2, christmas/Game/clips.js 2, christmas/Church/church.js 8, christmas/Game/film.js 6, christmas/Game/colossus.js 28, christmas/Game/net.js 3, christmas/Animations/Shared/gait.js <1, christmas/Church/places.js 3, christmas/Church/stand.js 3, christmas/Characters/Krampus/krampus_lod.glb 1833, christmas/Characters/DarkSanta/santa_lod.glb 3637, lm_cathedral.mbin 341, lm_sibtain.mbin 15, lm_hzw.mbin 210, lm_hzb.mbin 1030, lm_hzd.mbin 1119, lm_ganjwall.mbin 13, lm_hza.mbin 1366, lm_xyard.mbin 499, xhall.jz 698, lm_xbay.mbin 5, lm_xsign.mbin 16, lm_xtick.mbin 3, christmas/Audio/santa_happy.mp3 62, christmas/Audio/santa_chhodo.mp3 33, christmas/Audio/santa_baari.mp3 45, christmas/Audio/carol.mp3 228, christmas/Audio/bell.mp3 56, lm_vmd.mbin 373, lm_bapu.mbin 5, lm_lokb.mbin 376, lm_vmc.mbin 608, lm_gpo.mbin 233, lm_ganjmall.mbin 16, lm_metro_kdsinghbabusta.mbin 44, lm_vidhan.mbin 747, christmas/Audio/colossus_aaya.mp3 45, christmas/Audio/colossus_dahad.mp3 50, christmas/Audio/colossus_hasi.mp3 42, christmas/Audio/colossus_ant.mp3 40, christmas/Characters/Colossus/colossus_lod.glb 3457, lm_stadium.mbin 14, lm_vmb.mbin 562, lm_saadat.mbin 88, lm_vma.mbin 652, lm_baradari.mbin 52 |
+| First 20 s of Darshan | 0.0 MB | darshan.json 4 |
+| First 20 s of Race | 1.7 MB | bijli.jz 254, nawab.jz 280, toofan.webp 368, rider_didi.jz 230, rider_uncle.jz 192, toofan2.jz 203, rider_jacket.jz 193 |
+| First 20 s of Danav night, Christmas | 2.7 MB | qayamat.mp3 2698, switch.mp3 15 |
+| First 20 s of Danav night | 0.8 MB | doom.json 361, doom.webp 442 |
+| First 20 s of Delivery, Race, Darshan | 1.7 MB | gaana_n1.jz 1267, rj_n.jz 416 |
+
+Later, only when needed: the other landmarks and region files on the way, other songs and stations, other bikes and riders, the fair, Paul's shop.
+
+Still big: `color.webp` (1.4 MB) and the first five `photo*.webp` (2.8 MB), all in the city shader from the first picture on, and the dinosaurs in `park.jz` (0.3 MB, only for one park).
