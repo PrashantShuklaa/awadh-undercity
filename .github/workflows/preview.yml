@@ -60,10 +60,13 @@ jobs:
           <body><h1>Awadh Undercity previews</h1>${body:-<p>No preview running.</p>}</body></html>
           HTML
           cd "$site"
+          # one normal commit on top of the last one (no force-push: the repository doesn't allow it)
+          url="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
           git init -q -b gh-pages
+          if git fetch -q --depth=1 "$url" gh-pages; then git update-ref refs/heads/gh-pages FETCH_HEAD; fi
           git -c user.name=preview-bot -c user.email=preview-bot@users.noreply.github.com add -A
-          git -c user.name=preview-bot -c user.email=preview-bot@users.noreply.github.com commit -q -m "Preview site"
-          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" gh-pages
+          git -c user.name=preview-bot -c user.email=preview-bot@users.noreply.github.com commit -q --allow-empty -m "Preview site"
+          git push -q "$url" gh-pages
           gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || true
 
       - name: Link on the PR

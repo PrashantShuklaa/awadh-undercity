@@ -5,7 +5,7 @@ Written 22 Dec 2026 from the code on `main` (3d93200). Real coordinates come fro
 ## 1. Branch state
 
 - `main` and `develop` are identical. 40 commits, 18 to 22 Dec 2026, all by Ricky.
-- Remotes: `origin` is your fork (PrashantShuklaa/awadh-undercity); `upstream` is Ricky's repo, fetch only (push is disabled). Pull his updates with `git fetch upstream && git merge upstream/main`.
+- Issue numbers like (#7) in the code and docs belong to the map fork where this was built.
 - Last 5 commits (21 and 22 Dec): Rumi Darwaza rebuilt in 3D, coins and clothes to buy, shorter races, rooms to play with friends ("Doston ke saath"), quiet battle mode, the old game kept at `/purana/`.
 
 ## 2. How the map is built today
