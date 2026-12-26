@@ -3244,7 +3244,7 @@ function dmCam(dt){const g=QYS.dm,E=QYS.E,r=QYS.ft-QYS.off,t=r-QYT.dm,tall=cam.a
   cam.updateProjectionMatrix();TN.fv=cam.fov}
 setTimeout(()=>{Object.assign(window.LR,{DMR,DMRT,drLoad,tnSpawn,WAVES,tnHurt,qyApex,LMK,QYC})},0);
 
-setTimeout(()=>{for(const[i,k]of[['igm','insta_menu']]){const e=$(i);if(e)e.addEventListener('click',()=>{sfx('menu');trk('insta');trk(k)})}},0);
+setTimeout(()=>{for(const[i,k]of[['igm','insta_menu'],['igh','insta_home']]){const e=$(i);if(e)e.addEventListener('click',()=>{sfx('menu');trk('insta');trk(k)})}},0);
 setTimeout(()=>{const P=$('paused');if(P){const f=()=>document.body.classList.toggle('pzd',!P.hidden);new MutationObserver(f).observe(P,{attributes:true,attributeFilter:['hidden']});f()}},0);
 /* ---- Apna Rider: your name, your rider, and what he wears: 15 shirts and jackets, 12 lowers, 12 topis, 8 chashmas, 8 gamchhas (cut from Ricky's own catalogue sheets) */
 const AV=Object.assign({n:'',tp:-1,pt:-1,ht:-1,gl:-1,gm:-1},store.get('lr-av2')||{});AV.open=0;AV.ver=1;const AVD={};
