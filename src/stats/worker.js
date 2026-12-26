@@ -107,6 +107,7 @@ setTimeout(function(){
 setInterval(function(){if(document.activeElement&&document.activeElement.id==='fbs')return;location.reload()},90000);
 })();
 <\/script></body></html>`}
+const LOCK='<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Status</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#0f1115;color:#eee;font:16px system-ui"><form action="/status" style="display:grid;gap:12px;width:min(280px,80vw)"><label for=k>Chaabi daalo</label><input id=k name=k type=password autocomplete=current-password required style="font:inherit;padding:12px;border-radius:10px;border:1px solid #444;background:#1a1d24;color:#fff"><button style="font:inherit;padding:12px;border:0;border-radius:10px;background:#f5b93a;color:#111;font-weight:600">Kholo</button></form>';
 export default{fetch:async function fetch(req,env){
  const u=new URL(req.url),h=cors(req.headers.get('Origin')),db=env.DB;
  if(req.method==='OPTIONS')return new Response(null,{headers:h});
@@ -128,8 +129,11 @@ export default{fetch:async function fetch(req,env){
   const r=await db.prepare('INSERT OR IGNORE INTO likes(uid,day) VALUES(?1,?2)').bind(uid,day()).run();
   return J({ok:1,n:await likes(db),me:1,new:!!r.meta.changes},h)}
  if(u.pathname==='/likes'){const uid=id(u.searchParams.get('u'));let me=0;if(uid)me=!!(await db.prepare('SELECT 1 FROM likes WHERE uid=?1').bind(uid).first());return J({n:await likes(db),me},h)}
- if(u.pathname==='/dash'){
-  if(!env.DASH_KEY||u.searchParams.get('k')!==env.DASH_KEY)return new Response('Galat chaabi',{status:403});
+ const own=/^\/status\/?$/.test(u.pathname);
+ if(own||u.pathname==='/dash'){
+  const q=u.searchParams.get('k'),ck=own?(/(?:^|;\s*)au_dash=([^;]+)/.exec(req.headers.get('Cookie')||'')||[])[1]:null;
+  if(!env.DASH_KEY||(q!==env.DASH_KEY&&ck!==env.DASH_KEY))return own?new Response(LOCK,{status:403,headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex'}}):new Response('Galat chaabi',{status:403});
+  if(own&&q)return new Response(null,{status:302,headers:{Location:'/status','Cache-Control':'no-store','Set-Cookie':'au_dash='+env.DASH_KEY+'; Path=/status; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax'}});
   const rows=(await db.prepare("SELECT day,name,n FROM ev WHERE day>=date('now','-30 day') ORDER BY day").all()).results;
   const tot=(await db.prepare('SELECT name,SUM(n) n FROM ev GROUP BY name').all()).results;
   const all=(await db.prepare('SELECT COUNT(DISTINCT sid) n FROM vis').first()).n;

@@ -46,6 +46,8 @@ It must pass: under 800k triangles and 260 draws at every spot, no stall over 20
 More numbers and how they were measured: `docs/performance.md`.
 
 ## Where the game is live
+
+- Player dashboard: `awadhundercity.com/status` (Cloudflare Worker route `awadhundercity.com/status*` -> `awadh-stats`). It asks for the dashboard key once per device and keeps it in a cookie. Never write the key in the repo, and never name a game file or folder `status...`.
 - **https://awadhundercity.com** (Cloudflare Pages, project `awadhundercity`): every push to `main` goes there by itself in 1-2 minutes. A push to `develop` goes to https://develop.awadhundercity.pages.dev for a look.
 - The old address https://sssricky97.github.io/awadh-undercity/ is still built from `main`. It hands the player's save over and opens the new one (first script in `src/head.html`); `?purana=1` stays there. Do not switch it off and do not set a custom domain on GitHub Pages: the saves could not be moved then.
 - Cloudflare takes no file over 25 MB and at most 20,000 files. `_headers` holds the cache times, `ping.txt` tells the old address that the new one answers.
