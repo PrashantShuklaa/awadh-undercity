@@ -20,6 +20,8 @@ What each version brings. The plan for the coming ones is in the milestones on G
 - holy places: all 13 of every faith alike, park at the gate and walk in; five had no gate, danavs can no longer break them (#288)
 - homes look like Lucknow: worn arches and jharokhas in the old city, painted houses with gate, porch and grilles in the colonies, open parking and balconies in the new areas; every colony has its colours (#287)
 - new vehicle: the e-rickshaw, टिर्री (Tirri), free from the start: slow, quick off the mark, quiet, goes up on two wheels in fast bends (#289)
+- strong phones go up to Medium and High graphics by themselves, weak ones stay on Low; a level chosen by hand stays (#280)
+- the menu is there about 5 seconds sooner on a phone network, a quarter less to download before it (#285)
 - friend room: Khelo starts the race or the night for everybody, the race button is always in sight (#265)
 
 ## v1.6 Roz Wapas (finished on the fork)
