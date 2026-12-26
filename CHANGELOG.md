@@ -18,6 +18,7 @@ What each version brings. The plan for the coming ones is in the milestones on G
 - riding: the body goes into the turn before the bike, the head stays level, low at speed, upright on the brakes, bumps go through arms and knees; the others in a race too (#282)
 - light: phones get the colour grading of computers on every level; hazy and cloudy days keep their colours and the shops put their lights on; wet roads shine, with puddles and lamps in them (#283, #284, #292)
 - holy places: all 13 of every faith alike, park at the gate and walk in; five had no gate, danavs can no longer break them (#288)
+- homes look like Lucknow: worn arches and jharokhas in the old city, painted houses with gate, porch and grilles in the colonies, open parking and balconies in the new areas; every colony has its colours (#287)
 - friend room: Khelo starts the race or the night for everybody, the race button is always in sight (#265)
 
 ## v1.6 Roz Wapas (finished on the fork)
