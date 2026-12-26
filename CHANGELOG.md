@@ -16,6 +16,7 @@ What each version brings. The plan for the coming ones is in the milestones on G
 - loading screen: a twelve second film from the game's own engine, the camera runs behind the yodhas from side to side; the bar is a road with the rider on it (#263, #267)
 - people of the street: bodies with real depth, a walk after measured human movement, many colours of clothes, better faces, nobody walks through anybody (#281)
 - riding: the body goes into the turn before the bike, the head stays level, low at speed, upright on the brakes, bumps go through arms and knees; the others in a race too (#282)
+- light: phones get the colour grading of computers on every level; hazy and cloudy days keep their colours and the shops put their lights on; wet roads shine, with puddles and lamps in them (#283, #284, #292)
 - friend room: Khelo starts the race or the night for everybody, the race button is always in sight (#265)
 
 ## v1.6 Roz Wapas (finished on the fork)
