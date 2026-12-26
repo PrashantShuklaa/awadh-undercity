@@ -49,4 +49,5 @@ More numbers and how they were measured: `docs/performance.md`.
 - **https://awadhundercity.com** (Cloudflare Pages, project `awadhundercity`): every push to `main` goes there by itself in 1-2 minutes. A push to `develop` goes to https://develop.awadhundercity.pages.dev for a look.
 - The old address https://sssricky97.github.io/awadh-undercity/ is still built from `main`. It hands the player's save over and opens the new one (first script in `src/head.html`); `?purana=1` stays there. Do not switch it off and do not set a custom domain on GitHub Pages: the saves could not be moved then.
 - Cloudflare takes no file over 25 MB and at most 20,000 files. `_headers` holds the cache times, `ping.txt` tells the old address that the new one answers.
+- The pushes reach Cloudflare through its GitHub app (GitHub settings, Applications, Cloudflare Workers and Pages), which has to list this repo.
 - The stats and rooms workers only accept the addresses in `OK_ORIG` / `OK`.
